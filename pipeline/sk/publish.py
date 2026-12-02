@@ -4,7 +4,7 @@ public raw URLs, verifying md5 after download.
 Then: vidIQ vidiq_video_upload(url=RAW_URL) -> videoUrl -> vidIQ vidiq_social_post_draft_create (YouTube destination).
 Releases and branch deletion are NOT permitted from Claude sessions; force-push to media/latest is."""
 import hashlib, os, shutil, subprocess, sys, tempfile, time
-REPO = "Yectv-ops/worth-it-job"; BR = "media/latest"
+REPO = "Yectv-ops/Worth-It-Job"; BR = "media/latest"
 ATTR = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
 
 def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()

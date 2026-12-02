@@ -1,0 +1,10 @@
+[
+ {"id": "hook", "text": "This food truck sells about $297,000 a year. The profit? Maybe $15,000.", "say": "This food truck sells about two hundred ninety-seven thousand dollars a year. The profit? Maybe fifteen thousand.", "pause": 0.3},
+ {"id": "q", "text": "So is a food truck worth it? Let's run the U.S. numbers.", "pause": 0.3},
+ {"id": "start", "text": "Startup first. The truck: $50K to $150K. Kitchen gear: $20K to $100K. Permits: a few hundred to $3K.", "say": "Startup first. The truck: fifty to a hundred fifty thousand. Kitchen gear: twenty to a hundred thousand. Permits: a few hundred to three thousand.", "pause": 0.25},
+ {"id": "total", "text": "Realistic total: around $75K to $250K.", "say": "Realistic total: around seventy-five to two hundred fifty thousand.", "pause": 0.3},
+ {"id": "rev", "text": "Census data puts the average truck near $297K in sales. But half of trucks make under $250K.", "say": "Census data puts the average truck near two hundred ninety-seven K in sales. But half of trucks make under two hundred fifty K.", "pause": 0.3},
+ {"id": "margin", "text": "And margins are thin: about 5% on average. That's how $297K becomes roughly $15K.", "say": "And margins are thin: about five percent on average. That's how two ninety-seven K becomes roughly fifteen K.", "pause": 0.3},
+ {"id": "verdict", "text": "Worth it? Only if you start lean: a used truck, a short menu, and busy event spots.", "pause": 0.3},
+ {"id": "out", "text": "Estimates, not guarantees. Follow Worth It Job for more.", "pause": 0.5}
+]

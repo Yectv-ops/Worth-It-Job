@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "This food truck sells about $297,000 a year. The profit? Maybe $15,000.",
+  "start": 0.25,
+  "end": 7.301916666666667
+ },
+ {
+  "id": "q",
+  "text": "So is a food truck worth it? Let's run the U.S. numbers.",
+  "start": 7.601916666666667,
+  "end": 11.304958333333333
+ },
+ {
+  "id": "start",
+  "text": "Startup first. The truck: $50K to $150K. Kitchen gear: $20K to $100K. Permits: a few hundred to $3K.",
+  "start": 11.604958333333332,
+  "end": 21.316791666666667
+ },
+ {
+  "id": "total",
+  "text": "Realistic total: around $75K to $250K.",
+  "start": 21.566791666666667,
+  "end": 25.943041666666666
+ },
+ {
+  "id": "rev",
+  "text": "Census data puts the average truck near $297K in sales. But half of trucks make under $250K.",
+  "start": 26.243041666666667,
+  "end": 34.405791666666666
+ },
+ {
+  "id": "margin",
+  "text": "And margins are thin: about 5% on average. That's how $297K becomes roughly $15K.",
+  "start": 34.70579166666667,
+  "end": 42.38166666666667
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if you start lean: a used truck, a short menu, and busy event spots.",
+  "start": 42.68166666666667,
+  "end": 48.20525000000001
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 48.505250000000004,
+  "end": 52.13516666666667
+ }
+]

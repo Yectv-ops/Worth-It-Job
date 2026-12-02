@@ -13,7 +13,14 @@ PSB = lambda s: font("Poppins-SemiBold.ttf", s)
 
 # Worth It Job brand: mint accent (YEL kept as the accent name for compatibility), deep navy grounds
 YEL = (61, 220, 151); WHITE = (255, 255, 255); RED = (255, 84, 89); GRN = (61, 220, 151)
-GOLD = (255, 200, 70); NAVY = (11, 18, 32); NAVY2 = (22, 34, 58); INK = (16, 22, 36)
+GOLD = (255, 200, 70); NAVY = (11, 18, 32); NAVY2 = (22, 34, 58); INK = (16, 22, 36); ORANGE = (255, 122, 0)
+THEMES = {  # accent (captions/highlights), second accent, cost/negative colour
+    "mint": dict(YEL=(61, 220, 151), GOLD=(255, 200, 70), RED=(255, 84, 89)),
+    "noir": dict(YEL=(255, 214, 0), GOLD=(255, 122, 0), RED=(255, 72, 72)),
+}
+def set_theme(name):
+    """Switch brand accents for every module (sk.fin reads core colours at call time)."""
+    globals().update(THEMES[name])
 
 # ---------------- helpers ----------------
 def ease_out_back(x, s=1.70158):

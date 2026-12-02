@@ -9,3 +9,6 @@ videos/*/prev/
 videos/*/scenes/
 videos/*/list.txt
 __pycache__/
+videos/*/tts/
+videos/*/whisper_words.json
+!brand/*.png

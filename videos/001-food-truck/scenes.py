@@ -1,192 +1,223 @@
-"""Video 001 – Is a food truck worth it? (REFERENCE IMPLEMENTATION for Worth It Job, 2026-12-02)
-Pattern: each scene is fn(t, k, st) -> RGBA frame. Motion graphics from sk.fin; one exact-match stock clip (cash +
-calculator, Coverr). All numbers: Toast (startup costs, Aug 2026), U.S. Census Bureau 2022 Economic Census via Toast,
-CNBC/IBISWorld 5% average margin 2020–2025.
-Run (from repo root): PYTHONPATH=pipeline python3 videos/001-food-truck/scenes.py [preview]"""
+"""Video 001 v2 – Is a food truck worth it? (REFERENCE IMPLEMENTATION for Worth It Job, 2026-12-02)
+Owner feedback on v1 -> v2: deeper (monthly bills, where every $100 goes, payback years, real hourly pay), faster
+(scene every 3-6 s, punch-zoom + flash cuts), new colours (theme "noir": black, electric yellow, orange), more natural
+voice (Chatterbox via sk.tts_cb).
+Pattern: each scene is fn(t, k, st) -> RGBA frame; motion graphics from sk.fin; stock only for exact matches.
+Numbers: Toast (startup, Aug 2026), DoorDash (monthly bills, ingredients 28-35%, Sep 2026), U.S. Census Bureau 2022
+Economic Census (avg sales via Toast), CNBC/IBISWorld 5% margin 2020-2025, Escoffier ($50K owner pay example, 30%
+labor example), Homebase (solo 60-80 h/wk), BLS OOH restaurant cooks median $17.98/h (May 2025).
+Arithmetic: 297,000 x 5% = 14,850; 75,000 / 14,850 = 5.1 y; 250,000 / 14,850 = 16.8 y; 50,000 / (70 x 52) = $13.74/h.
+Run (from repo root): PYTHONPATH=pipeline python3 videos/001-food-truck/scenes.py preview | full [scene,scene]"""
 import os, sys, math
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../../pipeline"))
+from sk import core
+core.set_theme("noir")
 from sk.core import *
 from sk import fin as F
 from PIL import Image, ImageDraw, ImageFilter
 VD = os.path.dirname(os.path.abspath(__file__))
-TOTAL = 52.8
+TOTAL = 48.8
 CASH = f"{VD}/stock/coverr_coverr-calculating-expenses-with-cash-and-calculator.mp4"
+A1, A2, NEG = core.YEL, core.GOLD, core.RED   # yellow, orange, red
+GREY = (120, 120, 128)
 
 def badge(im, t, t0):
-    if "_b" not in badge.__dict__: badge._b = F.est_badge()
-    paste_c(im, badge._b, 540, 215, alpha=ease_out((t - t0) / 0.3))
+    if not hasattr(badge, "b"): badge.b = F.est_badge()
+    paste_c(im, badge.b, 540, 215, alpha=ease_out((t - t0) / 0.2))
 
 def src_tag(txt):
-    return pill(txt, PSB(28), bg=(0, 0, 0, 120), fg=(190, 200, 210), padx=22, pady=8)
+    return pill(txt, PSB(28), bg=(0, 0, 0, 150), fg=(200, 200, 200), padx=22, pady=8)
 
-# ---------------- 0  hook: sales vs profit ----------------
-def scene_hook(t, k, st):
-    if "tr" not in st:
-        st["sales"] = pill("SALES PER YEAR", PXB(40), bg=(255, 255, 255, 40), fg=WHITE)
-        st["prof"] = pill("PROFIT?", PXB(48), bg=GOLD + (245,), fg=INK)
-        st["p15"] = text_img("$15,000", ANTON(190), fill=GOLD, stroke=10)
-        st["coin"] = F.coin(110)
-    im = F.bg_grid(t, "navy", glow_xy=(540, 1050))
-    tr = F.iso_truck(t, scale=1.25)
-    paste_c(im, tr, 540, 1080 + 6 * math.sin(t * 9), scale=ease_out_back(t / 0.35, 1.4))
-    # coins pour in while sales count, then most vanish at the profit reveal
-    for i in range(10):
-        ts = 0.4 + i * 0.12; x = 230 + (i % 5) * 150; y_end = 760 + (i // 5) * 40
-        if t < ts: continue
-        y = min(y_end, 300 + (t - ts) * 1600)
-        gone = clamp((t - 5.6 - i * 0.04) / 0.25)
-        if gone < 1: paste_c(im, st["coin"], x, y, scale=1 - gone, alpha=1 - gone)
-    if t > 0.15:
-        num = F.counter_img(297000, (t - 0.15) / 1.6, size=200, color=YEL)
-        dim = 1 - 0.55 * clamp((t - 4.85) / 0.3)
-        paste_c(im, num, 540, 470, scale=ease_out_back((t - 0.15) / 0.3) * (1 - 0.25 * clamp((t - 4.85) / 0.3)), alpha=dim)
-        paste_c(im, st["sales"], 540, 330, alpha=clamp((t - 0.2) / 0.3) * dim)
-        if t > 4.85:  # strike through the sales number
-            L = 620 * ease_out((t - 4.85) / 0.25)
-            d = ImageDraw.Draw(im); d.line([(540 - 310, 485), (540 - 310 + L, 455)], fill=RED, width=16)
-    if t > 4.85: paste_c(im, st["prof"], 540, 610, scale=ease_out_back((t - 4.85) / 0.3))
-    if t > 6.1: paste_c(im, st["p15"], 540, 760, scale=ease_out_back((t - 6.1) / 0.35, 2.2))
-    im.alpha_composite(VIG)
-    return im
-
-# ---------------- 1  question ----------------
-def scene_q(t, k, st):
-    t0 = 7.55
-    if "ti" not in st:
-        st["ti"] = big_title(["IS A FOOD TRUCK", "WORTH IT?"], 150, WHITE, 12)
-        st["run"] = pill("LET'S RUN THE NUMBERS", PXB(44), bg=YEL + (245,), fg=INK)
+def punch(im, t, t0):
+    """Fast-cut feel: 0.25 s zoom-in settle + a 2-frame white flash at every scene start."""
     a = t - t0
-    im = F.bg_grid(t, "navy", glow_xy=(540, 600))
-    x = -400 + 940 * ease_out(a / 1.6)
-    paste_c(im, F.iso_truck(t, scale=0.85), x, 1050 + 5 * math.sin(t * 11))
-    badge(im, t, t0)
-    paste_c(im, st["ti"], 540, 520, scale=ease_out_back(a / 0.35))
-    if t > 9.3: paste_c(im, st["run"], 540, 760, scale=ease_out_back((t - 9.3) / 0.3))
+    if a < 0.25:
+        z = 1 + 0.07 * (1 - ease_out(a / 0.25))
+        w, h = int(W / z), int(H / z)
+        im = im.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BILINEAR)
+    if a < 0.07:
+        im = Image.alpha_composite(im, Image.new("RGBA", im.size, (255, 255, 255, int(110 * (1 - a / 0.07)))))
+    return im
+
+# ---------------- 0 hook ----------------
+def scene_hook(t, k, st):
+    if "s" not in st:
+        st["s"] = pill("SALES PER YEAR", PXB(40), bg=(255, 255, 255, 40), fg=WHITE)
+        st["o"] = big_title(["OWNER EARNS", "LESS THAN A COOK?"], 104, WHITE, 10)
+        st["coin"] = F.coin(110)
+    im = F.bg_grid(t, "noir", glow_xy=(540, 1050))
+    paste_c(im, F.iso_truck(t, scale=1.1), 540, 1110 + 6 * math.sin(t * 9), scale=ease_out_back(t / 0.3, 1.4))
+    for i in range(10):
+        ts = 0.3 + i * 0.1; x = 230 + (i % 5) * 150; y_end = 740 + (i // 5) * 40
+        if t < ts: continue
+        gone = clamp((t - 2.85 - i * 0.03) / 0.2)
+        if gone < 1: paste_c(im, st["coin"], x, min(y_end, 300 + (t - ts) * 1800), scale=1 - gone, alpha=1 - gone)
+    dim = 1 - 0.6 * clamp((t - 2.85) / 0.2)
+    paste_c(im, st["s"], 540, 320, alpha=clamp((t - 0.1) / 0.2) * dim)
+    paste_c(im, F.counter_img(297000, (t - 0.1) / 1.9, size=210), 540, 460 - 60 * clamp((t - 2.85) / 0.2),
+            scale=ease_out_back((t - 0.1) / 0.25) * (1 - 0.3 * clamp((t - 2.85) / 0.2)), alpha=dim)
+    if t > 2.85: paste_c(im, st["o"], 540, 660, scale=ease_out_back((t - 2.85) / 0.25, 2))
     im.alpha_composite(VIG)
     return im
 
-# ---------------- 2  startup range bars ----------------
+# ---------------- 1 question ----------------
+def scene_q(t, k, st):
+    t0 = 4.68
+    if "ti" not in st: st["ti"] = big_title(["IS A FOOD TRUCK", "WORTH IT?"], 150, WHITE, 12)
+    im = F.bg_grid(t, "noir_o", glow_xy=(540, 600))
+    paste_c(im, F.iso_truck(t, scale=0.9), -400 + 940 * ease_out((t - t0) / 1.2), 1030 + 5 * math.sin(t * 11))
+    badge(im, t, t0)
+    paste_c(im, st["ti"], 540, 540, scale=ease_out_back((t - t0) / 0.3))
+    im.alpha_composite(VIG)
+    return punch(im, t, t0)
+
+# ---------------- 2 startup ----------------
 ROWS = [("Truck", 50000, 150000, "$50K – $150K"), ("Kitchen gear", 20000, 100000, "$20K – $100K"),
         ("Permits", 300, 3000, "$300 – $3K+")]
-RT = [13.1, 16.16, 19.02]
 def scene_start(t, k, st):
-    t0 = 11.45
+    t0 = 7.82
     if "ti" not in st:
-        st["ti"] = big_title(["STARTUP", "COSTS"], 130, WHITE, 10)
-        st["src"] = src_tag("Source: Toast, 2026")
-    im = F.bg_grid(t, "teal", glow_xy=(540, 800))
+        st["ti"] = big_title(["TO START"], 120, WHITE, 10); st["src"] = src_tag("Source: Toast, 2026")
+    im = F.bg_grid(t, "noir", glow_xy=(540, 700))
     badge(im, t, t0)
-    paste_c(im, st["ti"], 540, 420, scale=ease_out_back((t - t0) / 0.35))
-    ps = [(t - x) / 0.9 for x in RT]
-    paste_c(im, F.range_bars(ROWS, 1, 150000, ps=ps), 540, 880)
-    paste_c(im, st["src"], 540, 1180, alpha=clamp((t - 13.3) / 0.3))
+    paste_c(im, st["ti"], 540, 330, scale=ease_out_back((t - t0) / 0.3))
+    lo = 75 * ease_out((t - 8.55) / 0.6); hi = 250 * ease_out((t - 9.3) / 0.7)
+    if t > 8.55:
+        s = f"${lo:,.0f}K – " + (f"${hi:,.0f}K" if t > 9.3 else "?")
+        paste_c(im, text_img(s, ANTON(130), fill=A1, stroke=10), 540, 500, scale=ease_out_back((t - 8.55) / 0.25))
+    paste_c(im, F.range_bars(ROWS, 1, 150000, ps=[(t - x) / 0.5 for x in (10.6, 10.95, 11.35)], row_h=140), 540, 860)
+    paste_c(im, st["src"], 540, 1130, alpha=clamp((t - 10.6) / 0.3))
     im.alpha_composite(VIG)
-    return im
+    return punch(im, t, t0)
 
-# ---------------- 3  total (cash clip) ----------------
-def scene_total(t, k, st):
-    t0 = 21.45
+# ---------------- 3 monthly bills (receipt) ----------------
+BILLS = [("Fuel & propane", "$500–1.5K"), ("Insurance", "$200–400"), ("Commissary & parking", "$400–1.2K")]
+def scene_bills(t, k, st):
+    t0 = 11.96
+    if "src" not in st: st["src"] = src_tag("Source: DoorDash for Merchants, 2026")
+    im = F.bg_grid(t, "noir_o", glow_xy=(540, 800))
+    badge(im, t, t0)
+    r = F.receipt(BILLS, [(t - x) / 0.3 for x in (13.2, 13.7, 14.4)], ("PER MONTH", "$1.1K – $3.1K"), (t - 15.4) / 0.3)
+    paste_c(im, r, 540, 760, rot=-2 + 1.0 * math.sin(t * 1.3), scale=ease_out_back((t - t0) / 0.3, 1.3))
+    if t > 16.7:
+        paste_c(im, pill("+ FOOD & STAFF", ANTON(64), bg=NEG + (245,), fg=WHITE, padx=30, pady=8), 540, 1180,
+                scale=ease_out_back((t - 16.7) / 0.25))
+    paste_c(im, st["src"], 540, 1490, alpha=clamp((t - 13.2) / 0.3))
+    im.alpha_composite(VIG)
+    return punch(im, t, t0)
+
+# ---------------- 4 every $100 (split + profit) ----------------
+GROUPS = [(30, A2), (30, NEG), (35, GREY), (5, A1)]
+LEG = [("FOOD", "≈ $30", A2, 20.9), ("LABOR", "≈ $30", NEG, 22.3), ("EVERYTHING ELSE", "≈ $35", GREY, 23.1),
+       ("YOU KEEP", "≈ $5", A1, 25.1)]
+def scene_split(t, k, st):
+    t0 = 18.39
+    if "ti" not in st:
+        st["ti"] = big_title(["EVERY $100", "YOU SELL"], 110, WHITE, 10)
+        st["src"] = src_tag("Food: DoorDash · labor: Escoffier · margin: IBISWorld/CNBC")
+    im = F.bg_grid(t, "noir", glow_xy=(540, 900))
+    badge(im, t, t0)
+    paste_c(im, st["ti"], 540, 360, scale=ease_out_back((t - t0) / 0.3))
+    # cells fill in step with the narration: 30 food by 21.4, labor by 22.8, rest by 23.8, profit at 25.1
+    marks = [(20.9, 0), (21.4, 30), (22.3, 30), (22.8, 60), (23.1, 60), (23.8, 95), (25.1, 95), (25.5, 100)]
+    filled = 0
+    for (ta, na), (tb, nb) in zip(marks, marks[1:]):
+        if t >= ta: filled = na + (nb - na) * clamp((t - ta) / max(0.01, tb - ta))
+    wf = F.waffle(GROUPS, filled / 100, cell=50, gap=7)
+    paste_c(im, wf, 335, 840)
+    for i, (lab, val, col, ta) in enumerate(LEG):
+        if t < ta: continue
+        y = 640 + i * 105; q = ease_out_back((t - ta) / 0.25)
+        d = Image.new("RGBA", (420, 96), (0, 0, 0, 0)); dd = ImageDraw.Draw(d)
+        dd.rounded_rectangle([0, 12, 30, 42], 8, fill=col)
+        dd.text((44, 27), lab, font=PXB(30), fill=(220, 220, 220), anchor="lm")
+        dd.text((44, 74), val, font=ANTON(52), fill=col, anchor="lm")
+        paste_c(im, d, 850, y + 30, scale=q)
+    if t > 26.2:
+        paste_c(im, pill("≈ $15K / YEAR ON $297K", ANTON(66), bg=A1 + (250,), fg=INK, padx=30, pady=8), 540, 1185,
+                scale=ease_out_back((t - 26.2) / 0.25))
+    paste_c(im, st["src"], 540, 1520, alpha=clamp((t - 21) / 0.3), scale=0.92)
+    im.alpha_composite(VIG)
+    return punch(im, t, t0)
+
+# ---------------- 5 payback ----------------
+def scene_payback(t, k, st):
+    t0 = 28.59
+    if "ti" not in st:
+        st["ti"] = big_title(["PAYBACK", "TIME"], 130, WHITE, 10)
+        st["n"] = pill("at ≈ $15K profit a year", PSB(36), bg=(255, 255, 255, 30), fg=(230, 230, 230))
+    im = F.bg_grid(t, "noir_r", glow_xy=(540, 900))
+    badge(im, t, t0)
+    paste_c(im, st["ti"], 540, 380, scale=ease_out_back((t - t0) / 0.3))
+    paste_c(im, st["n"], 540, 560, alpha=clamp((t - t0 - 0.3) / 0.3))
+    p = (t - t0) / 4.0  # 0..1 across the scene; markers land when spoken (5 y at 30.0, 17 y at 32.5)
+    tl = F.year_timeline([(5, "$75K → 5 YRS", A1, (30.0 - t0) / 4.0), (17, "$250K → 17", NEG, (32.5 - t0) / 4.0)], p)
+    paste_c(im, tl, 540, 900)
+    im.alpha_composite(VIG)
+    return punch(im, t, t0)
+
+# ---------------- 6 hours / real hourly ----------------
+def scene_hours(t, k, st):
+    t0 = 33.33
     if "c" not in st:
-        st["c"] = Clip(CASH, 2.0, 4.8, cx=0.5, zoom0=1.15, zoom1=1.3, dark=0.45)
-        card = Image.new("RGBA", (900, 430), (0, 0, 0, 0))
-        card.alpha_composite(rrect((880, 410), 44, (0, 0, 0, 120)).filter(ImageFilter.GaussianBlur(12)), (12, 16))
-        card.alpha_composite(rrect((880, 410), 44, (250, 252, 250, 248)))
-        d = ImageDraw.Draw(card)
-        d.text((440, 70), "REALISTIC TOTAL TO START", font=PXB(40), fill=(40, 150, 110), anchor="mm")
-        d.line([(80, 120), (800, 120)], fill=(220, 225, 222), width=3)
-        st["card"] = card
+        st["c"] = Clip(CASH, 1.0, 7.2, cx=0.5, zoom0=1.15, zoom1=1.3, dark=0.68, blur=3)
+        st["src"] = src_tag("Homebase · Escoffier example · BLS, May 2025")
+        st["as"] = pill("$50K ÷ (70 h × 52 wks)", PSB(34), bg=(0, 0, 0, 150), fg=(230, 230, 230))
     im = st["c"].frame(); im.alpha_composite(VIG)
     badge(im, t, t0)
-    a = t - t0
-    c = st["card"].copy(); d = ImageDraw.Draw(c)
-    lo = 75 * ease_out((t - 23.3) / 0.8); hi = 250 * ease_out((t - 24.4) / 0.9)
-    ls = f"${lo:,.0f}K" if t > 23.3 else "$??"; hs = f"${hi:,.0f}K" if t > 24.4 else "$??"
-    d.text((440, 245), f"{ls} – {hs}", font=ANTON(130), fill=INK, anchor="mm")
-    d.text((440, 355), "truck + kitchen + permits + cash buffer", font=PSB(30), fill=(110, 120, 120), anchor="mm")
-    paste_c(im, c, 540, 640, scale=0.85 + 0.15 * ease_out_back(a / 0.35), alpha=clamp(a / 0.2))
-    return im
+    if t > 34.2:
+        paste_c(im, text_img("60–80 HRS / WEEK", ANTON(124), fill=A2, stroke=10), 540, 400,
+                scale=ease_out_back((t - 34.2) / 0.25))
+    vb = F.versus_bars([("You, solo (example)", 13.74, "≈ $14/hr", A2), ("Restaurant cook (median)", 17.98, "$17.98/hr", A1)],
+                       clamp((t - 37.1) / 0.6) * 0.5 + clamp((t - 39.5) / 0.6) * 0.5, 20)
+    paste_c(im, vb, 540, 790)
+    if t > 37.1: paste_c(im, st["as"], 540, 1000, alpha=clamp((t - 37.1) / 0.3))
+    paste_c(im, st["src"], 540, 1520, alpha=clamp((t - 34.2) / 0.3), scale=0.92)
+    return punch(im, t, t0)
 
-# ---------------- 4  revenue histogram ----------------
-HROWS = [("under\n$100K", 17.7, "18%"), ("$100K–\n$250K", 32.6, "33%"), ("$250K–\n$500K", 25.5, "26%"),
-         ("$500K–\n$1M", 15.0, "15%"), ("$1M+", 9.1, "9%")]
-def scene_rev(t, k, st):
-    t0 = 26.1
-    if "ti" not in st:
-        st["ti"] = big_title(["YEARLY SALES"], 120, WHITE, 10)
-        st["avg"] = pill("AVERAGE ≈ $297K", ANTON(64), bg=YEL + (245,), fg=INK, padx=34, pady=10)
-        st["half"] = pill("HALF MAKE UNDER $250K", PXB(46), bg=RED + (245,), fg=WHITE)
-        st["src"] = src_tag("U.S. Census Bureau · 2022 Economic Census")
-    im = F.bg_grid(t, "plum", glow_xy=(540, 900))
-    badge(im, t, t0)
-    paste_c(im, st["ti"], 540, 360, scale=ease_out_back((t - t0) / 0.35))
-    if t > 28.6: paste_c(im, st["avg"], 540, 500, scale=ease_out_back((t - 28.6) / 0.3))
-    hp = clamp((t - 31.7) / 0.3)
-    paste_c(im, F.histogram(HROWS, (t - 26.5) / 1.8, hi=(0, 1), height=640, color=(110, 120, 150), hcolor=RED, hi_p=hp), 540, 930)
-    if t > 31.7: paste_c(im, st["half"], 540, 620, scale=ease_out_back((t - 31.7) / 0.3))
-    paste_c(im, st["src"], 540, 1490, alpha=clamp((t - 27) / 0.3))
-    im.alpha_composite(VIG)
-    return im
-
-# ---------------- 5  margin split bar ----------------
-def scene_margin(t, k, st):
-    t0 = 34.55
-    if "ti" not in st:
-        st["ti"] = big_title(["PROFIT MARGIN", "≈ 5%"], 120, WHITE, 10)
-        st["src"] = src_tag("Avg. 2020–2025 · IBISWorld via CNBC")
-        st["note"] = pill("Profit = after food, wages, fuel & fees", PSB(30), bg=(0, 0, 0, 120), fg=(220, 225, 230), padx=22, pady=8)
-    im = F.bg_grid(t, "ember", glow_xy=(540, 900))
-    badge(im, t, t0)
-    paste_c(im, st["ti"], 540, 400, scale=ease_out_back((t - t0) / 0.35))
-    sb = F.split_bar([("COSTS", 0.95, RED, "≈ $282K"), ("PROFIT", 0.05, YEL, "≈ $15K")], (t - 36.4) / 1.6,
-                     width=260, height=500, label_w=470)
-    paste_c(im, sb, 540, 890)
-    if t > 38.8:
-        a = (t - 38.8)
-        paste_c(im, text_img("$297K", ANTON(84), fill=WHITE, stroke=8), 540 - 235, 590, alpha=clamp(a / 0.3))
-    paste_c(im, st["note"], 540, 1480, alpha=clamp((t - 37.5) / 0.3))
-    paste_c(im, st["src"], 540, 1550, alpha=clamp((t - 35.5) / 0.3))
-    im.alpha_composite(VIG)
-    return im
-
-# ---------------- 6  verdict ----------------
-CHK = ["Buy a used truck", "Keep the menu short", "Chase busy event spots"]
-CT = [44.95, 46.0, 46.95]
+# ---------------- 7 verdict ----------------
+CHK = ["Buy a used truck", "Keep the menu tight", "Book events, not just corners"]
 def scene_verdict(t, k, st):
-    t0 = 42.5
+    t0 = 40.27
     if "ti" not in st:
-        st["ti"] = big_title(["WORTH IT?"], 140, WHITE, 12)
-    im = F.bg_grid(t, "navy", glow_xy=(540, 700))
+        st["ti"] = big_title(["WORTH IT", "ONLY IF…"], 130, WHITE, 10)
+        st["job"] = pill("OR YOU JUST BOUGHT A JOB", ANTON(70), bg=NEG + (250,), fg=WHITE, padx=30, pady=10)
+    im = F.bg_grid(t, "noir", glow_xy=(540, 800))
     badge(im, t, t0)
-    paste_c(im, st["ti"], 540, 340, scale=ease_out_back((t - t0) / 0.3))
-    paste_c(im, F.gauge((t - 43.1) / 0.8, 0.5, ("NO", "ONLY IF LEAN", "YES"), size=620), 540, 680)
-    paste_c(im, F.checklist(CHK, [(t - x) / 0.35 for x in CT], width=860), 540, 1070)
+    paste_c(im, st["ti"], 540, 400, scale=ease_out_back((t - t0) / 0.3))
+    paste_c(im, F.checklist(CHK, [(t - x) / 0.3 for x in (41.3, 42.2, 43.0)], width=880), 540, 800)
+    if t > 43.95: paste_c(im, st["job"], 540, 1100, scale=ease_out_back((t - 43.95) / 0.25, 2.2), rot=-3)
     im.alpha_composite(VIG)
-    return im
+    return punch(im, t, t0)
 
-# ---------------- 7  outro ----------------
+# ---------------- 8 outro ----------------
 def scene_out(t, k, st):
-    t0 = 48.4
+    t0 = 45.36
     if "card" not in st:
-        st["card"] = F.end_card_wij(["U.S. Census Bureau, 2022 Economic Census", "Toast: food truck costs (2026)",
-                                     "CNBC / IBISWorld: food truck margins"])
-    a = t - t0
-    im = F.bg_grid(t, "navy", glow_xy=(540, 800))
-    tr = F.iso_truck(t, scale=1.1).filter(ImageFilter.GaussianBlur(6))
-    paste_c(im, tr, 540, 1250, alpha=0.5)
-    paste_c(im, st["card"], 540, 760, scale=0.85 + 0.15 * ease_out_back(a / 0.4), alpha=clamp(a / 0.2))
-    return im
+        st["card"] = F.end_card_wij(["U.S. Census Bureau 2022 · BLS May 2025", "Toast · DoorDash for Merchants (2026)",
+                                     "IBISWorld via CNBC · Escoffier · Homebase"])
+    im = F.bg_grid(t, "noir", glow_xy=(540, 800))
+    paste_c(im, F.iso_truck(t, scale=1.0).filter(ImageFilter.GaussianBlur(6)), 540, 1250, alpha=0.45)
+    paste_c(im, st["card"], 540, 760, scale=0.85 + 0.15 * ease_out_back((t - t0) / 0.3), alpha=clamp((t - t0) / 0.15))
+    return punch(im, t, t0)
 
-for _f in (scene_hook, scene_q, scene_start, scene_rev, scene_margin, scene_verdict, scene_out): _f.cheap_skip = True
-SCENES = [(0.0, 7.55, scene_hook), (7.55, 11.45, scene_q), (11.45, 21.45, scene_start), (21.45, 26.1, scene_total),
-          (26.1, 34.55, scene_rev), (34.55, 42.5, scene_margin), (42.5, 48.4, scene_verdict), (48.4, TOTAL, scene_out)]
+for _f in (scene_hook, scene_q, scene_start, scene_bills, scene_split, scene_payback, scene_verdict, scene_out):
+    _f.cheap_skip = True
+SCENES = [(0.0, 4.68, scene_hook), (4.68, 7.82, scene_q), (7.82, 11.96, scene_start), (11.96, 18.39, scene_bills),
+          (18.39, 28.59, scene_split), (28.59, 33.33, scene_payback), (33.33, 40.27, scene_hours),
+          (40.27, 45.36, scene_verdict), (45.36, TOTAL, scene_out)]
 
 if __name__ == "__main__":
-    cap = Captions(f"{VD}/words.json", TOTAL, fix={"worth": "Worth", "job": "Job", "U.S.": "US"})
-    cap.cy_override = {(0, 7.55): 1470, (48.4, TOTAL): 1400}
-    if len(sys.argv) > 1 and sys.argv[1] == "preview":
-        render(SCENES, cap, VD, preview={0: [2.2, 6.6], 1: [10.0], 2: [20.5], 3: [25.5], 4: [33.5], 5: [41.0], 6: [47.6], 7: [50.5]})
+    cap = Captions(f"{VD}/words.json", TOTAL, size=80)
+    cap.cy_override = {(0, 4.68): 1460, (45.36, TOTAL): 1400}
+    mode = sys.argv[1] if len(sys.argv) > 1 else "full"
+    if mode == "preview":
+        render(SCENES, cap, VD, preview={0: [1.2, 3.6], 1: [6.5], 2: [11.6], 3: [17.5], 4: [24.5, 27.5], 5: [33.0],
+                                         6: [39.9], 7: [44.8], 8: [47.5]})
     else:
         render(SCENES, cap, VD, which=[int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else None)
         from sk.audio import assemble
-        assemble(VD, len(SCENES), TOTAL, pops=[0.2, 4.85, 6.1, 9.3, 13.1, 16.16, 19.02, 23.3, 28.6, 31.7, 36.4, 38.8, 44.95, 46.0, 46.95],
-                 whooshes=[7.5, 11.4, 21.4, 26.05, 34.5, 42.45, 48.35], seed=11)
+        assemble(VD, len(SCENES), TOTAL, seed=14,
+                 pops=[0.15, 2.85, 8.55, 9.3, 10.6, 10.95, 11.35, 13.2, 13.7, 14.4, 15.4, 16.7, 20.9, 22.3, 23.1, 25.1,
+                       26.2, 30.0, 32.5, 34.2, 37.1, 39.5, 41.3, 42.2, 43.0, 43.95],
+                 whooshes=[4.68, 7.82, 11.96, 18.39, 28.59, 33.33, 40.27, 45.36])

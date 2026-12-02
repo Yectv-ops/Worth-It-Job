@@ -15,8 +15,10 @@ Every data scene must show est_badge() and every number must come from the sourc
 import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from .core import (W, H, ANTON, PBLK, PXB, PSB, YEL, WHITE, RED, GOLD, NAVY, NAVY2, INK, rrect, text_img,
+from . import core as C
+from .core import (W, H, ANTON, PBLK, PXB, PSB, WHITE, NAVY, NAVY2, INK, rrect, text_img,
                    paste_c, ease_out, ease_out_back, clamp, pill)
+def _a(c, k='YEL'): return getattr(C, k) if c is None else c
 
 # ---------------- backgrounds ----------------
 _BG = {}
@@ -25,6 +27,9 @@ PALETTES = {  # top colour, bottom colour, glow colour
     "plum": ((52, 26, 66), (12, 8, 22), (255, 120, 170)),
     "teal": ((10, 60, 66), (4, 16, 22), (90, 230, 220)),
     "ember": ((70, 34, 20), (16, 8, 6), (255, 170, 60)),
+    "noir": ((26, 26, 28), (5, 5, 6), (255, 214, 0)),
+    "noir_o": ((30, 22, 16), (6, 5, 4), (255, 122, 0)),
+    "noir_r": ((30, 16, 18), (6, 4, 5), (255, 72, 72)),
 }
 def bg_grid(t, variant="navy", grid=True, glow_xy=(540, 760)):
     key = (variant, grid)
@@ -53,7 +58,8 @@ def money(v, short=False):
         if v >= 1e6: return f"${v / 1e6:.1f}M"
         if v >= 1e3: return f"${v / 1e3:.0f}K"
     return f"${v:,.0f}"
-def counter_img(v, p, size=170, color=YEL, short=False, prefix="", suffix=""):
+def counter_img(v, p, size=170, color=None, short=False, prefix="", suffix=""):
+    color = _a(color)
     """Count-up from 0 to v at progress p (eased). Width is fixed to the final string to avoid jitter."""
     cur = v * ease_out(p)
     s = prefix + money(cur, short) + suffix
@@ -66,7 +72,8 @@ def est_badge(country="USA", cur="USD", extra="ESTIMATES"):
 def _label(d, xy, txt, f, fill=WHITE, anchor="la"):
     d.text(xy, txt, font=f, fill=fill, anchor=anchor)
 
-def range_bars(rows, p, vmax, width=920, row_h=150, color=YEL, title=None, ps=None):
+def range_bars(rows, p, vmax, width=920, row_h=150, color=None, title=None, ps=None):
+    color = _a(color)
     """rows: [(label, lo, hi, text)] ; each row animates in sequence over p. Draws a faint full track,
     a solid bar to lo and a striped extension lo->hi."""
     n = len(rows); top = 90 if title else 0
@@ -94,7 +101,8 @@ def range_bars(rows, p, vmax, width=920, row_h=150, color=YEL, title=None, ps=No
         if xl > 10: d.rounded_rectangle([0, by, xl, by + bh], 23, fill=color + (255,))
     return im
 
-def histogram(rows, p, hi=(), width=940, height=760, color=(120, 140, 170), hcolor=YEL, vmax=None, hi_p=1.0):
+def histogram(rows, p, hi=(), width=940, height=760, color=(120, 140, 170), hcolor=None, vmax=None, hi_p=1.0):
+    hcolor = _a(hcolor)
     """rows: [(label, value, value_text)]; hi: indices to highlight. Bars rise left->right."""
     n = len(rows); vmax = vmax or max(v for _, v, _ in rows) * 1.15
     im = Image.new("RGBA", (width, height), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -134,7 +142,8 @@ def split_bar(parts, p, width=360, height=1000, label_w=520):
         y += h
     return im
 
-def gauge(p, needle_to, labels=("NO", "MAYBE", "YES"), cols=(RED, GOLD, YEL), size=760):
+def gauge(p, needle_to, labels=("NO", "MAYBE", "YES"), cols=None, size=760):
+    cols = cols or (C.RED, C.GOLD, C.YEL)
     """Half-circle meter; needle_to in 0..1 (0 = far left)."""
     S = size; im = Image.new("RGBA", (S + 200, S // 2 + 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     cx, cy, r = S / 2 + 100, S / 2 + 140, S / 2 - 30
@@ -153,7 +162,8 @@ def gauge(p, needle_to, labels=("NO", "MAYBE", "YES"), cols=(RED, GOLD, YEL), si
     d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], fill=WHITE); d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=INK)
     return im
 
-def checklist(items, ps, width=900, color=YEL):
+def checklist(items, ps, width=900, color=None):
+    color = _a(color)
     """items: list of strings; ps: list of progress values per item."""
     rh = 118; im = Image.new("RGBA", (width, rh * len(items)), (0, 0, 0, 0))
     for i, (txt, q) in enumerate(zip(items, ps)):
@@ -184,7 +194,8 @@ def iso_box3(d, ox, oy, w, dpt, h, col, k=0.5):
     return P
 
 _TC = {}
-def iso_truck(t=0.0, body=(245, 245, 240), accent=YEL, scale=1.0, open_window=1.0):
+def iso_truck(t=0.0, body=(245, 245, 240), accent=None, scale=1.0, open_window=1.0):
+    accent = _a(accent)
     """Cached wrapper: animation loops every 50 frames (steam period), so frames are reused across scenes."""
     key = (int(round(t * 30)) % 50, round(scale, 3), body, accent, round(open_window, 2))
     if key not in _TC:
@@ -192,7 +203,8 @@ def iso_truck(t=0.0, body=(245, 245, 240), accent=YEL, scale=1.0, open_window=1.
         _TC[key] = _iso_truck((key[0]) / 30.0, body, accent, scale, open_window)
     return _TC[key]
 
-def _iso_truck(t=0.0, body=(245, 245, 240), accent=YEL, scale=1.0, open_window=1.0):
+def _iso_truck(t=0.0, body=(245, 245, 240), accent=None, scale=1.0, open_window=1.0):
+    accent = _a(accent)
     """Shaded isometric food truck (own design, no brand). Returns ~900x760 RGBA. open_window 0..1 lifts the awning."""
     S = 3; Wd, Ht = 1500 * S, 1400 * S
     im = Image.new("RGBA", (Wd, Ht), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -269,7 +281,7 @@ def _iso_truck(t=0.0, body=(245, 245, 240), accent=YEL, scale=1.0, open_window=1
     return im.resize((int(im.width / S * 0.62 * scale), int(im.height / S * 0.62 * scale)), Image.LANCZOS)
 _TRUCK_BB = {}
 
-def coin(d=140, col=GOLD):
+def coin(d=140, col=(255, 200, 70)):
     S = d * 3; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     dr.ellipse([S * 0.06, S * 0.16, S * 0.94, S * 0.94], fill=_shade(col, 0.62))
     dr.ellipse([S * 0.06, S * 0.06, S * 0.94, S * 0.84], fill=col)
@@ -278,7 +290,7 @@ def coin(d=140, col=GOLD):
     dr.ellipse([S * 0.24, S * 0.16, S * 0.42, S * 0.28], fill=(255, 255, 255, 120))
     return im.resize((d, d), Image.LANCZOS)
 
-def coin_stack(n, d=160, col=GOLD):
+def coin_stack(n, d=160, col=(255, 200, 70)):
     S = d; hh = int(S * 0.16); im = Image.new("RGBA", (S, S + hh * n), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     for k in range(n):
         y = S * 0.0 + hh * (n - k)
@@ -295,11 +307,11 @@ def end_card_wij(sources, note="Estimates only, not a guarantee of income.", fol
     sh = rrect((880, 720), 44, (0, 0, 0, 150)).filter(ImageFilter.GaussianBlur(12)); card.alpha_composite(sh, (12, 16))
     card.alpha_composite(rrect((880, 720), 44, (250, 252, 250, 250)))
     d = ImageDraw.Draw(card)
-    d.text((60, 52), "SOURCES", font=PXB(34), fill=(40, 150, 110))
+    d.text((60, 52), "SOURCES", font=PXB(34), fill=(120, 120, 120))
     for i, s in enumerate(sources[:4]):
         f = PXB(40)
         while f.getlength(s) > 760 and f.size > 26: f = PXB(f.size - 2)
-        d.ellipse([60, 122 + i * 66, 76, 138 + i * 66], fill=YEL)
+        d.ellipse([60, 122 + i * 66, 76, 138 + i * 66], fill=C.YEL)
         d.text((96, 130 + i * 66), s, font=f, fill=INK, anchor="lm")
     d.rounded_rectangle([40, 410, 840, 500], 26, fill=(255, 236, 228))
     f = PSB(32)
@@ -308,5 +320,86 @@ def end_card_wij(sources, note="Estimates only, not a guarantee of income.", fol
     d.line([(60, 540), (840, 540)], fill=(220, 225, 222), width=3)
     card.alpha_composite(coin(120), (60, 570))
     d.text((205, 568), "WORTH IT JOB", font=ANTON(80), fill=INK)
-    d.text((207, 660), follow, font=PSB(34), fill=(40, 150, 110))
+    d.text((207, 660), follow, font=PSB(34), fill=(110, 110, 110))
     return card
+
+# ---------------- more charts (added for 001 v2) ----------------
+def receipt(rows, ps, total=None, total_p=0.0, width=900, title="MONTHLY BILLS"):
+    """Paper receipt that prints line by line. rows: [(label, amount_text)], ps: per-row progress."""
+    rh = 92; head = 130; foot = 150 if total else 30
+    Hh = head + rh * len(rows) + foot
+    im = Image.new("RGBA", (width + 40, Hh + 60), (0, 0, 0, 0))
+    paper = Image.new("RGBA", (width, Hh), (248, 246, 238, 255)); d = ImageDraw.Draw(paper)
+    for x in range(0, width, 24):  # zig-zag torn bottom
+        d.polygon([(x, Hh), (x + 12, Hh - 14), (x + 24, Hh)], fill=(0, 0, 0, 0))
+    d.text((width / 2, 62), title, font=ANTON(64), fill=INK, anchor="mm")
+    d.line([(36, 112), (width - 36, 112)], fill=(150, 150, 150), width=3)
+    for i, ((lab, amt), q) in enumerate(zip(rows, ps)):
+        if q <= 0: continue
+        a = int(255 * clamp(q * 2)); y = head + i * rh + 40
+        d.text((40, y), lab, font=PXB(38), fill=(30, 30, 30, a), anchor="lm")
+        d.text((width - 40, y), amt, font=ANTON(56), fill=(30, 30, 30, a), anchor="rm")
+        for x in range(40, width - 40, 16): d.point((x, y + 40), fill=(170, 170, 170, a))
+    if total and total_p > 0:
+        y = head + rh * len(rows) + 60; a = int(255 * clamp(total_p * 2))
+        d.rectangle([24, y - 48, width - 24, y + 52], fill=C.YEL + (a,))
+        d.text((44, y), total[0], font=PXB(44), fill=(20, 20, 20, a), anchor="lm")
+        d.text((width - 44, y), total[1], font=ANTON(64), fill=(20, 20, 20, a), anchor="rm")
+    # reveal from top (printing)
+    vis = int(Hh * clamp(max([0.25] + [min(1, (head + (i + 1) * rh) / Hh) for i, q in enumerate(ps) if q > 0]) + (0.2 if total_p > 0 else 0)))
+    m = Image.new("L", paper.size, 0); ImageDraw.Draw(m).rectangle([0, 0, width, vis], fill=255)
+    paper.putalpha(Image.fromarray(np.minimum(np.array(paper.split()[3]), np.array(m))))
+    sh = Image.new("RGBA", paper.size, (0, 0, 0, 0)); sh.putalpha(paper.split()[3].point(lambda v: int(v * 0.6)))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)), (26, 30))
+    im.alpha_composite(paper, (20, 20))
+    return im
+
+def waffle(groups, p, cell=74, gap=8, cols=10):
+    """100-cell grid ($1 per cell). groups: [(n_cells, colour)] filled in order; p 0..1 fills cells progressively."""
+    n = sum(g[0] for g in groups); S = cols * cell + (cols - 1) * gap
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    colours = []
+    for k, c in groups: colours += [c] * k
+    shown = p * n
+    for i in range(100):
+        r, cidx = divmod(i, cols); x = cidx * (cell + gap); y = r * (cell + gap)
+        if i < len(colours) and i < shown:
+            q = clamp(shown - i); s = 0.6 + 0.4 * ease_out_back(q)
+            c = colours[i]; inset = cell * (1 - s) / 2
+            d.rounded_rectangle([x + inset, y + inset, x + cell - inset, y + cell - inset], 12, fill=c + (255,))
+        else:
+            d.rounded_rectangle([x, y, x + cell, y + cell], 12, fill=(255, 255, 255, 26))
+    return im
+
+def year_timeline(markers, p, years=20, width=940):
+    """Horizontal 0..years axis; markers: [(year, label, colour, appear_p)] drop in as p passes appear_p."""
+    Hh = 360; im = Image.new("RGBA", (width, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    y0 = 230; L = width - 60; x0 = 30
+    d.rounded_rectangle([x0, y0 - 10, x0 + L * ease_out(p), y0 + 10], 10, fill=(255, 255, 255, 200))
+    for yr in range(0, years + 1, 5):
+        x = x0 + L * yr / years
+        if yr / years <= ease_out(p) + 1e-6:
+            d.line([(x, y0 + 14), (x, y0 + 40)], fill=(220, 220, 220), width=5)
+            d.text((x, y0 + 50), f"{yr}y", font=PXB(34), fill=(220, 220, 220), anchor="ma")
+    for yr, lab, col, ap in markers:
+        q = clamp((p - ap) / 0.15)
+        if q <= 0: continue
+        x = x0 + L * yr / years; drop = (1 - ease_out_back(q)) * 80
+        d.ellipse([x - 22, y0 - 22 - drop, x + 22, y0 + 22 - drop], fill=col)
+        d.text((x, y0 - 50 - drop), lab, font=ANTON(64), fill=col, anchor="mb")
+    return im
+
+def versus_bars(rows, p, vmax, width=900, row_h=190):
+    """rows: [(label, value, value_text, colour)] -> thick horizontal bars, each grows in turn."""
+    im = Image.new("RGBA", (width, row_h * len(rows)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    n = len(rows)
+    for i, (lab, v, vt, col) in enumerate(rows):
+        q = ease_out(clamp(p * n - i))
+        if q <= 0: continue
+        y = i * row_h
+        d.text((0, y + 8), lab, font=PXB(42), fill=WHITE)
+        w = (width - 10) * v / vmax * q
+        d.rounded_rectangle([0, y + 70, max(40, w), y + 150], 26, fill=col)
+        d.text((max(40, w) - 20 if w > 260 else max(40, w) + 20, y + 110), vt, font=ANTON(62),
+               fill=INK if w > 260 else col, anchor="rm" if w > 260 else "lm")
+    return im

@@ -1,10 +1,65 @@
 [
- {"id": "hook", "text": "This food truck sells about $297,000 a year. The profit? Maybe $15,000.", "say": "This food truck sells about two hundred ninety-seven thousand dollars a year. The profit? Maybe fifteen thousand.", "pause": 0.3},
- {"id": "q", "text": "So is a food truck worth it? Let's run the U.S. numbers.", "pause": 0.3},
- {"id": "start", "text": "Startup first. The truck: $50K to $150K. Kitchen gear: $20K to $100K. Permits: a few hundred to $3K.", "say": "Startup first. The truck: fifty to a hundred fifty thousand. Kitchen gear: twenty to a hundred thousand. Permits: a few hundred to three thousand.", "pause": 0.25},
- {"id": "total", "text": "Realistic total: around $75K to $250K.", "say": "Realistic total: around seventy-five to two hundred fifty thousand.", "pause": 0.3},
- {"id": "rev", "text": "Census data puts the average truck near $297K in sales. But half of trucks make under $250K.", "say": "Census data puts the average truck near two hundred ninety-seven K in sales. But half of trucks make under two hundred fifty K.", "pause": 0.3},
- {"id": "margin", "text": "And margins are thin: about 5% on average. That's how $297K becomes roughly $15K.", "say": "And margins are thin: about five percent on average. That's how two ninety-seven K becomes roughly fifteen K.", "pause": 0.3},
- {"id": "verdict", "text": "Worth it? Only if you start lean: a used truck, a short menu, and busy event spots.", "pause": 0.3},
- {"id": "out", "text": "Estimates, not guarantees. Follow Worth It Job for more.", "pause": 0.5}
+ {
+  "id": "hook",
+  "text": "This food truck sells $297,000 a year. And its owner might earn less than a line cook.",
+  "say": "This food truck sells two hundred ninety-seven thousand dollars a year. And its owner might earn less than a line cook.",
+  "exaggeration": 0.7,
+  "pause": 0.15
+ },
+ {
+  "id": "q",
+  "text": "So, is a food truck worth it? Here are the real numbers.",
+  "say": "So, is a food truck worth it? Here are the real numbers.",
+  "pause": 0.15
+ },
+ {
+  "id": "start",
+  "text": "Getting started costs $75K to $250K: truck, kitchen and permits.",
+  "say": "Getting started costs seventy-five to two hundred fifty thousand. Truck, kitchen, and permits.",
+  "pause": 0.15
+ },
+ {
+  "id": "bills",
+  "text": "Then the monthly bills: fuel, insurance, commissary. About $1,100 to $3,100 before food and staff.",
+  "say": "Then the monthly bills. Fuel, insurance, commissary. About eleven hundred to thirty-one hundred dollars, before food and staff.",
+  "pause": 0.15
+ },
+ {
+  "id": "split",
+  "text": "Now take every $100 you sell. About $30 goes to food, $30 to labor, $35 to everything else.",
+  "say": "Now take every hundred dollars you sell. About thirty goes to food. Thirty to labor. Thirty-five to everything else.",
+  "pause": 0.1
+ },
+ {
+  "id": "profit",
+  "text": "You keep about $5. On $297K, that's roughly $15,000 a year.",
+  "say": "You keep about five. On two ninety-seven K, that's roughly fifteen thousand a year.",
+  "exaggeration": 0.7,
+  "pause": 0.15
+ },
+ {
+  "id": "payback",
+  "text": "A $75K truck takes about 5 years to pay back. A $250K build? 17.",
+  "say": "So a seventy-five K truck takes about five years to pay back. A two fifty K build? Seventeen.",
+  "pause": 0.15
+ },
+ {
+  "id": "hours",
+  "text": "Go solo and it's 60 to 80 hours a week. Pay yourself $50K, that's about $14 an hour. A restaurant cook's median? $18.",
+  "say": "Go solo, and it's sixty to eighty hours a week. Pay yourself fifty K, and that's about fourteen dollars an hour. A restaurant cook's median? Eighteen.",
+  "pause": 0.15
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if you buy used, keep the menu tight and book events. Otherwise you're buying yourself a job.",
+  "say": "Worth it? Only if you buy used, keep the menu tight, and book events. Otherwise, you're just buying yourself a job.",
+  "exaggeration": 0.65,
+  "pause": 0.2
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "say": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "pause": 0.3
+ }
 ]

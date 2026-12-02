@@ -15,7 +15,16 @@ The owner handles comments. Never reply to, delete or moderate comments.
   side hustles** (food truck, vending machines, car wash, cleaning business, laundromat…).
 - Format: 9:16, 1080x1920, **30–55 s**. A strong **hook in the first 2 seconds** (a surprising number on screen from
   frame ~5). Key numbers **written on screen**. Income/expense tables shown as **animated charts** (sk.fin). **Big
-  captions**. Natural voice: Kokoro **`am_michael`** (owner may change it).
+  captions**. **Fast pace** (owner's request): a new scene every 3–6 s, `punch()` zoom+flash cuts, short sentences,
+  voice tempo 1.06. **Go deep, not surface-level** (owner's request): beyond "it pays $X", cover where the money goes
+  (monthly bills, every-$100 split), payback time, hours and real hourly pay, entry requirements/time to start,
+  outlook, and an honest "worth it only if…" verdict.
+- **Voice**: Chatterbox default voice via `python -m sk.tts_cb VIDEO_DIR` (owner rejected Kokoro as robotic and
+  decided against cloning his own voice; never clone or imitate a real person). Upgrade path the owner may choose
+  later: ElevenLabs paid plan (free plan forbids commercial use).
+- **Look**: theme **"noir"** (`core.set_theme("noir")` at the top of scenes.py): black backgrounds, electric yellow
+  `YEL`, orange `GOLD`, red `RED`. Vary the bg variants (`noir`, `noir_o`, `noir_r`), chart types and layouts per
+  video, not the brand colours.
 - Visuals: stock video (Pixabay, Mixkit, Coverr) **only when the clip shows exactly what the narration says**.
   Otherwise build the shot yourself with sk.fin (iso 3D props, charts, counters). Never "close enough" footage.
 - **Numbers**: only from reliable sources (BLS OEWS / Occupational Outlook Handbook, Census, SBA, government data,
@@ -44,14 +53,21 @@ The owner handles comments. Never reply to, delete or moderate comments.
 ## Repo layout
 - `pipeline/setup.sh`: idempotent setup (ffmpeg, Kokoro, whisper, fonts). Cache in `$SK_CACHE` (default `~/.cache/sk`).
 - `pipeline/sk/core.py`: frame toolkit (`Clip`, `Captions`, `pill`, `big_title`, `text_img`, `render`, `contact_sheet`).
-  Brand colours: `YEL` is the **mint accent** (61,220,151), `GOLD`, `RED`, `NAVY`, `INK`.
+  Brand colours come from `set_theme("noir")`: `YEL` yellow accent, `GOLD` orange, `RED`, `INK`.
 - `pipeline/sk/fin.py`: **channel visual module**: `bg_grid(t, palette)`, `counter_img`, `est_badge`, `range_bars`,
   `histogram`, `split_bar`, `gauge`, `checklist`, iso 3D props (`iso_truck`, `iso_box3`, `coin`, `coin_stack`),
   `end_card_wij(sources)`. **Extend it with new iso props** (tools, vans, buildings, machines, uniforms-free figures…)
   and new chart types as topics need them; commit the additions. Cache heavy per-frame drawings like `iso_truck` does.
-- `pipeline/sk/tts.py` (`python -m sk.tts VIDEO_DIR am_michael`), `pipeline/sk/audio.py` (music, sfx, loudness, mp4).
+- `pipeline/sk/tts_cb.py` (`python -m sk.tts_cb VIDEO_DIR`): Chatterbox per line (cached in VIDEO_DIR/tts/ by text
+  hash), polish + tempo, whisper timings. Captions use the script's **display text** (`text`) mapped onto whisper
+  timings, because whisper rewrites spoken numbers (it turned "five years" into "$5,000"). Check the printed
+  TRANSCRIPT only for missing/garbled words; to redo one line, delete its wav in tts/ and rerun.
+  CPU cost: ~3 s of compute per second of speech (≈ 3 min per video) plus a one-time ~3 GB model download.
+- `pipeline/sk/tts.py` (Kokoro, fallback only if Chatterbox fails; tell the owner), `pipeline/sk/audio.py` (music,
+  sfx, loudness, mp4).
 - `videos/NNN-slug/`: `script.json`, `scenes.py`, `words.json`, `meta.json` (only these are committed).
-  `videos/001-food-truck/scenes.py` is the **reference implementation**: read it before writing a new one.
+  `videos/001-food-truck/scenes.py` (v2) is the **reference implementation**: read it before writing a new one.
+  sk.fin also has `receipt`, `waffle` (every-$100 grid), `year_timeline` (payback), `versus_bars`.
 - `data/log.json`: every video (topic, sources, style, title, schedule, vidIQ ids, YouTube id). `data/stats.json`.
 
 ## PRODUCTION run (2 videos)
@@ -62,12 +78,12 @@ Work unattended; make reasonable decisions. Use a task list.
 3. **Research**: get current figures from reliable sources (BLS for pay: median annual wage, employment outlook; for
    businesses: startup cost ranges, revenue, margins). Record every URL and the year of each figure. Double-check the
    arithmetic (run it in Python). If sources disagree, give a range and say so.
-4. **Script** (`script.json`, ~95–125 words, 30–55 s): hook with a number ≤ 2 s; the "is it worth it" question;
+4. **Script** (`script.json`, 30–55 s): hook with a number ≤ 2 s; the "is it worth it" question;
    2–4 data beats (pay/revenue, costs, time to start, outlook); an honest verdict with conditions ("worth it if…");
    outro "Estimates, not guarantees. Follow Worth It Job for more." Use `say` for numbers so they're spoken naturally
-   ("$297K" → "two hundred ninety-seven thousand").
-5. **Voice**: `python -m sk.tts videos/NNN-slug am_michael`. Read the transcript; then merge split tokens in
-   words.json (whisper splits "$297" + ",000", "U" + ".S.", "5" + "%"). See 001 for the merge snippet logic.
+   ("$297K" → "two hundred ninety-seven thousand"). ~140–170 spoken words fits 45–52 s at Chatterbox pace.
+5. **Voice**: `python -m sk.tts_cb videos/NNN-slug`. Read the transcript (missing or garbled words → regenerate that
+   line). Keep `text` (captions) and `say` (spoken) consistent in meaning; numbers in `say` as words.
 6. **Shot plan**: every line → a shot. Stock only for exact matches (look at the strip jpg). Charts for every number.
 7. **Build** `scenes.py` following 001: scenes cover 0 → total; est_badge at y 215; titles y 300–900; captions at
    y≈1330 (use `cy_override` when a prop sits low); keep y > 1600 and x > 980 clear (Shorts UI). Set
@@ -78,7 +94,7 @@ Work unattended; make reasonable decisions. Use a task list.
    30–55 s, 1080x1920, audio present; extract 8 frames from final.mp4 and look at them.
 10. **Metadata** (`meta.json`): title ≤ 100 chars with an emoji (number + curiosity); description with intro, the key
     numbers as a short table, "estimates, not financial advice, no guarantee", SOURCES with URLs, "Stock footage:
-    …" if used; 3–5 hashtags including #shorts; 5–8 tags; `containsSyntheticMedia` false (see brief).
+    …" if used, "AI voiceover"; 3–5 hashtags including #shorts; 5–8 tags; `containsSyntheticMedia` false (see brief).
 11. **Publish draft**: `python -m sk.publish videos/A/final.mp4 videos/B/final.mp4` (every line must say OK) →
     `vidiq_video_upload(url=raw_url)` for each → `vidiq_social_post_draft_create` with one YOUTUBE destination each:
     publishAt **12:00** (video A) and **18:00** (video B) today America/New_York (if passed, next day), privacy

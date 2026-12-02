@@ -1,6 +1,6 @@
 {
- "title": "Food Truck: $297K in Sales, $15K Profit? 🚚💸 Is It Worth It?",
- "description": "Is a food truck actually worth it? $297K in yearly sales can turn into roughly $15K of profit. Here are the US numbers.\n\nSTARTUP COSTS (USA, USD, estimates)\n• Truck: $50K–$150K\n• Kitchen & equipment: $20K–$100K\n• Permits & inspections: $300–$3K+\n• Realistic total: about $75K–$250K (incl. working capital)\n\nSALES & PROFIT\n• Average yearly sales: about $297K per truck (2022)\n• About half of trucks make under $250K a year\n• Average profit margin: about 5% (2020–2025) → ~$15K on $297K\n• Profit is what's left after food, wages, fuel and fees. If you work the truck yourself, any wage you pay yourself is part of those costs, so your personal income can be higher than the profit.\n\nThese are rough estimates and vary a lot by city, menu and season. Not financial advice and not a guarantee of income.\n\nSOURCES\n• U.S. Census Bureau, 2022 Economic Census (via Toast): https://pos.toasttab.com/blog/on-the-line/how-much-do-food-trucks-make\n• Toast, \"Food truck costs\" (Aug 2026): https://pos.toasttab.com/blog/on-the-line/food-truck-costs\n• CNBC citing IBISWorld, average food truck profit margin 2020–2025 (via Toast)\n\nStock footage: Coverr · Animations: Worth It Job\n\n#foodtruck #smallbusiness #sidehustle #startupcosts #shorts",
+ "title": "Food Truck: $297K in Sales… Less Than a Cook's Pay? 🚚💸",
+ "description": "A food truck can sell $297K a year and still pay its owner less than a line cook. Here are the real US numbers.\n\nTO START (USA, USD, estimates)\n• Truck $50K–$150K · kitchen gear $20K–$100K · permits $300–$3K+\n• Realistic total: about $75K–$250K\n\nMONTHLY BILLS (before food and staff)\n• Fuel & propane $500–$1,500 · insurance $200–$400 · commissary & parking $400–$1,200\n• About $1,100–$3,100 a month\n\nEVERY $100 IN SALES (rough split)\n• Food ≈ $30 (ingredients run 28–35% of sales)\n• Labor ≈ $30 (Escoffier's example truck)\n• Everything else ≈ $35 (fuel, commissary, insurance, fees, loan)\n• Profit ≈ $5 (average margin about 5%, 2020–2025) → ≈ $15K a year on $297K average sales (2022)\n\nPAYBACK at ≈ $15K profit a year: $75K setup ≈ 5 years, $250K build ≈ 17 years.\n\nHOURS: going solo often means 60–80 hours a week. Example: $50K owner pay ÷ (70 h × 52 weeks) ≈ $14/hour vs a $17.98/hour median for restaurant cooks (BLS, May 2025).\n\nWorth it if you buy used, keep the menu tight and book events. These are rough estimates that vary a lot by city, menu and season. Not financial advice and no guarantee of income.\n\nSOURCES\n• U.S. Census Bureau, 2022 Economic Census, via Toast: https://pos.toasttab.com/blog/on-the-line/how-much-do-food-trucks-make\n• Toast, food truck costs (2026): https://pos.toasttab.com/blog/on-the-line/food-truck-costs\n• DoorDash for Merchants, food truck costs (2026): https://merchants.doordash.com/en-us/blog/how-much-does-a-food-truck-cost\n• CNBC citing IBISWorld, average margin 2020–2025 (via Toast)\n• Escoffier, how much money food trucks make: https://www.escoffier.edu/blog/food-entrepreneurship/how-much-money-do-food-trucks-make/\n• Homebase, food truck costs: https://www.joinhomebase.com/blog/how-much-does-it-cost-to-start-a-food-truck\n• BLS Occupational Outlook Handbook, Cooks: https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm\n\nStock footage: Coverr · Animations: Worth It Job · AI voiceover\n\n#foodtruck #smallbusiness #sidehustle #startupcosts #shorts",
  "tags": [
   "food truck",
   "food truck business",
@@ -8,6 +8,7 @@
   "is a food truck worth it",
   "small business",
   "business ideas",
+  "side hustle",
   "worth it job"
  ],
  "hashtags": [
@@ -19,9 +20,14 @@
  ],
  "sources": [
   "https://pos.toasttab.com/blog/on-the-line/how-much-do-food-trucks-make",
-  "https://pos.toasttab.com/blog/on-the-line/food-truck-costs"
+  "https://pos.toasttab.com/blog/on-the-line/food-truck-costs",
+  "https://merchants.doordash.com/en-us/blog/how-much-does-a-food-truck-cost",
+  "https://www.escoffier.edu/blog/food-entrepreneurship/how-much-money-do-food-trucks-make/",
+  "https://www.joinhomebase.com/blog/how-much-does-it-cost-to-start-a-food-truck",
+  "https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm"
  ],
  "stock": "Coverr: calculating-expenses-with-cash-and-calculator",
- "voice": "Kokoro am_michael",
+ "voice": "Chatterbox default voice (sk.tts_cb)",
+ "theme": "noir",
  "containsSyntheticMedia": false
 }

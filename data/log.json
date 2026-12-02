@@ -3,21 +3,27 @@
   "n": 1,
   "slug": "001-food-truck",
   "date_made": "2026-12-02",
-  "topic": "Is a food truck worth it? startup costs, Census sales distribution, 5% margin",
+  "topic": "Is a food truck worth it? startup, monthly bills, where every $100 goes, payback years, real hourly pay vs cook median",
   "category": "small business / food",
   "country": "USA",
   "currency": "USD",
   "sources": [
    "https://pos.toasttab.com/blog/on-the-line/how-much-do-food-trucks-make",
    "https://pos.toasttab.com/blog/on-the-line/food-truck-costs",
+   "https://merchants.doordash.com/en-us/blog/how-much-does-a-food-truck-cost",
+   "https://www.escoffier.edu/blog/food-entrepreneurship/how-much-money-do-food-trucks-make/",
+   "https://www.joinhomebase.com/blog/how-much-does-it-cost-to-start-a-food-truck",
+   "https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm",
    "CNBC/IBISWorld via Toast"
   ],
-  "style": "navy grid + iso 3D food truck hook with coin rain and $297K count-up struck to $15K; teal range bars; cash-clip total card; plum histogram; ember split bar; gauge + checklist verdict; voice am_michael; music seed 11",
-  "title": "Food Truck: $297K in Sales, $15K Profit? 🚚💸 Is It Worth It?",
-  "duration_s": 52.8,
+  "style": "v2 noir theme (black/yellow/orange); truck+coin hook counter $297K -> 'less than a cook?'; receipt for monthly bills; 10x10 waffle for every $100; year timeline for payback; versus bars on cash clip; checklist + red stamp verdict; punch-zoom flash cuts; Chatterbox voice tempo 1.06; music seed 14",
+  "title": "Food Truck: $297K in Sales… Less Than a Cook's Pay? 🚚💸",
+  "duration_s": 48.8,
   "publish_at_et": null,
   "vidiq_post_id": null,
   "youtube_id": null,
-  "status": "awaiting owner approval"
+  "status": "awaiting owner approval",
+  "voice": "chatterbox",
+  "theme": "noir"
  }
 ]

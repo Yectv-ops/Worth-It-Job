@@ -33,7 +33,7 @@ The owner handles comments. Never reply to, delete or moderate comments.
 ## Accounts and tools
 | What | How |
 |---|---|
-| Publish | **vidIQ** (shared account). YouTube channel = Worth It Job, `platformAccountId` from `vidiq_social_account_list(platform=YOUTUBE)` (pick the Worth It Job row; never Solo Kitchen). **No Metricool** for this channel. |
+| Publish | **vidIQ** (shared account). YouTube channel = Worth It Job (@worthitjob, `platformAccountId` **UCz35RD3-E2sBBLgWGSDvTeQ**; confirm with `vidiq_social_account_list(platform=YOUTUBE)` (pick the Worth It Job row; never Solo Kitchen). **No Metricool** for this channel. |
 | Host video | `python -m sk.publish a.mp4 b.mp4` → raw GitHub URLs on branch `media/latest` (force-pushed) → `vidiq_video_upload(url=…)` → `uploadId` |
 | Draft + publish | `vidiq_social_post_draft_create` (destination YOUTUBE: title, text=description, tags, privacyStatus "public", publishAt ISO time with America/New_York offset, categoryId 27 Education) → show the owner → **only after the owner replies to approve**, `vidiq_social_post_publish(postId, revision)`. vidIQ requires explicit approval per post; a request or trigger is not approval. |
 | Research | WebSearch/WebFetch. vidIQ research tools cost credits shared with other channels: **≤ 2 credits per day** for this channel. |

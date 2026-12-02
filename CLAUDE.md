@@ -114,6 +114,11 @@ Work unattended; make reasonable decisions. Use a task list.
 4. Short **Turkish** report via SendUserMessage: one line per video, the better one and a likely reason, comparison
    with the running average after 3+ days, 1–2 concrete suggestions. Never invent numbers.
 
+## APPROVAL NOTIFICATIONS (owner's explicit request)
+Every time the owner's approval is needed (new drafts, re-drafts after changes, a slot about to be missed), send a
+**PushNotification** in addition to the SendUserMessage. In production runs, use send_later to remind him at 11:15 ET
+if the drafts are still unapproved.
+
 ## PROBLEM ALERTS (owner's explicit request, applies to every run)
 If anything goes wrong (setup or download failure, connector error, render or QA failure, a video not published, a
 missed slot, a draft refused by vidIQ, credit or quota limit, git push failure, or anything skipped or worked around),

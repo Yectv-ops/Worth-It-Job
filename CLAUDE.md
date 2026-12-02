@@ -108,7 +108,11 @@ Work unattended; make reasonable decisions. Use a task list.
 
 ## STATS run
 1. Read `data/log.json`; pick videos published 22–32 h ago. Fill in YouTube IDs (vidIQ post status / channel videos).
-2. vidIQ budget (owner approved): max **5 credits per STATS run** = one `vidiq_get_videos_by_ids` call with all window videos at once; no other paid vidIQ tool. 0 credits if no video is in the window.
+2. vidIQ budget (owner's decision): normally **5 credits**, max 10 per STATS run. First one `vidiq_channel_analytics` call
+   (YouTube Studio data, 5 cr: dimensions video, filter creatorContentType==shorts, last 7 days; views, engagedViews,
+   averageViewDuration, averageViewPercentage, subscribersGained, likes, comments, shares). Studio lags 24–48 h: only if
+   the window videos are missing, add one `vidiq_get_videos_by_ids` call (5 cr) for live public counts. No other paid tools.
+   Report the 2-day-old videos' completed Studio numbers too.
    Per video: views, likes, comments, avg view duration / % viewed, subscribers gained (whatever is available; say
    what's missing). Channel subscribers and total views.
 3. Append a snapshot to `data/stats.json`, commit, push.

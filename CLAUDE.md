@@ -108,7 +108,8 @@ Work unattended; make reasonable decisions. Use a task list.
 
 ## STATS run
 1. Read `data/log.json`; pick videos published 22–32 h ago. Fill in YouTube IDs (vidIQ post status / channel videos).
-2. Per video: views, likes, comments, avg view duration / % viewed, subscribers gained (whatever is available; say
+2. vidIQ budget (owner approved): max **5 credits per STATS run** = one `vidiq_get_videos_by_ids` call with all window videos at once; no other paid vidIQ tool. 0 credits if no video is in the window.
+   Per video: views, likes, comments, avg view duration / % viewed, subscribers gained (whatever is available; say
    what's missing). Channel subscribers and total views.
 3. Append a snapshot to `data/stats.json`, commit, push.
 4. Short **Turkish** report via SendUserMessage: one line per video, the better one and a likely reason, comparison

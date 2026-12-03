@@ -42,12 +42,13 @@
   "title": "Electrician: $63K a Year With No Degree… Is It Worth It? ⚡💵",
   "duration_s": 51.2,
   "publish_at_et": "2026-12-03T12:00:00-05:00",
-  "buffer_post_id": null,
-  "published_via": "buffer (pending)",
+  "buffer_post_id": "6b11486e8bf2d5522a121343",
+  "published_via": "buffer",
   "youtube_id": null,
-  "status": "approved by owner 2026-12-03 13:30 TR; NOT scheduled yet: no public video URL (repo push blocked)",
+  "status": "approved by owner 2026-12-03; scheduled in Buffer 2026-12-03 13:46 TR",
   "voice": "chatterbox",
-  "theme": "noir"
+  "theme": "noir",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-03/002-electrician.mp4"
  },
  {
   "n": 3,
@@ -67,11 +68,12 @@
   "title": "Vending Machines: $583 a Month… and Still Losing Money? 🥤💸",
   "duration_s": 49.2,
   "publish_at_et": "2026-12-03T18:00:00-05:00",
-  "buffer_post_id": null,
-  "published_via": "buffer (pending)",
+  "buffer_post_id": "6b11486fa89de4ba5f54dd19",
+  "published_via": "buffer",
   "youtube_id": null,
-  "status": "approved by owner 2026-12-03 13:30 TR; NOT scheduled yet: no public video URL (repo push blocked)",
+  "status": "approved by owner 2026-12-03; scheduled in Buffer 2026-12-03 13:46 TR",
   "voice": "chatterbox",
-  "theme": "noir"
+  "theme": "noir",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-03/003-vending-machines.mp4"
  }
 ]

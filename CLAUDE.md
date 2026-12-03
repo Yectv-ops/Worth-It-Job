@@ -138,3 +138,17 @@ alert the owner right away in **Turkish** with SendUserMessage **and** a push no
 available). Say what happened, which video or slot it affects, what you already did, and whether the owner needs to
 act. Keep going with whatever still works. Never end a run silently; if you can't finish, your last action is the
 alert. STATS runs also do a health check: videos still waiting for approval, past-due or errored Buffer posts.
+
+## Skills (owner's decision, 4 Dec 2026)
+The owner's Claude account has the yt-* YouTube skills (names like `yt-script`, `yt-package`, `yt-seo`, `yt-viral`, possibly prefixed `anthropic-skills:`). In every PRODUCTION run, if the Skill tool lists them, load and use them:
+- **yt-script**: after research, generate at least 3 hook options with it, score them, and pick the best one that fits this channel's rules; use its retention-beat structure for the script.
+- **yt-package**: run every title through it before publishing (truncation, duplication, vagueness, natural English). For Shorts the "thumbnail" is frame 0: check the first-frame text with it too.
+- **yt-seo**: write the first two lines of the description and the tags with it, aimed at what a viewer would actually search.
+- **Weekly trends**: a weekly scheduled task writes `data/trends.md` (what is working in this niche right now, found with yt-viral and the YouTube Data API). Read it before choosing topics and hooks.
+Channel hard rules (facts, sources, length limits, language, no guarantees, credit budgets) always win over a skill's suggestion. Never let a skill spend vidIQ credits. If the skills are not available in a run, continue without them and mention it in the report.
+
+## Audio library (owner's decision, 4 Dec 2026)
+ElevenLabs-generated, owned by the channel (paid plan, commercial use OK). Use these instead of synthesized beds/effects:
+- `brand/audio/music/wij_bed_1.mp3` (funky hip-hop, 100 BPM) and `wij_bed_2.mp3` (bouncy pizzicato/marimba, 105 BPM): 60 s instrumental beds at -18 LUFS. Alternate between videos (log which one). Mix ~18–22 dB under the voice, duck further while words are spoken, fade in 0.3 s / out 1 s, trim to the video length.
+- `brand/audio/sfx/*.wav` (peak -1 dBFS): `whoosh_soft`/`whoosh_fast` scene changes, `tick_number` a number lands, `counter_ticks` during count-ups, `cash_register` money moments, `pop_in` Penny appears, `stamp_thunk` the verdict stamp, `error_buzz` a "NOT WORTH IT" or a bad number. Effects ~10–14 dB under the voice, never on top of a key spoken number, at most one effect per second.
+- Update `pipeline/sk/audio.py` to use these files (keep the synth bed only as a fallback if a file is missing) and commit the change.

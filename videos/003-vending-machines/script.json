@@ -1,0 +1,65 @@
+[
+ {
+  "id": "hook",
+  "text": "The average vending machine sells $583 a month. One machine can still lose you money.",
+  "say": "The average vending machine sells five hundred eighty-three dollars a month. And one machine can still lose you money.",
+  "exaggeration": 0.7,
+  "pause": 0.15
+ },
+ {
+  "id": "q",
+  "text": "So, are vending machines worth it? Here's the math.",
+  "say": "So, are vending machines worth it? Here's the math.",
+  "pause": 0.15
+ },
+ {
+  "id": "start",
+  "text": "A used setup costs about $2,000 to $4,700: machine, card reader, first stock and delivery.",
+  "say": "A used setup costs about two thousand to forty-seven hundred dollars. Machine, card reader, first stock, and delivery.",
+  "pause": 0.15
+ },
+ {
+  "id": "split",
+  "text": "Now take every $100 in sales. About $50 buys the snacks. $15 goes to the location. $5 to card fees.",
+  "say": "Now take every hundred dollars in sales. About fifty buys the snacks. Fifteen goes to the location. Five to card fees.",
+  "pause": 0.1
+ },
+ {
+  "id": "keep",
+  "text": "You keep about $30, before gas, insurance and repairs.",
+  "say": "You keep about thirty. Before gas, insurance, and repairs.",
+  "exaggeration": 0.7,
+  "pause": 0.15
+ },
+ {
+  "id": "one",
+  "text": "One machine at $583? About $70 a month left. At $309, what small operators reported? You're in the red.",
+  "say": "One machine at five eighty-three? About seventy dollars a month left. At three oh nine, what small operators reported? You're in the red.",
+  "pause": 0.15
+ },
+ {
+  "id": "ten",
+  "text": "With ten machines, you share the gas and insurance: about $1,480 a month. A $3,000 machine pays back in about 20 months.",
+  "say": "With ten machines, you share the gas and insurance. About fourteen eighty a month. So a three thousand dollar machine pays back in about twenty months.",
+  "pause": 0.15
+ },
+ {
+  "id": "time",
+  "text": "One Dallas operator services 35 machines in two days, every two weeks.",
+  "say": "One Dallas operator services thirty-five machines in two days, every two weeks.",
+  "pause": 0.15
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if you land busy spots, buy used and grow a route. One machine is a hobby, and that's before taxes.",
+  "say": "Worth it? Only if you land busy spots, buy used, and grow a route. One machine is a hobby. And that's before taxes.",
+  "exaggeration": 0.65,
+  "pause": 0.2
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "say": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "pause": 0.3
+ }
+]

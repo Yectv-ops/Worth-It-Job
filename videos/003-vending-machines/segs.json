@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "text": "The average vending machine sells $583 a month. One machine can still lose you money.",
+  "start": 0.2,
+  "end": 4.736
+ },
+ {
+  "id": "q",
+  "text": "So, are vending machines worth it? Here's the math.",
+  "start": 4.886,
+  "end": 7.145
+ },
+ {
+  "id": "start",
+  "text": "A used setup costs about $2,000 to $4,700: machine, card reader, first stock and delivery.",
+  "start": 7.295,
+  "end": 13.128
+ },
+ {
+  "id": "split",
+  "text": "Now take every $100 in sales. About $50 buys the snacks. $15 goes to the location. $5 to card fees.",
+  "start": 13.278,
+  "end": 17.91
+ },
+ {
+  "id": "keep",
+  "text": "You keep about $30, before gas, insurance and repairs.",
+  "start": 18.01,
+  "end": 21.038
+ },
+ {
+  "id": "one",
+  "text": "One machine at $583? About $70 a month left. At $309, what small operators reported? You're in the red.",
+  "start": 21.188,
+  "end": 27.748
+ },
+ {
+  "id": "ten",
+  "text": "With ten machines, you share the gas and insurance: about $1,480 a month. A $3,000 machine pays back in about 20 months.",
+  "start": 27.898,
+  "end": 34.617
+ },
+ {
+  "id": "time",
+  "text": "One Dallas operator services 35 machines in two days, every two weeks.",
+  "start": 34.767,
+  "end": 38.828
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if you land busy spots, buy used and grow a route. One machine is a hobby, and that's before taxes.",
+  "start": 38.978,
+  "end": 45.196
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 45.396,
+  "end": 48.266
+ }
+]

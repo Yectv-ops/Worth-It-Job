@@ -25,5 +25,53 @@
   "status": "scheduled (approved by owner)",
   "voice": "chatterbox",
   "theme": "noir"
+ },
+ {
+  "n": 2,
+  "slug": "002-electrician",
+  "date_made": "2026-12-03",
+  "topic": "Is becoming an electrician worth it? median vs all workers, pay spread, 4-5 yr paid apprenticeship (~$15/h start), industry medians, outlook +9%, risks, verdict",
+  "category": "job / skilled trade",
+  "country": "USA",
+  "currency": "USD",
+  "sources": [
+   "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "https://ieci.org/?p=11945"
+  ],
+  "style": "versus hook (electrician vs all workers) with new iso breaker panel + bolt; histogram pay ladder; versus bars; Y1-Y5 apprenticeship blocks + hours counter + half-filled pay meter; industry bars; rising line chart; warning triangles; checklist + gauge; timing from sk.vid.Timing; music seed 21",
+  "title": "Electrician: $63K a Year With No Degree… Is It Worth It? ⚡💵",
+  "duration_s": 51.2,
+  "publish_at_et": "2026-12-03T12:00:00-05:00",
+  "buffer_post_id": null,
+  "published_via": "buffer (pending)",
+  "youtube_id": null,
+  "status": "approved by owner 2026-12-03 13:30 TR; NOT scheduled yet: no public video URL (repo push blocked)",
+  "voice": "chatterbox",
+  "theme": "noir"
+ },
+ {
+  "n": 3,
+  "slug": "003-vending-machines",
+  "date_made": "2026-12-03",
+  "topic": "Are vending machines worth it? $583/mo avg sales, used setup cost, every $100 split, one machine +$70 vs -$11, ten-machine route $1,480/mo and 20-month payback, operator time, verdict",
+  "category": "small business / side hustle",
+  "country": "USA",
+  "currency": "USD",
+  "sources": [
+   "https://www.nerdwallet.com/business/learn/how-to-start-a-vending-machine-business",
+   "https://thehustle.co/the-economics-of-vending-machines/",
+   "https://www.vending.com/blog/the-true-cost-of-vending-machines/",
+   "https://www.zenbusiness.com/start-a-business/retail/vending-machine-route-business/"
+  ],
+  "style": "myth-buster hook with new iso vending machine (dropping snack); big range + receipt; tall split column with nudged labels; +/- profit cards; 10-machine grid + month payback bar; 14-day calendar; checklist + red stamp; music seed 27",
+  "title": "Vending Machines: $583 a Month… and Still Losing Money? 🥤💸",
+  "duration_s": 49.2,
+  "publish_at_et": "2026-12-03T18:00:00-05:00",
+  "buffer_post_id": null,
+  "published_via": "buffer (pending)",
+  "youtube_id": null,
+  "status": "approved by owner 2026-12-03 13:30 TR; NOT scheduled yet: no public video URL (repo push blocked)",
+  "voice": "chatterbox",
+  "theme": "noir"
  }
 ]

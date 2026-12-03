@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "text": "Electricians earn a median $63,190 a year. No degree. And you get paid while you train.",
+  "start": 0.2,
+  "end": 5.632
+ },
+ {
+  "id": "q",
+  "text": "So, is becoming an electrician worth it? Here are the real U.S. numbers.",
+  "start": 5.782,
+  "end": 9.458
+ },
+ {
+  "id": "ladder",
+  "text": "The pay spread is huge. The bottom 10% make under $42,640. The top 10%? Over $108,510.",
+  "start": 9.608,
+  "end": 15.549
+ },
+ {
+  "id": "vs",
+  "text": "The median for all U.S. workers is $50,980. Electricians make about $12,000 more.",
+  "start": 15.699,
+  "end": 20.316
+ },
+ {
+  "id": "train",
+  "text": "The catch: a 4 to 5 year apprenticeship, about 2,000 paid hours a year.",
+  "start": 20.466,
+  "end": 24.242
+ },
+ {
+  "id": "appr",
+  "text": "Apprentices often start near half the full rate. That's roughly $15 an hour.",
+  "start": 24.342,
+  "end": 27.862
+ },
+ {
+  "id": "where",
+  "text": "Where you work matters. Government: $79,820. Manufacturing: $74,550.",
+  "start": 28.012,
+  "end": 32.206
+ },
+ {
+  "id": "outlook",
+  "text": "Jobs are projected to grow 9% by 2035, about 72,700 openings a year.",
+  "start": 32.356,
+  "end": 37.533
+ },
+ {
+  "id": "risk",
+  "text": "The real cost? Shocks, falls and burns. Overtime is common, and most states require a license.",
+  "start": 37.683,
+  "end": 42.681
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Yes, if you can live on apprentice pay for a few years and don't mind hard physical work.",
+  "start": 42.831,
+  "end": 47.229
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 47.429,
+  "end": 50.299
+ }
+]

@@ -115,7 +115,7 @@ def histogram(rows, p, hi=(), width=940, height=760, color=(120, 140, 170), hcol
         if h > 2:
             d.rounded_rectangle([x0, base - h, x0 + bw, base], 18, fill=c + (255,))
             d.rectangle([x0, base - min(h, 18), x0 + bw, base], fill=c + (255,))
-            d.rounded_rectangle([x0 + 8, base - h + 8, x0 + 22, base - 8], 7, fill=(255, 255, 255, 60))
+            if h > 20: d.rounded_rectangle([x0 + 8, base - h + 8, x0 + 22, base - 8], 7, fill=(255, 255, 255, 60))
             f = PXB(40); d.text((x0 + bw / 2, base - h - 12), vt, font=f, fill=WHITE, anchor="mb")
         lf = PSB(28)
         for li, ln in enumerate(lab.split("\n")):
@@ -123,19 +123,20 @@ def histogram(rows, p, hi=(), width=940, height=760, color=(120, 140, 170), hcol
     return im
 
 def split_bar(parts, p, width=360, height=1000, label_w=520):
-    """parts: [(label, share 0..1, color, text)] from top to bottom. The column fills downwards from the top,
-    each part revealing in turn; labels slide in on the right."""
+    """parts: [(label, share 0..1, color, text[, label_dy])] from top to bottom. The column fills downwards from the
+    top, each part revealing in turn; labels slide in on the right. label_dy nudges a label (small adjacent parts)."""
     im = Image.new("RGBA", (width + label_w, height + 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, width, height], 30, fill=(255, 255, 255, 22))
     y = 0; n = len(parts)
-    for i, (lab, sh, col, txt) in enumerate(parts):
+    for i, pt in enumerate(parts):
+        lab, sh, col, txt = pt[:4]; ldy = pt[4] if len(pt) > 4 else 0
         q = ease_out(clamp(p * n - i))
         h = height * sh
         if q > 0:
             hh = max(6, h * q)
             d.rounded_rectangle([0, y, width, y + hh], 30 if sh > 0.1 else 8, fill=col + (255,))
             a = int(255 * q)
-            cy = y + h / 2 if sh > 0.1 else y + h / 2 + 10
+            cy = (y + h / 2 if sh > 0.1 else y + h / 2 + 10) + ldy
             d.line([(width + 10, cy), (width + 50, cy)], fill=col + (a,), width=5)
             d.text((width + 64, cy - 8), txt, font=ANTON(76 if sh < 0.5 else 70), fill=col + (a,), anchor="ls")
             d.text((width + 66, cy + 6), lab, font=PXB(36), fill=(230, 235, 240, a), anchor="lt")
@@ -403,3 +404,111 @@ def versus_bars(rows, p, vmax, width=900, row_h=190):
         d.text((max(40, w) - 20 if w > 260 else max(40, w) + 20, y + 110), vt, font=ANTON(62),
                fill=INK if w > 260 else col, anchor="rm" if w > 260 else "lm")
     return im
+
+# ---------------- props added for 002 electrician / 003 vending (2026-12-03) ----------------
+def _face_quad(P, dpt, x0, x1, z0, z1):
+    """Rectangle on the front-left face (y = dpt) of an iso_box3, x in 0..w, z in 0..h."""
+    return [P(x0, dpt, z0), P(x1, dpt, z0), P(x1, dpt, z1), P(x0, dpt, z1)]
+
+def bolt(d=160, col=None):
+    """Lightning-bolt icon (electricity), d px tall."""
+    col = _a(col); S = d * 3; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    pts = [(0.58, 0.02), (0.18, 0.56), (0.45, 0.56), (0.36, 0.98), (0.82, 0.40), (0.54, 0.40), (0.70, 0.02)]
+    dr.polygon([(x * S + 10, y * S + 14) for x, y in pts], fill=(0, 0, 0, 120))
+    dr.polygon([(x * S, y * S) for x, y in pts], fill=col, outline=_shade(col, 0.6), width=int(S * 0.02))
+    return im.resize((d, d), Image.LANCZOS)
+
+_PC = {}
+def iso_panel(t=0.0, scale=1.0, door=1.0):
+    """Isometric electrical breaker panel (own design): grey box, open front, two rows of breakers with
+    status LEDs that blink; a spark flickers at the main breaker. Cached per frame (loops every 24 frames)."""
+    key = (int(round(t * 30)) % 24, round(scale, 3), round(door, 2))
+    if key in _PC: return _PC[key]
+    if len(_PC) > 300: _PC.clear()
+    tt = key[0] / 30.0
+    S = 3; im = Image.new("RGBA", (900 * S, 1100 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    dpt, depth, h = 440 * S, 120 * S, 640 * S
+    ox, oy = 250 * S, 900 * S
+    P = iso_box3(d, ox, oy, dpt, depth, h, (150, 156, 166))
+    def Q(y, z): return P(y, depth, z)
+    d.polygon([Q(0.06 * dpt, 0.05 * h), Q(0.94 * dpt, 0.05 * h), Q(0.94 * dpt, 0.95 * h), Q(0.06 * dpt, 0.95 * h)],
+              fill=(38, 40, 48))
+    for col_i in range(2):
+        for r in range(6):
+            y0 = (0.14 + col_i * 0.42) * dpt; y1 = y0 + 0.30 * dpt
+            z1 = (0.80 - r * 0.12) * h; z0 = z1 - 0.08 * h
+            d.polygon([Q(y0, z0), Q(y1, z0), Q(y1, z1), Q(y0, z1)], fill=(220, 222, 226))
+            d.polygon([Q(y0 + 0.10 * dpt, z0 + 0.02 * h), Q(y0 + 0.20 * dpt, z0 + 0.02 * h),
+                       Q(y0 + 0.20 * dpt, z1 - 0.02 * h), Q(y0 + 0.10 * dpt, z1 - 0.02 * h)], fill=(60, 62, 70))
+            on = (r * 7 + col_i * 3 + int(tt * 10)) % 5 != 0
+            lx, ly = Q(y1 - 0.04 * dpt, (z0 + z1) / 2)
+            c = (61, 220, 151) if on else (255, 72, 72)
+            d.ellipse([lx - 9 * S, ly - 9 * S, lx + 9 * S, ly + 9 * S], fill=c)
+    d.polygon([Q(0.14 * dpt, 0.86 * h), Q(0.86 * dpt, 0.86 * h), Q(0.86 * dpt, 0.92 * h), Q(0.14 * dpt, 0.92 * h)],
+              fill=C.YEL)
+    # spark
+    sx, sy = Q(0.5 * dpt, 0.89 * h)
+    if key[0] % 8 < 3:
+        for k in range(7):
+            a = k * 2 * math.pi / 7 + tt * 9; L = (40 + 30 * ((k + key[0]) % 3)) * S
+            d.line([(sx, sy), (sx + math.cos(a) * L, sy + math.sin(a) * L)], fill=(255, 245, 160), width=5 * S)
+    bb = im.getbbox(); im = im.crop(bb)
+    out = im.resize((int(im.width / S * 0.9 * scale), int(im.height / S * 0.9 * scale)), Image.LANCZOS)
+    _PC[key] = out
+    return out
+
+_VC = {}
+def iso_vending(t=0.0, scale=1.0, body=None, drop=-1.0):
+    """Isometric snack vending machine (own design, no brand): coloured cabinet, glass front with 5 rows of snacks,
+    keypad + card reader on the side column, glowing top sign. drop in 0..1 animates one snack falling (or -1 = none).
+    Cached per (frame%30, scale, drop)."""
+    body = body or C.GOLD
+    key = (int(round(t * 30)) % 30, round(scale, 3), body, round(drop, 2))
+    if key in _VC: return _VC[key]
+    if len(_VC) > 300: _VC.clear()
+    tt = key[0] / 30.0
+    S = 3; im = Image.new("RGBA", (1000 * S, 1300 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    dpt, depth, h = 520 * S, 230 * S, 900 * S   # dpt = width of the front (visible left) face
+    ox, oy = 300 * S, 1000 * S
+    P = iso_box3(d, ox, oy, dpt, depth, h, body)
+    def Q(y, z): return P(y, depth, z)   # front face (plane y = depth); y runs 0..dpt left -> right on screen
+    # glass window
+    gy0, gy1, gz0, gz1 = 0.05 * dpt, 0.70 * dpt, 0.30 * h, 0.95 * h
+    d.polygon([Q(gy0, gz0), Q(gy1, gz0), Q(gy1, gz1), Q(gy0, gz1)], fill=(24, 30, 40))
+    snack_cols = [(255, 72, 72), (61, 160, 255), (255, 214, 0), (61, 220, 151), (255, 122, 0), (200, 120, 255)]
+    for r in range(5):
+        z0 = gz0 + 0.03 * h + r * 0.125 * h
+        d.polygon([Q(gy0, z0), Q(gy1, z0), Q(gy1, z0 + 0.012 * h), Q(gy0, z0 + 0.012 * h)], fill=(160, 166, 176))
+        for c in range(5):
+            y0 = gy0 + 0.02 * dpt + c * 0.128 * dpt; y1 = y0 + 0.10 * dpt
+            col = snack_cols[(r * 2 + c) % len(snack_cols)]
+            d.polygon([Q(y0, z0 + 0.014 * h), Q(y1, z0 + 0.014 * h), Q(y1, z0 + 0.10 * h), Q(y0, z0 + 0.10 * h)],
+                      fill=col)
+    # falling snack
+    if 0 <= drop <= 1:
+        zz = gz0 + 0.3 * h - 0.28 * h * ease_out(drop) ** 2
+        y0 = gy0 + 0.3 * dpt
+        d.polygon([Q(y0, zz), Q(y0 + 0.1 * dpt, zz), Q(y0 + 0.1 * dpt, zz + 0.08 * h), Q(y0, zz + 0.08 * h)],
+                  fill=(255, 214, 0))
+    # pickup slot
+    d.polygon([Q(0.08 * dpt, 0.08 * h), Q(0.66 * dpt, 0.08 * h), Q(0.66 * dpt, 0.20 * h), Q(0.08 * dpt, 0.20 * h)],
+              fill=(15, 15, 18))
+    # side column: screen, keypad, card reader
+    d.polygon([Q(0.75 * dpt, 0.80 * h), Q(0.95 * dpt, 0.80 * h), Q(0.95 * dpt, 0.90 * h), Q(0.75 * dpt, 0.90 * h)],
+              fill=(61, 220, 151) if key[0] % 20 < 14 else (30, 120, 90))
+    for r in range(4):
+        for c in range(3):
+            y0 = 0.77 * dpt + c * 0.06 * dpt; z1 = 0.74 * h - r * 0.05 * h
+            d.polygon([Q(y0, z1 - 0.035 * h), Q(y0 + 0.045 * dpt, z1 - 0.035 * h), Q(y0 + 0.045 * dpt, z1),
+                       Q(y0, z1)], fill=(230, 230, 235))
+    d.polygon([Q(0.78 * dpt, 0.36 * h), Q(0.92 * dpt, 0.36 * h), Q(0.92 * dpt, 0.50 * h), Q(0.78 * dpt, 0.50 * h)],
+              fill=(30, 30, 36))
+    d.polygon([Q(0.80 * dpt, 0.44 * h), Q(0.90 * dpt, 0.44 * h), Q(0.90 * dpt, 0.47 * h), Q(0.80 * dpt, 0.47 * h)],
+              fill=(61, 160, 255))
+    # top sign glow
+    d.polygon([Q(0.05 * dpt, 0.965 * h), Q(0.95 * dpt, 0.965 * h), Q(0.95 * dpt, 0.995 * h), Q(0.05 * dpt, 0.995 * h)],
+              fill=(255, 255, 255, 200 + int(55 * math.sin(tt * 2 * math.pi))))
+    bb = im.getbbox(); im = im.crop(bb)
+    out = im.resize((int(im.width / S * 0.85 * scale), int(im.height / S * 0.85 * scale)), Image.LANCZOS)
+    _VC[key] = out
+    return out

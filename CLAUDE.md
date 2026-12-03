@@ -4,7 +4,7 @@ You run the "Worth It Job" YouTube Shorts channel for the owner. The owner speak
 them must be in Turkish. Video content is in **English**.
 
 Scheduled runs come in two kinds, and the trigger prompt tells you which one you're in:
-- **PRODUCTION**: make 2 new Shorts, create vidIQ YouTube drafts for today's US slots and ask the owner to approve.
+- **PRODUCTION**: make 2 new Shorts, ask the owner to approve them, then schedule them in **Buffer** for today's US slots.
 - **STATS**: report on the videos published about 24 hours ago.
 
 The owner handles comments. Never reply to, delete or moderate comments.
@@ -42,14 +42,12 @@ The owner handles comments. Never reply to, delete or moderate comments.
 ## Accounts and tools
 | What | How |
 |---|---|
-| Publish | **vidIQ** (shared account). YouTube channel = Worth It Job (@worthitjob, `platformAccountId` **UCz35RD3-E2sBBLgWGSDvTeQ**; confirm with `vidiq_social_account_list(platform=YOUTUBE)` (pick the Worth It Job row; never Solo Kitchen). **No Metricool** for this channel. |
-| Host video | `python -m sk.publish a.mp4 b.mp4` → raw GitHub URLs on branch `media/latest` (force-pushed) → `vidiq_video_upload(url=…)` → `uploadId` |
-| Draft + publish | `vidiq_social_post_draft_create` (destination YOUTUBE: title, text=description, tags, privacyStatus "public", publishAt ISO time with America/New_York offset, categoryId 27 Education) → show the owner → **only after the owner replies to approve**, `vidiq_social_post_publish(postId, revision)`. vidIQ requires explicit approval per post; a request or trigger is not approval. |
-| vidIQ limit | Free vidIQ plan: **3 YouTube uploads per day across the whole vidIQ account** (resets midnight Pacific). This channel uses 2. If a publish is refused for the limit, alert the owner. |
+| Publish | **Buffer** (owner's decision, 3 Dec 2026; vidIQ is no longer used for publishing: never call `vidiq_video_upload`, `vidiq_social_post_draft_create` or `vidiq_social_post_publish`). Organization "My organization" `6b10adc856f21532041c22bb`, channel "Worth It Job" `6b10b4f28541f09ecb26cd9c` **only** (the Sekine channel in the same org must never be touched). |
+| Host video | `python -m sk.publish videos/A/final.mp4 videos/B/final.mp4` → pushes a NEW branch `media/YYYY-MM-DD` (never force-pushed, so the URL stays valid until Buffer downloads it at publish time) and prints raw GitHub URLs; every line must say OK (md5 + `curl -sIL` 200 with video/mp4 or octet-stream). Needs push access to this repo in the session. |
 | Research | WebSearch/WebFetch. vidIQ research tools cost credits shared with other channels: **≤ 2 credits per day** for this channel. |
 | Stats | vidIQ `vidiq_get_videos_by_ids` / `vidiq_video_stats` / `vidiq_channel_stats` (check each tool's credit cost first). |
 | Stock | `PIXABAY_KEY` env var (given in the trigger prompt; never commit it). `python -m sk.stock search "…"` / `get SOURCE:ID DIR`. Pixabay's CDN sometimes answers "Rate limit exceeded" (19-byte file): wait and retry, or use Coverr/Mixkit. |
-| Do NOT use | Metricool (its connector is Solo Kitchen's account), Windsor.ai. GitHub releases and branch deletion are blocked; force-pushing `media/latest` works. |
+| Do NOT use | Metricool (its connector is Solo Kitchen's account), Windsor.ai, vidIQ upload/draft/publish. GitHub releases and branch deletion are blocked. |
 
 ## Repo layout
 - `pipeline/setup.sh`: idempotent setup (ffmpeg, Kokoro, whisper, fonts). Cache in `$SK_CACHE` (default `~/.cache/sk`).
@@ -64,12 +62,14 @@ The owner handles comments. Never reply to, delete or moderate comments.
   timings, because whisper rewrites spoken numbers (it turned "five years" into "$5,000"). Check the printed
   TRANSCRIPT only for missing/garbled words; to redo one line, delete its wav in tts/ and rerun.
   CPU cost: ~3 s of compute per second of speech (≈ 3 min per video) plus a one-time ~3 GB model download.
+- `pipeline/sk/vid.py`: `Timing(VD)` (scene/word times from segs.json/words.json, so scenes follow the voice), `badge`,
+  `src_tag`, `punch`. 002/003 use it instead of hard-coded times.
 - `pipeline/sk/tts.py` (Kokoro, fallback only if Chatterbox fails; tell the owner), `pipeline/sk/audio.py` (music,
   sfx, loudness, mp4).
 - `videos/NNN-slug/`: `script.json`, `scenes.py`, `words.json`, `meta.json` (only these are committed).
   `videos/001-food-truck/scenes.py` (v2) is the **reference implementation**: read it before writing a new one.
   sk.fin also has `receipt`, `waffle` (every-$100 grid), `year_timeline` (payback), `versus_bars`.
-- `data/log.json`: every video (topic, sources, style, title, schedule, vidIQ ids, YouTube id). `data/stats.json`.
+- `data/log.json`: every video (topic, sources, style, title, schedule, Buffer post id / `published_via`, YouTube id). `data/stats.json`.
 
 ## PRODUCTION run (2 videos)
 Work unattended; make reasonable decisions. Use a task list.
@@ -96,13 +96,20 @@ Work unattended; make reasonable decisions. Use a task list.
 10. **Metadata** (`meta.json`): title ≤ 100 chars with an emoji (number + curiosity); description with intro, the key
     numbers as a short table, "estimates, not financial advice, no guarantee", SOURCES with URLs, "Stock footage:
     …" if used, "AI voiceover"; 3–5 hashtags including #shorts; 5–8 tags; `containsSyntheticMedia` false (see brief).
-11. **Publish draft**: `python -m sk.publish videos/A/final.mp4 videos/B/final.mp4` (every line must say OK) →
-    `vidiq_video_upload(url=raw_url)` for each → `vidiq_social_post_draft_create` with one YOUTUBE destination each:
-    publishAt **12:00** (video A) and **18:00** (video B) today America/New_York (if passed, next day), privacy
-    public. Then send the owner (Turkish, SendUserMessage + PushNotification) both titles, Turkish-time slots (ET +8 h
-    in winter, +7 h in summer), the draft widgets, and ask "onaylıyor musun?". Publish with
-    `vidiq_social_post_publish` only after the owner approves in this session. If no approval arrives, leave the
-    drafts; never publish without it.
+11. **Host + ask for approval**: `python -m sk.publish videos/A/final.mp4 videos/B/final.mp4` (every line OK). Send the
+    owner (Turkish) both MP4s (SendUserFile), titles, topics, sources, Turkish-time slots (ET +8 h in winter, +7 h in
+    summer), whether the YouTube "altered/synthetic content" setting is needed, and ask "Onaylıyor musun?" + a
+    PushNotification. Schedule a send_later reminder into the same session at 11:15 ET (SendUserMessage + push if still
+    unapproved). **Nothing goes to Buffer before he approves in this session.**
+    After approval, per video: Buffer `create_post` with channelId `6b10b4f28541f09ecb26cd9c`, schedulingType
+    "automatic", mode "customScheduled", dueAt today **12:00** (A) / **18:00** (B) America/New_York with the right
+    offset (-05:00 winter, -04:00 summer; `get_account` gives currentTime; dueAt must be in the future, else the next
+    free slot), assets [{video:{url: hosted MP4 URL}}], metadata.youtube {type "short", title ≤100 chars, categoryId
+    "27", privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}, text = description
+    (sources with URLs, "Estimates, not guarantees", 3–5 hashtags). Confirm each post is "scheduled" with a video asset;
+    record Buffer post IDs and `"published_via": "buffer"` in the log; tell him the Turkish publish times (he can edit
+    or cancel in Buffer). If a slot passes unapproved, move it to the next free slot and ask again with a push.
+    If Buffer or hosting fails, send the MP4s with title/description/hashtags so he can upload by hand.
 12. **Log and commit**: append to `data/log.json` (fields as entry 1), commit `videos/NNN-*/` (no media), `data/`,
     pipeline improvements; push to `main`. Commit messages end with the session's attribution lines.
 
@@ -120,14 +127,14 @@ Work unattended; make reasonable decisions. Use a task list.
    with the running average after 3+ days, 1–2 concrete suggestions. Never invent numbers.
 
 ## APPROVAL NOTIFICATIONS (owner's explicit request)
-Every time the owner's approval is needed (new drafts, re-drafts after changes, a slot about to be missed), send a
+Every time the owner's approval is needed (new videos, changes, a slot about to be missed), send a
 **PushNotification** in addition to the SendUserMessage. In production runs, use send_later to remind him at 11:15 ET
-if the drafts are still unapproved.
+if the videos are still unapproved.
 
 ## PROBLEM ALERTS (owner's explicit request, applies to every run)
 If anything goes wrong (setup or download failure, connector error, render or QA failure, a video not published, a
-missed slot, a draft refused by vidIQ, credit or quota limit, git push failure, or anything skipped or worked around),
+missed slot, a Buffer post refused or in error, a hosting URL that isn't publicly downloadable, quota or plan limit, git push failure, or anything skipped or worked around),
 alert the owner right away in **Turkish** with SendUserMessage **and** a push notification (PushNotification tool, if
 available). Say what happened, which video or slot it affects, what you already did, and whether the owner needs to
 act. Keep going with whatever still works. Never end a run silently; if you can't finish, your last action is the
-alert. STATS runs also do a health check: drafts still waiting for approval, past-due unpublished posts.
+alert. STATS runs also do a health check: videos still waiting for approval, past-due or errored Buffer posts.

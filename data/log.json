@@ -75,5 +75,62 @@
   "voice": "chatterbox",
   "theme": "noir",
   "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-03/003-vending-machines.mp4"
+ },
+ {
+  "n": 4,
+  "slug": "004-air-traffic-controller",
+  "date_made": "2026-12-04",
+  "topic": "Is being an air traffic controller worth it? $148,080 median with often a 2-year degree vs FAA age cutoff, medical/background checks, FAA Academy, 12+ months OJT, ~2,100 openings/yr, 24/7 shifts, mandatory retirement at 56",
+  "category": "job / government-aviation",
+  "country": "USA",
+  "currency": "USD",
+  "sources": [
+   "https://www.bls.gov/ooh/transportation-and-material-moving/air-traffic-controllers.htm"
+  ],
+  "style": "OPEN-LOOP hook (A/B test, slot A) with new iso control tower prop + finished $148,080 on frame 0; '?' tower beat; hourglass 'catch #1' card; 4-step gate list ticked on words; ≈2,100 + faded tower row; 24-hour dial with NIGHTS/WEEKENDS/HOLIDAYS pills; red 56 age sign; reusable verdict stamp ONLY IF; palette noir/noir_r/noir_o; synth sfx + synth bed seed 31; one-line captions ≤19 cps",
+  "title": "Is Being an Air Traffic Controller Worth It? $148K, But… ✈️",
+  "duration_s": 40.17,
+  "hook_type": "open_loop",
+  "verdict": "ONLY IF you start young + stay calm under pressure",
+  "voice": "elevenlabs Sarah EXAVITQu4vr4xnSDxMaL",
+  "music_bed": "synth (wij_bed_1 missing from repo)",
+  "theme": "noir",
+  "penny": false,
+  "publish_at_et": null,
+  "buffer_post_id": null,
+  "published_via": null,
+  "youtube_id": null,
+  "status": "made 2026-12-04; awaiting owner approval",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-04/004-air-traffic-controller.mp4"
+ },
+ {
+  "n": 5,
+  "slug": "005-laundromat",
+  "date_made": "2026-12-04",
+  "topic": "Is buying a laundromat worth it? 2025 median sale $287K vs median owner earnings $77K (SDE, before loans, = your pay), utilities up to 25% of revenue, ~3.7-year payback, semi-passive at best",
+  "category": "small business / services",
+  "country": "USA",
+  "currency": "USD",
+  "sources": [
+   "https://www.bizbuysell.com/learning-center/valuation-benchmarks/laundromats-coin-laundry/",
+   "https://clarifycapital.com/blog/cost-to-open-laundromat",
+   "https://www.nerdwallet.com/article/small-business/how-much-does-it-cost-to-open-a-laundromat",
+   "https://fitsmallbusiness.com/how-to-start-a-laundromat-business/"
+  ],
+  "style": "STATED contrast hook (A/B control, slot B): struck-through PASSIVE INCOME? + $287K / $77K price tags over new iso washer prop on frame 0; price-vs-pay versus bars; row of washers; utilities donut (25¢ of every $1); coin stack 'your pay, not profit'; 0-5 yr payback bar; blinking OUT OF ORDER washer; verdict stamp ONLY IF; palette noir_o/noir/noir_r; synth sfx + synth bed seed 34; voice tempo 1.0",
+  "title": "Is Buying a Laundromat Worth It? $287K for a $77K Job 🧺",
+  "duration_s": 40.7,
+  "hook_type": "stated",
+  "verdict": "ONLY IF the bills back up the books (+ you run it like a job)",
+  "voice": "elevenlabs Sarah EXAVITQu4vr4xnSDxMaL",
+  "music_bed": "synth (wij_bed_2 missing from repo)",
+  "theme": "noir",
+  "penny": false,
+  "publish_at_et": null,
+  "buffer_post_id": null,
+  "published_via": null,
+  "youtube_id": null,
+  "status": "made 2026-12-04; awaiting owner approval",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-04/005-laundromat.mp4"
  }
 ]

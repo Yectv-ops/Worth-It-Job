@@ -32,7 +32,7 @@ def src_tag(txt):
 
 def punch(im, t, t0):
     """Fast-cut feel: 0.25 s zoom-in settle + a 2-frame white flash at every scene start."""
-    a = t - t0
+    a = max(0.0, t - t0)   # frames before t0 (scene starts a little before its line) get the settle, not a >255 flash
     if a < 0.25:
         z = 1 + 0.07 * (1 - ease_out(a / 0.25))
         w, h = int(W / z), int(H / z)
@@ -40,3 +40,12 @@ def punch(im, t, t0):
     if a < 0.07:
         im = Image.alpha_composite(im, Image.new("RGBA", im.size, (255, 255, 255, int(110 * (1 - a / 0.07)))))
     return im
+
+def write_srt(cap, path):
+    """Write the renderer's caption chunks (core.Captions) to SRT for the caption-speed QA (≤ 20 characters/s)."""
+    def ts(x):
+        ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    with open(path, "w") as f:
+        for i, c in enumerate(cap.chunks, 1):
+            txt = " ".join(w["w"].upper().strip(".,!?") for w in c["words"])
+            f.write(f"{i}\n{ts(c['s'])} --> {ts(c['e'])}\n{txt}\n\n")

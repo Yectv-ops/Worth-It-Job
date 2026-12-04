@@ -1,0 +1,18 @@
+[
+ {"id": "hook", "text": "Median pay: $148K a year, often with just a two-year degree. So why can't most people get this job?",
+  "say": "Median pay: a hundred forty-eight thousand dollars a year, often with just a two-year degree. So why can't most people get this job?", "pause": 0.15},
+ {"id": "who", "text": "Air traffic controller. Catch one: you must apply before the FAA's age cutoff.",
+  "say": "Air traffic controller. Catch one: you must apply before the F A A's age cutoff.", "pause": 0.12},
+ {"id": "gate", "text": "Then pass medical and background checks, the FAA Academy, and over a year of on-the-job training.",
+  "say": "Then pass medical and background checks, the F A A Academy, and over a year of on-the-job training.", "pause": 0.12},
+ {"id": "spots", "text": "And there are only about 2,100 openings a year, nationwide.",
+  "say": "And there are only about twenty-one hundred openings a year, nationwide.", "pause": 0.12},
+ {"id": "life", "text": "Towers run around the clock: nights, weekends, holidays. Full focus, every minute.",
+  "say": "Towers run around the clock. Nights, weekends, holidays. Full focus, every minute.", "pause": 0.12},
+ {"id": "retire", "text": "And the FAA makes you retire at 56.",
+  "say": "And the F A A makes you retire at fifty-six.", "pause": 0.15},
+ {"id": "verdict", "text": "Worth it? Only if you start young and stay calm under pressure.",
+  "say": "Worth it? Only if you start young, and stay calm under pressure.", "pause": 0.2},
+ {"id": "out", "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "say": "Estimates, not guarantees. Follow Worth It Job for more.", "pause": 0.3}
+]

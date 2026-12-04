@@ -512,3 +512,154 @@ def iso_vending(t=0.0, scale=1.0, body=None, drop=-1.0):
     out = im.resize((int(im.width / S * 0.85 * scale), int(im.height / S * 0.85 * scale)), Image.LANCZOS)
     _VC[key] = out
     return out
+
+# ---------------- props added for 004 air traffic controller / 005 laundromat (2026-12-04) ----------------
+_TW = {}
+def iso_tower(t=0.0, scale=1.0, beacon=True):
+    """Isometric airport control tower (own design): concrete shaft, wide glass cab with tinted slanted panes and
+    mullions, catwalk, roof antenna with a blinking red beacon and a rotating radar bar. Cached per frame%30."""
+    key = (int(round(t * 30)) % 30, round(scale, 3), beacon)
+    if key in _TW: return _TW[key]
+    if len(_TW) > 200: _TW.clear()
+    tt = key[0] / 30.0
+    S = 3; im = Image.new("RGBA", (900 * S, 1500 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    # shadow
+    d.ellipse([170 * S, 1280 * S, 640 * S, 1420 * S], fill=(0, 0, 0, 110))
+    # shaft
+    P = iso_box3(d, 410 * S, 1360 * S, 150 * S, 150 * S, 760 * S, (205, 208, 214))
+    for k in range(1, 7):   # floor bands
+        z = k * 108 * S
+        d.line([P(0, 150 * S, z), P(150 * S, 150 * S, z)], fill=(150, 154, 162), width=3 * S)
+        d.line([P(150 * S, 0, z), P(150 * S, 150 * S, z)], fill=(130, 134, 142), width=3 * S)
+    # catwalk slab
+    oz = 760 * S
+    Pc = iso_box3(d, 410 * S, 1360 * S - oz + 75 * S, 300 * S, 300 * S, 26 * S, (90, 94, 104))
+    # cab (glass)
+    def Pg(x, y, z): return Pc(x - 75 * S, y - 75 * S, z)
+    base = 1360 * S - oz
+    G = iso_box3(d, 410 * S + 0, base - 26 * S + 75 * S - 75 * S * 0, 1, 1, 1, (0, 0, 0))  # helper origin only
+    cab = iso_box3(d, 410 * S, base - 26 * S + 75 * S, 260 * S, 260 * S, 170 * S, (40, 52, 70))
+    # glass panes on both visible faces
+    for f in range(2):
+        for i in range(5):
+            a0 = 12 * S + i * 49 * S; a1 = a0 + 40 * S
+            if f == 0:
+                q = [cab(a0, 260 * S, 18 * S), cab(a1, 260 * S, 18 * S), cab(a1, 260 * S, 150 * S), cab(a0, 260 * S, 150 * S)]
+                col = (70, 150, 210) if (i + key[0] // 6) % 5 else (150, 210, 250)
+            else:
+                q = [cab(260 * S, a0, 18 * S), cab(260 * S, a1, 18 * S), cab(260 * S, a1, 150 * S), cab(260 * S, a0, 150 * S)]
+                col = (50, 115, 170)
+            d.polygon(q, fill=col)
+            # reflection streak
+            d.line([q[0], q[2]], fill=(255, 255, 255, 60), width=4 * S)
+    # roof
+    roof = iso_box3(d, 410 * S, base - 26 * S + 75 * S - 170 * S + 0, 1, 1, 1, (0, 0, 0))
+    rp = iso_box3(d, 410 * S, base - 26 * S + 75 * S - 170 * S, 280 * S, 280 * S, 22 * S, (230, 232, 236))
+    # antenna + beacon
+    ax, ay = rp(140 * S, 140 * S, 22 * S)
+    d.line([(ax, ay), (ax, ay - 170 * S)], fill=(200, 200, 205), width=8 * S)
+    # radar bar rotating
+    ang = tt * 2 * math.pi
+    rx, ry = math.cos(ang) * 70 * S, math.sin(ang) * 22 * S
+    d.line([(ax - rx, ay - 110 * S - ry), (ax + rx, ay - 110 * S + ry)], fill=(240, 240, 245), width=12 * S)
+    if beacon and key[0] < 12:
+        for r, a in ((46, 70), (26, 255)):
+            d.ellipse([ax - r * S, ay - 170 * S - r * S, ax + r * S, ay - 170 * S + r * S], fill=(255, 72, 72, a))
+    else:
+        d.ellipse([ax - 14 * S, ay - 184 * S, ax + 14 * S, ay - 156 * S], fill=(140, 40, 40))
+    bb = im.getbbox(); im = im.crop(bb)
+    out = im.resize((int(im.width / S * 0.9 * scale), int(im.height / S * 0.9 * scale)), Image.LANCZOS)
+    _TW[key] = out
+    return out
+
+_WS = {}
+def iso_washer(t=0.0, scale=1.0, body=(236, 238, 242), spin=True):
+    """Isometric front-load commercial washer (own design, no brand): white cabinet, round porthole door with a
+    tumbling load (coloured clothes rotate), control strip with a coin/card slot and a glowing status light.
+    Cached per frame%30."""
+    key = (int(round(t * 30)) % 30, round(scale, 3), body, spin)
+    if key in _WS: return _WS[key]
+    if len(_WS) > 200: _WS.clear()
+    tt = key[0] / 30.0
+    S = 3; im = Image.new("RGBA", (900 * S, 1100 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    dpt, depth, h = 420 * S, 300 * S, 480 * S
+    ox, oy = 400 * S, 560 * S
+    d.ellipse([ox - 360 * S, oy + 250 * S, ox + 420 * S, oy + 420 * S], fill=(0, 0, 0, 110))
+    P = iso_box3(d, ox, oy, dpt, depth, h, body)
+    def F(x, z): return P(x, depth, z)   # front-left face (plane y = depth), x runs 0..dpt
+    # control strip
+    d.polygon([F(0.04 * dpt, 0.80 * h), F(0.96 * dpt, 0.80 * h), F(0.96 * dpt, 0.95 * h), F(0.04 * dpt, 0.95 * h)],
+              fill=(60, 64, 74))
+    d.polygon([F(0.10 * dpt, 0.84 * h), F(0.30 * dpt, 0.84 * h), F(0.30 * dpt, 0.91 * h), F(0.10 * dpt, 0.91 * h)],
+              fill=C.YEL if key[0] % 20 < 14 else _shade(C.YEL, 0.6))
+    d.polygon([F(0.70 * dpt, 0.85 * h), F(0.88 * dpt, 0.85 * h), F(0.88 * dpt, 0.89 * h), F(0.70 * dpt, 0.89 * h)],
+              fill=(20, 20, 24))
+    # porthole
+    cxp, czp, R = 0.5 * dpt, 0.42 * h, 0.33 * h
+    ring = [F(cxp + math.cos(a) * R * 1.12, czp + math.sin(a) * R * 1.12) for a in np.linspace(0, 2 * math.pi, 60)]
+    d.polygon(ring, fill=(170, 176, 186))
+    glass = [F(cxp + math.cos(a) * R, czp + math.sin(a) * R) for a in np.linspace(0, 2 * math.pi, 60)]
+    d.polygon(glass, fill=(28, 44, 66))
+    if spin:
+        rot = tt * 2 * math.pi
+        cols = [(255, 72, 72), (61, 160, 255), (255, 214, 0), (61, 220, 151), (255, 122, 0)]
+        for i, c in enumerate(cols):
+            a = rot + i * 2 * math.pi / len(cols); rr = R * 0.55
+            bx, bz = cxp + math.cos(a) * rr, czp + math.sin(a) * rr - R * 0.12
+            blob = [F(bx + math.cos(b) * R * 0.28, bz + math.sin(b) * R * 0.2) for b in np.linspace(0, 2 * math.pi, 24)]
+            d.polygon(blob, fill=c)
+        # water line
+        wl = [F(cxp + math.cos(a) * R * 0.96, czp + math.sin(a) * R * 0.96) for a in np.linspace(math.pi * 1.05, math.pi * 1.95, 20)]
+        d.line(wl, fill=(120, 190, 255, 160), width=6 * S)
+    hl = [F(cxp + math.cos(a) * R * 0.8, czp + math.sin(a) * R * 0.8) for a in np.linspace(0.6, 1.4, 12)]
+    d.line(hl, fill=(255, 255, 255, 120), width=8 * S)
+    bb = im.getbbox(); im = im.crop(bb)
+    out = im.resize((int(im.width / S * 0.85 * scale), int(im.height / S * 0.85 * scale)), Image.LANCZOS)
+    _WS[key] = out
+    return out
+
+def clock_24(t, size=420, hl=None):
+    """24-hour dial (own design): ring with 24 ticks, night half shaded, a hand sweeping round fast. hl: (h0,h1)
+    hours to highlight in the accent colour."""
+    S = 2; im = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c = size * S / 2; R = c * 0.92
+    d.ellipse([c - R, c - R, c + R, c + R], fill=(255, 255, 255, 22), outline=(255, 255, 255, 120), width=6 * S)
+    d.pieslice([c - R, c - R, c + R, c + R], 90, 270, fill=(40, 50, 120, 120))   # night half (left)
+    if hl:
+        d.pieslice([c - R, c - R, c + R, c + R], -90 + hl[0] * 15, -90 + hl[1] * 15, fill=C.YEL + (90,))
+    for k in range(24):
+        a = math.radians(-90 + k * 15); r0 = R * (0.82 if k % 6 else 0.74)
+        d.line([(c + math.cos(a) * r0, c + math.sin(a) * r0), (c + math.cos(a) * R * 0.95, c + math.sin(a) * R * 0.95)],
+               fill=WHITE, width=(6 if k % 6 == 0 else 3) * S)
+    for k, lab in ((0, "0"), (6, "6"), (12, "12"), (18, "18")):
+        a = math.radians(-90 + k * 15)
+        d.text((c + math.cos(a) * R * 0.58, c + math.sin(a) * R * 0.58), lab, font=ANTON(40 * S), fill=WHITE, anchor="mm")
+    a = math.radians(-90 + (t * 140) % 360)
+    d.line([(c, c), (c + math.cos(a) * R * 0.8, c + math.sin(a) * R * 0.8)], fill=C.YEL, width=10 * S)
+    d.ellipse([c - 16 * S, c - 16 * S, c + 16 * S, c + 16 * S], fill=C.YEL)
+    return im.resize((size, size), Image.LANCZOS)
+
+def dot_field(n_on, n_total, p, cols=50, cell=18, on=None, off=(255, 255, 255, 40)):
+    """n_total small dots in a grid, the first n_on (scaled by p) lit in `on`. Good for '1 in X' / scarcity beats."""
+    on = _a(on); rows = (n_total + cols - 1) // cols
+    im = Image.new("RGBA", (cols * cell, rows * cell), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    lit = int(n_on * clamp(p))
+    for i in range(n_total):
+        r, c = divmod(i, cols); x, y = c * cell + cell / 2, r * cell + cell / 2; s = cell * 0.36
+        d.ellipse([x - s, y - s, x + s, y + s], fill=on if i < lit else off)
+    return im
+
+def donut(parts, p, size=600, hole=0.58, start=-90):
+    """parts: [(share 0..1, colour)] drawn clockwise; p 0..1 sweeps the whole ring in."""
+    S = 2; im = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    bb = [10 * S, 10 * S, size * S - 10 * S, size * S - 10 * S]
+    d.ellipse(bb, fill=(255, 255, 255, 25))
+    a = start; lim = start + 360 * ease_out(clamp(p))
+    for sh, col in parts:
+        b = a + 360 * sh
+        if a >= lim: break
+        d.pieslice(bb, a, min(b, lim), fill=col); a = b
+    c = size * S / 2; r = (size * S / 2 - 10 * S) * hole
+    dd = Image.new("L", im.size, 255); ImageDraw.Draw(dd).ellipse([c - r, c - r, c + r, c + r], fill=0)
+    al = Image.fromarray(np.minimum(np.array(im.split()[3]), np.array(dd))); im.putalpha(al)
+    return im.resize((size, size), Image.LANCZOS)

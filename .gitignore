@@ -12,3 +12,6 @@ __pycache__/
 videos/*/tts/
 videos/*/whisper_words.json
 !brand/*.png
+!brand/mascot/*.png
+!brand/audio/music/*.mp3
+!brand/audio/sfx/*.wav

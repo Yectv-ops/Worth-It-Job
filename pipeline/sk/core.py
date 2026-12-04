@@ -178,19 +178,62 @@ class Clip:
 # ---------------- captions ----------------
 class Captions:
     """Big word-highlight captions from words.json (whisper timings). fix: dict word->display word."""
-    def __init__(self, words_path, total, fix=None, size=84, cy=1330):
+    @staticmethod
+    def _txt(c): return " ".join(w["w"].upper().strip(".,!?") for w in c["words"])
+    @classmethod
+    def _cps(cls, c): return len(cls._txt(c)) / max(0.01, c["e"] - c["s"])
+    @classmethod
+    def _balance(cls, out, max_cps, max_words=4, max_chars=20, fit=None):
+        """Caption reading-speed fix (owner rule: ≤ 20 characters/s): 1) start a fast chunk earlier by borrowing time
+        from the previous chunk when that one stays under the limit; 2) merge a still-fast chunk with a neighbour if the
+        result stays one line (≤ 4 words, ≤ 20 chars). Words keep their own highlight timings."""
+        for _ in range(6):
+            for i, c in enumerate(out):
+                if cls._cps(c) <= max_cps or i == 0: continue
+                p = out[i - 1]
+                need = len(cls._txt(c)) / max_cps - (c["e"] - c["s"])
+                slack = (p["e"] - p["s"]) - len(cls._txt(p)) / (max_cps - 0.3)
+                if slack > 0.02 and p["e"] >= c["s"] - 0.01:
+                    d = min(need, slack); p["e"] -= d; c["s"] -= d; need -= d
+                if need > 0.005 and i + 1 < len(out):   # then hold it longer, borrowing from the next chunk
+                    n = out[i + 1]
+                    slack = (n["e"] - n["s"]) - len(cls._txt(n)) / (max_cps - 0.3)
+                    if slack > 0.02 and c["e"] >= n["s"] - 0.01:
+                        d = min(need, slack); c["e"] += d; n["s"] += d
+            i = 0
+            while i < len(out):
+                c = out[i]
+                if cls._cps(c) > max_cps:
+                    for j in (i + 1, i - 1):
+                        if 0 <= j < len(out):
+                            a, b = sorted((i, j)); m = {"words": out[a]["words"] + out[b]["words"], "s": out[a]["s"], "e": out[b]["e"]}
+                            if len(m["words"]) <= max_words and (fit(m["words"]) if fit else len(cls._txt(m)) <= max_chars):
+                                out[a:b + 1] = [m]; i = max(0, a - 1); break
+                    else: i += 1
+                else: i += 1
+        return out
+
+    def __init__(self, words_path, total, fix=None, size=84, cy=1330, max_cps=None, one_line=False):
+        """one_line=True (owner rule b, 4 Dec 2026): chunks never wrap; a chunk ends before a word that would push it
+        past ~900 px. max_cps: rebalance timings for the ≤ 20 characters/s reading-speed rule."""
         words = json.load(open(words_path)); fix = fix or {}
         for w in words: w["w"] = fix.get(w["w"], w["w"])
+        fnt = PBLK(size)
+        self._wfit = (lambda ws: sum(fnt.getlength(x["w"].upper().strip(".,!?")) + 34 for x in ws) <= 900) if one_line \
+            else (lambda ws: True)
         chunks, cur = [], []
         for w in words:
+            if one_line and cur and not self._wfit(cur + [w]):
+                chunks.append(cur); cur = []
             cur.append(w); txt = " ".join(x["w"] for x in cur)
-            if w["w"][-1:] in ".,!?" or len(cur) >= 3 or len(txt) > 15:
+            if w["w"][-1:] in ".,!?" or len(cur) >= 3 or (len(txt) > 15 and not one_line):
                 chunks.append(cur); cur = []
         if cur: chunks.append(cur)
         out = []
         for i, c in enumerate(chunks):
             nxt = chunks[i + 1][0]["s"] if i + 1 < len(chunks) else total
             out.append({"words": c, "s": c[0]["s"], "e": min(nxt, c[-1]["e"] + 0.6)})
+        if max_cps: out = self._balance(out, max_cps, fit=self._wfit if one_line else None)
         self.chunks, self.font, self.cy, self.cache = out, PBLK(size), cy, {}
         self.cy_override = {}  # optional: {(t0,t1): cy}
     def draw(self, base, t):

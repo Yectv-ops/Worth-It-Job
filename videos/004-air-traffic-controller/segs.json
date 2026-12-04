@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "Median pay: $148K a year, often with just a two-year degree. So why can't most people get this job?",
+  "start": 0.15,
+  "end": 8.148
+ },
+ {
+  "id": "who",
+  "text": "Air traffic controller. Catch one: you must apply before the FAA's age cutoff.",
+  "start": 8.298,
+  "end": 13.679
+ },
+ {
+  "id": "gate",
+  "text": "Then pass medical and background checks, the FAA Academy, and over a year of on-the-job training.",
+  "start": 13.799,
+  "end": 19.693
+ },
+ {
+  "id": "spots",
+  "text": "And there are only about 2,100 openings a year, nationwide.",
+  "start": 19.813,
+  "end": 24.01
+ },
+ {
+  "id": "life",
+  "text": "Towers run around the clock: nights, weekends, holidays. Full focus, every minute.",
+  "start": 24.13,
+  "end": 28.934
+ },
+ {
+  "id": "retire",
+  "text": "And the FAA makes you retire at 56.",
+  "start": 29.054,
+  "end": 31.818
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if you start young and stay calm under pressure.",
+  "start": 31.968,
+  "end": 35.451
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 35.651,
+  "end": 39.268
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "Laundromats are sold as passive income. But you'd pay $287K to buy yourself a $77K job.",
+  "start": 0.15,
+  "end": 8.649
+ },
+ {
+  "id": "q",
+  "text": "Is buying one worth it? Here's where the money goes.",
+  "start": 8.799,
+  "end": 11.978
+ },
+ {
+  "id": "bills",
+  "text": "Up to a quarter of every dollar goes to water, gas and power. Then rent, repairs and supplies.",
+  "start": 12.098,
+  "end": 18.007
+ },
+ {
+  "id": "pay",
+  "text": "And that $77K isn't profit. It's your pay, before any loan payments.",
+  "start": 18.127,
+  "end": 23.18
+ },
+ {
+  "id": "payback",
+  "text": "So it takes almost four years of earnings just to cover the price.",
+  "start": 23.3,
+  "end": 27.015
+ },
+ {
+  "id": "work",
+  "text": "Broken machines and cash pickups don't wait. Semi-passive at best.",
+  "start": 27.135,
+  "end": 31.779
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if the bills back up the books, and you run it like a job.",
+  "start": 31.929,
+  "end": 35.935
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 36.135,
+  "end": 39.804
+ }
+]

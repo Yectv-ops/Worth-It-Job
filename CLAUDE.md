@@ -13,7 +13,7 @@ The owner handles comments. Never reply to, delete or moderate comments.
 - Topics: how much a job or business really earns, whether it's worth getting into, income vs. expense tables,
   startup costs. Mix **jobs/careers** (electrician, nurse, trucker, pilot, dental hygienist…) and **small businesses /
   side hustles** (food truck, vending machines, car wash, cleaning business, laundromat…).
-- Format: 9:16, 1080x1920, **30–55 s**. A strong **hook in the first 2 seconds** (a surprising number on screen from
+- Format: 9:16, 1080x1920, **35–40 s, hard max 42 s** (owner, 4 Dec 2026; ~95–110 spoken words, extra detail goes in the description). A strong **hook in the first 2 seconds** (a surprising number on screen from
   frame ~5). Key numbers **written on screen**. Income/expense tables shown as **animated charts** (sk.fin). **Big
   captions**. **Fast pace** (owner's request): a new scene every 3–6 s, `punch()` zoom+flash cuts, short sentences,
   voice tempo 1.06. **Go deep, not surface-level** (owner's request): beyond "it pays $X", cover where the money goes
@@ -79,11 +79,11 @@ Work unattended; make reasonable decisions. Use a task list.
 3. **Research**: get current figures from reliable sources (BLS for pay: median annual wage, employment outlook; for
    businesses: startup cost ranges, revenue, margins). Record every URL and the year of each figure. Double-check the
    arithmetic (run it in Python). If sources disagree, give a range and say so.
-4. **Script** (`script.json`, 30–55 s): hook with a number ≤ 2 s; the "is it worth it" question;
+4. **Script** (`script.json`, 35–40 s, max 42 s): hook with a number ≤ 2 s; the "is it worth it" question;
    2–4 data beats (pay/revenue, costs, time to start, outlook); an honest verdict with conditions ("worth it if…");
    outro "Estimates, not guarantees. Follow Worth It Job for more." Use `say` for numbers so they're spoken naturally
-   ("$297K" → "two hundred ninety-seven thousand"). ~140–170 spoken words fits 45–52 s at Chatterbox pace.
-5. **Voice**: `python -m sk.tts_cb videos/NNN-slug`. Read the transcript (missing or garbled words → regenerate that
+   ("$297K" → "two hundred ninety-seven thousand"). ~95–110 spoken words fits 37–40 s at the ElevenLabs voice pace (tempo 1.0–1.04).
+5. **Voice**: `python -m sk.tts_el videos/NNN-slug` (ElevenLabs, see Voice section; fallback `python -m sk.tts_cb`). Read the transcript (missing or garbled words → regenerate that
    line). Keep `text` (captions) and `say` (spoken) consistent in meaning; numbers in `say` as words.
 6. **Shot plan**: every line → a shot. Stock only for exact matches (look at the strip jpg). Charts for every number.
 7. **Build** `scenes.py` following 001: scenes cover 0 → total; est_badge at y 215; titles y 300–900; captions at
@@ -92,7 +92,7 @@ Work unattended; make reasonable decisions. Use a task list.
 8. **QA**: preview frames at the busiest moment of each scene → contact sheet → **look at it**. Check overlaps,
    cut-off text, wrong numbers, "$0" placeholders, readability. Fix and preview again.
 9. **Render + assemble** (`python3 videos/NNN/scenes.py full` or `full 0,3` to re-render some scenes): check
-   30–55 s, 1080x1920, audio present; extract 8 frames from final.mp4 and look at them.
+   35–42 s, 1080x1920, audio present, ~-14 LUFS; extract 8 frames from final.mp4 and look at them.
 10. **Metadata** (`meta.json`): title ≤ 100 chars with an emoji (number + curiosity); description with intro, the key
     numbers as a short table, "estimates, not financial advice, no guarantee", SOURCES with URLs, "Stock footage:
     …" if used, "AI voiceover"; 3–5 hashtags including #shorts; 5–8 tags; `containsSyntheticMedia` false (see brief).
@@ -152,12 +152,67 @@ ElevenLabs-generated, owned by the channel (paid plan, commercial use OK). Use t
 - `brand/audio/music/wij_bed_1.mp3` (funky hip-hop, 100 BPM) and `wij_bed_2.mp3` (bouncy pizzicato/marimba, 105 BPM): 60 s instrumental beds at -18 LUFS. Alternate between videos (log which one). Mix ~18–22 dB under the voice, duck further while words are spoken, fade in 0.3 s / out 1 s, trim to the video length.
 - `brand/audio/sfx/*.wav` (peak -1 dBFS): `whoosh_soft`/`whoosh_fast` scene changes, `tick_number` a number lands, `counter_ticks` during count-ups, `cash_register` money moments, `pop_in` Penny appears, `stamp_thunk` the verdict stamp, `error_buzz` a "NOT WORTH IT" or a bad number. Effects ~10–14 dB under the voice, never on top of a key spoken number, at most one effect per second.
 - Update `pipeline/sk/audio.py` to use these files (keep the synth bed only as a fallback if a file is missing) and commit the change.
+- DONE 4 Dec 2026: `sk.audio.assemble(..., sfx=[(t, "whoosh_soft"), ...], bed=1|2)` loads `brand/audio/...` when the
+  files exist and otherwise falls back to synthesized stand-ins with the same names (own, CC0) and the synth bed;
+  it drops any effect within 1 s of the previous one (the stamp thunk always plays) and prints what it used.
+  NOTE: the original files were never committed (`.gitignore` excluded *.png/*.mp3/*.wav; fixed 4 Dec 2026). Until the
+  owner re-uploads them to `brand/audio/` and `brand/mascot/`, videos use the synth fallbacks and no Penny.
 
 ## Voice (owner's decision, 4 Dec 2026)
 Narration is **ElevenLabs** (REST API, the account shared with Verified Markets; key and credit guard come from the
 trigger prompt). Chatterbox (`sk.tts_cb`) is only the fallback when ElevenLabs credits are low or the API fails; tell
 the owner when it is used. This replaces the Chatterbox lines in "Channel brief" above. Once a voice is chosen, record
 its name and voice_id here and keep it for every video.
+
+**Channel voice (chosen 4 Dec 2026, keep for every video): ElevenLabs premade "Sarah – Mature, Reassuring,
+Confident", voice_id `EXAVITQu4vr4xnSDxMaL`** (American female; clearly different from Verified Markets' "Brad").
+Model `eleven_multilingual_v2`, settings stability 0.45 / similarity 0.8 / style 0.2 / speaker boost.
+`python -m sk.tts_el VIDEO_DIR [--tempo 1.04]` (needs `$ELEVEN_KEY` in the environment only; never write the key to
+a file): one /with-timestamps request per line, cached in VIDEO_DIR/tts/ (cached lines cost nothing), character
+alignment gives word timings, whisper transcript printed for QA. Credit guard: `python -m sk.tts_el --credits`; below
+20,000 remaining → Chatterbox fallback + alert. Budget ≤ ~800 characters per video including retakes. Never use the
+ElevenLabs connector tools (that is the Sekine account). Write numbers in `say` as words.
+
+## Content & edit rules (owner's decisions, 4 Dec 2026)
+(a) NO EMPTY FRAMES: every scene's main element (number, chart, prop) is visible in its first frame; build-ins ≤ 0.3 s
+    from a visible state. Check every scene start on the contact sheet (preview renders scene start + 0.2 s + end).
+(b) ONE DOMINANT TEXT: captions one line, ≤ ~4 words; scene headline smaller, or dropped when the caption says it.
+(c) Every spoken number matches the screen and the description.
+(d) FIRST FRAME = THUMBNAIL: frame 0 shows the finished hook visual (final number, never mid-count; prop; readable
+    hook line); no fade from black.
+(e) MAX 3 KEY NUMBERS spoken per video; everything else goes in the description.
+(f) HOOKS: first line is a surprising contrast or reversal.
+(g) TOPICS: prefer surprising answers (pays much more/less than people think, hidden costs, famous side hustles that
+    don't add up); still one job/career + one business/side hustle per day.
+(h) SOUND: soft whoosh on scene changes, tick/cash register when a number lands, counter ticks on count-ups; ~20 dB
+    under the voice, never masking words; final ~-14 LUFS.
+(i) Titles and headlines in natural US English ("Is Being an Electrician Worth It?"); reread as a copy editor.
+(j) VERDICT STAMP (channel signature): every video ends with `sk.verdict.Verdict(kind, condition)` – see below.
+(k) PENNY delivers the verdict (see Mascot).
+
+## Verdict stamp (sk/verdict.py, built 4 Dec 2026 – reuse, don't redesign)
+- `V = Verdict("worth" | "not" | "only_if", "one key condition")`; in the verdict scene `im = V.draw(im, t, t_land,
+  t_pop)`; add `V.sfx(t_land, t_pop)` to the assemble sfx list. t_land = start of the word "Only"/"Worth"/"Not".
+- Look: Anton caps in a double rounded border, rotated -7°, ink-stamp texture, centred (540, 760), ~900 px wide.
+  Green (46,204,113) "WORTH IT ✓" · red RED "NOT WORTH IT ✗" · noir yellow YEL "ONLY IF…" + the condition inside.
+- Motion: drops from 2.3× to 1.0 in 0.14 s, overshoot 0.94, 0.22 s screen shake, ink-dust burst; "stamp_thunk" sound.
+- Verdict scene layout: "WORTH IT?" title at y≈380 visible from the first frame, stamp at 760, extra condition pill
+  ≈1085, captions cy≈1180–1230, Penny bottom-left (feet at y 1590). The verdict must follow from the numbers shown;
+  use ONLY IF whenever it depends on the situation.
+
+## Mascot "Penny" (owner-approved 4 Dec 2026)
+- Files: `brand/mascot/penny_*.png` (see brand/mascot/README.md). Never redraw, recolour or alter; no text on the coin.
+- Built into `Verdict`: penny_happy (WORTH IT), penny_shocked (NOT WORTH IT), penny_doubtful (ONLY IF); 300 px wide
+  (~28%) bottom-left on the floor line; pop-in 0→1.08→1 in 0.25 s ("pop_in"), ±6 px idle bob (1.5 s), squash
+  (x1.06 / y0.9) for 0.12 s when the stamp lands. If the PNG is missing, the stamp runs alone (no stand-in).
+- Optional once earlier (≤ 1.5 s, ≤ 35% width, never over numbers/captions): shocked on the most surprising number or
+  doubtful on "the catch". End card may show penny_front next to the channel name.
+- Status 4 Dec 2026: the PNGs are NOT in the repo yet (see Audio library note) – videos 004/005 shipped without Penny.
+
+## Caption speed tooling
+`Captions(..., max_cps=19)` rebalances chunk timings (borrow from neighbours, merge when it stays one line);
+`sk.vid.write_srt(cap, VIDEO_DIR/captions.srt)` writes what the renderer shows for the ≤ 20 cps check. If a line is
+still too fast, slow that video's voice tempo (`--tempo 1.0`) or shorten the line.
 
 ## Experiments and checks (owner's decisions, 4 Dec 2026)
 These come from the channel audit of 4 Dec 2026. Channel rules (sources, no guarantees, length) always win.

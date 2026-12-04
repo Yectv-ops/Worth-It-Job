@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "Laundromats are sold as passive income. But you'd pay $287K to buy yourself a $77K job.",
+  "say": "Laundromats are sold as passive income. But you'd pay two hundred eighty-seven thousand dollars to buy yourself a seventy-seven thousand dollar job.",
+  "pause": 0.15
+ },
+ {
+  "id": "q",
+  "text": "Is buying one worth it? Here's where the money goes.",
+  "say": "So, is buying one worth it? Here's where the money goes.",
+  "pause": 0.12
+ },
+ {
+  "id": "bills",
+  "text": "Up to a quarter of every dollar goes to water, gas and power. Then rent, repairs and supplies.",
+  "say": "Up to a quarter of every dollar goes to water, gas, and power. Then rent, repairs, and supplies.",
+  "pause": 0.12
+ },
+ {
+  "id": "pay",
+  "text": "And that $77K isn't profit. It's your pay, before any loan payments.",
+  "say": "And that seventy-seven K isn't profit. It's your pay, before any loan payments.",
+  "pause": 0.12
+ },
+ {
+  "id": "payback",
+  "text": "So it takes almost four years of earnings just to cover the price.",
+  "say": "So it takes almost four years of earnings just to cover the price.",
+  "pause": 0.12
+ },
+ {
+  "id": "work",
+  "text": "Broken machines and cash pickups don't wait. Semi-passive at best.",
+  "say": "Broken machines and cash pickups don't wait. Semi-passive, at best.",
+  "pause": 0.15
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only if the bills back up the books, and you run it like a job.",
+  "say": "Worth it? Only if the bills back up the books, and you run it like a job.",
+  "pause": 0.2
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "say": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "pause": 0.3
+ }
+]

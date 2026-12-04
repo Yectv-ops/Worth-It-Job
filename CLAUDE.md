@@ -152,3 +152,21 @@ ElevenLabs-generated, owned by the channel (paid plan, commercial use OK). Use t
 - `brand/audio/music/wij_bed_1.mp3` (funky hip-hop, 100 BPM) and `wij_bed_2.mp3` (bouncy pizzicato/marimba, 105 BPM): 60 s instrumental beds at -18 LUFS. Alternate between videos (log which one). Mix ~18–22 dB under the voice, duck further while words are spoken, fade in 0.3 s / out 1 s, trim to the video length.
 - `brand/audio/sfx/*.wav` (peak -1 dBFS): `whoosh_soft`/`whoosh_fast` scene changes, `tick_number` a number lands, `counter_ticks` during count-ups, `cash_register` money moments, `pop_in` Penny appears, `stamp_thunk` the verdict stamp, `error_buzz` a "NOT WORTH IT" or a bad number. Effects ~10–14 dB under the voice, never on top of a key spoken number, at most one effect per second.
 - Update `pipeline/sk/audio.py` to use these files (keep the synth bed only as a fallback if a file is missing) and commit the change.
+
+## Voice (owner's decision, 4 Dec 2026)
+Narration is **ElevenLabs** (REST API, the account shared with Verified Markets; key and credit guard come from the
+trigger prompt). Chatterbox (`sk.tts_cb`) is only the fallback when ElevenLabs credits are low or the API fails; tell
+the owner when it is used. This replaces the Chatterbox lines in "Channel brief" above. Once a voice is chosen, record
+its name and voice_id here and keep it for every video.
+
+## Experiments and checks (owner's decisions, 4 Dec 2026)
+These come from the channel audit of 4 Dec 2026. Channel rules (sources, no guarantees, length) always win.
+- **Hook A/B test (until 18 Dec)**: video A (12:00 ET) opens with an **open loop**: the surprising number and the
+  question, without the answer ("This food truck sells $297,000 a year. Guess how much the owner keeps."); the answer
+  comes in the next beat. Video B (18:00 ET) keeps the current style (contrast stated in full). Record
+  `"hook_type": "open_loop"` or `"stated"` in `data/log.json`. After 18 Dec the stats run compares the two groups.
+- **Caption reading speed** (part of QA step 9): write the caption chunks to `videos/NNN/captions.srt` from the same
+  timings the renderer uses and check them with the `caption-qa` skill if available (otherwise its rule directly):
+  **≤ 20 characters per second** per caption. Fix a faster chunk by holding it longer or splitting it.
+- **Numbers check**: if the Skill tool lists `doublecheck`, run it in one-shot mode on the final script + on-screen
+  numbers before rendering; every figure must trace to a source URL in the description.

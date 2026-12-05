@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "You think DoorDash pays $12.43 an hour. Count your car and the waiting, and you keep about $5.40.",
+  "start": 0.15,
+  "end": 5.761
+ },
+ {
+  "id": "q",
+  "text": "So is dashing worth it? Let's do the math.",
+  "start": 5.911,
+  "end": 8.501
+ },
+ {
+  "id": "active",
+  "text": "That pay is per active hour, tips included. And you're driving the whole time.",
+  "start": 8.621,
+  "end": 13.129
+ },
+ {
+  "id": "car",
+  "text": "Gas, repairs and tires cost about 24 cents a mile. That eats a quarter of your pay.",
+  "start": 13.249,
+  "end": 18.916
+ },
+ {
+  "id": "wait",
+  "text": "Then there's the waiting between orders. That time pays nothing.",
+  "start": 19.036,
+  "end": 22.34
+ },
+ {
+  "id": "real",
+  "text": "So per hour logged in, you keep about $5.40. Before taxes.",
+  "start": 22.46,
+  "end": 26.341
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only as flexible extra cash, in a car that's cheap to run.",
+  "start": 26.491,
+  "end": 30.867
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "start": 31.067,
+  "end": 34.907
+ }
+]

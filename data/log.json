@@ -132,5 +132,37 @@
   "youtube_id": null,
   "status": "made 2026-12-04; awaiting owner approval",
   "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-04/005-laundromat.mp4"
+ },
+ {
+  "n": 6,
+  "slug": "006-food-delivery",
+  "date_made": "2026-12-05",
+  "topic": "Is DoorDash worth it? $12.43 gross per active hour (Gridwise 2025) minus ~24¢/mile operating costs (AAA 2025, ~13.5 mi per active hour) minus unpaid waiting (~41% of online time) = ~$5.40 per hour logged in, before taxes",
+  "category": "gig work / delivery side hustle",
+  "country": "USA",
+  "currency": "USD",
+  "sources": [
+   "https://gridwise.io/blog/how-much-do-doordash-drivers-make",
+   "https://gridwise.io/analytics/2026-annual-gig-mobility-report",
+   "https://foodondemand.com/03182026/2026-gig-mobility-report-shows-trends-shaping-the-gig-economy/",
+   "https://newsroom.aaa.com/2025/09/aaa-new-vehicle-costs-drop-to-11577/",
+   "https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf",
+   "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"
+  ],
+  "style": "STATED contrast hook (A/B control, slot B): struck-through $12.43 tag -> red $5.40 tag over new iso car with plain red delivery bag on frame 0; gross-vs-real versus bars; active-hour definition + ≈13.5 MILES; 24¢-a-mile donut with GAS/REPAIRS/TIRES pills and ¼-of-pay slice; 10x10 dot grid of online minutes (59 order / 41 waiting); 3-row waterfall $12.43 -> $9.18 -> $5.40 + BEFORE TAXES; verdict stamp ONLY IF with Penny (doubtful); palette noir/noir_r/noir_o; brand sfx + music bed 1; voice tempo 1.04",
+  "title": "Is DoorDash Worth It? $12.43 an Hour Becomes $5.40 🚗",
+  "duration_s": 35.8,
+  "hook_type": "stated",
+  "verdict": "ONLY IF it's just extra cash (+ in a car that's cheap to run)",
+  "voice": "elevenlabs Sarah EXAVITQu4vr4xnSDxMaL",
+  "music_bed": "wij_bed_1",
+  "theme": "noir",
+  "penny": true,
+  "publish_at_et": "2026-12-05T18:00:00-05:00 (pending approval)",
+  "buffer_post_id": null,
+  "published_via": null,
+  "youtube_id": null,
+  "status": "made 2026-12-05; awaiting owner approval (one-video/day usage rule until 8 Dec)",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-05/006-food-delivery.mp4"
  }
 ]

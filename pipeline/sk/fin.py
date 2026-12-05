@@ -663,3 +663,68 @@ def donut(parts, p, size=600, hole=0.58, start=-90):
     dd = Image.new("L", im.size, 255); ImageDraw.Draw(dd).ellipse([c - r, c - r, c + r, c + r], fill=0)
     al = Image.fromarray(np.minimum(np.array(im.split()[3]), np.array(dd))); im.putalpha(al)
     return im.resize((size, size), Image.LANCZOS)
+
+_CAR = {}
+def iso_car(t=0.0, scale=1.0, body=(70, 130, 220), bag=True, moving=True):
+    """Isometric compact car (own design, no brand) facing right-down, with an insulated delivery bag on the roof
+    (plain red box, no logo), spinning wheel hubs and moving road dashes when moving=True. Cached per frame%30."""
+    key = (int(round(t * 30)) % 30, round(scale, 3), body, bag, moving)
+    if key in _CAR: return _CAR[key]
+    if len(_CAR) > 200: _CAR.clear()
+    tt = key[0] / 30.0
+    S = 3; im = Image.new("RGBA", (1000 * S, 800 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    L, Wd, Hb = 520 * S, 240 * S, 120 * S
+    ox, oy = 330 * S, 300 * S
+    cx, sx = math.cos(math.radians(30)), math.sin(math.radians(30))
+    def P(x, y, z): return (ox + (x - y) * cx, oy + (x + y) * sx - z)
+    d.ellipse([P(-40 * S, Wd, 0)[0] - 40 * S, P(0, Wd, 0)[1] - 70 * S, P(L + 60 * S, 0, 0)[0] + 40 * S,
+               P(L, Wd, 0)[1] + 40 * S], fill=(0, 0, 0, 110))
+    if moving:   # road dashes sliding backwards (towards upper-left)
+        for k in range(4):
+            u = ((k / 4 + tt) % 1.0)
+            if not 0.12 < u < 0.88: continue
+            x0 = L * 1.5 - u * L * 2.2
+            d.polygon([P(x0, Wd + 70 * S, 0), P(x0 + 90 * S, Wd + 70 * S, 0), P(x0 + 90 * S, Wd + 90 * S, 0),
+                       P(x0, Wd + 90 * S, 0)], fill=(255, 255, 255, 150))
+    Hw = 26 * S   # body floats on its wheels
+    def box(x0, y0, z0, w, dp, h, col):
+        return iso_box3(d, *P(x0, y0, z0), w, dp, h, col)
+    def wheel(xc, y, r):
+        pts = [P(xc + math.cos(a) * r, y, Hw + math.sin(a) * r * 0.95 + 4 * S) for a in np.linspace(0, 2 * math.pi, 36)]
+        d.polygon(pts, fill=(22, 22, 26))
+        hub = [P(xc + math.cos(a) * r * 0.5, y, Hw + math.sin(a) * r * 0.48 + 4 * S) for a in np.linspace(0, 2 * math.pi, 24)]
+        d.polygon(hub, fill=(170, 174, 182))
+        a = -tt * 2 * math.pi * 3
+        for k in range(3):
+            b = a + k * 2 * math.pi / 3
+            d.line([P(xc, y, Hw + 4 * S), P(xc + math.cos(b) * r * 0.48, y, Hw + 4 * S + math.sin(b) * r * 0.46)],
+                   fill=(90, 92, 100), width=5 * S)
+    box(0, 0, Hw, L, Wd, Hb, body)
+    # cabin
+    cab0, cabL, Hc = 120 * S, 280 * S, 105 * S
+    Pc = box(cab0, 14 * S, Hw + Hb, cabL, Wd - 28 * S, Hc, _shade(body, 1.08))
+    gl = (34, 48, 70)
+    def side(x0, x1, z0, z1, y=Wd - 14 * S): return [Pc(x0, Wd - 28 * S, z0), Pc(x1, Wd - 28 * S, z0), Pc(x1, Wd - 28 * S, z1), Pc(x0, Wd - 28 * S, z1)]
+    d.polygon(side(18 * S, 128 * S, 14 * S, Hc - 14 * S), fill=gl)
+    d.polygon(side(148 * S, cabL - 18 * S, 14 * S, Hc - 14 * S), fill=gl)
+    # windscreen on the front (x = cabL face)
+    d.polygon([Pc(cabL, 18 * S, 14 * S), Pc(cabL, Wd - 46 * S, 14 * S), Pc(cabL, Wd - 46 * S, Hc - 14 * S),
+               Pc(cabL, 18 * S, Hc - 14 * S)], fill=_shade(gl, 1.3))
+    # headlights + bumper on the front face (x = L)
+    for yy in (30 * S, Wd - 70 * S):
+        d.polygon([P(L, yy, Hw + Hb * 0.55), P(L, yy + 40 * S, Hw + Hb * 0.55), P(L, yy + 40 * S, Hw + Hb * 0.8),
+                   P(L, yy, Hw + Hb * 0.8)], fill=(255, 240, 180))
+    d.polygon([P(L, 0, Hw), P(L, Wd, Hw), P(L, Wd, Hw + 18 * S), P(L, 0, Hw + 18 * S)], fill=(40, 40, 46))
+    d.polygon([P(0, Wd, Hw), P(L, Wd, Hw), P(L, Wd, Hw + 14 * S), P(0, Wd, Hw + 14 * S)], fill=(40, 40, 46))
+    for xc in (0.2 * L, 0.8 * L): wheel(xc, Wd, 52 * S)
+    if bag:
+        bx0, bw, bd, bh = cab0 + 70 * S, 130 * S, 130 * S, 100 * S
+        Pb = box(bx0, 40 * S, Hw + Hb + Hc, bw, bd, bh, (220, 50, 50))
+        d.polygon([Pb(0, bd, bh * 0.78), Pb(bw, bd, bh * 0.78), Pb(bw, bd, bh * 0.9), Pb(0, bd, bh * 0.9)],
+                  fill=(240, 240, 240))
+        d.polygon([Pb(bw * 0.25, bd * 0.42, bh), Pb(bw * 0.75, bd * 0.42, bh), Pb(bw * 0.75, bd * 0.58, bh),
+                   Pb(bw * 0.25, bd * 0.58, bh)], fill=(40, 40, 44))
+    bb = im.getbbox(); im = im.crop(bb)
+    out = im.resize((int(im.width / S * 0.85 * scale), int(im.height / S * 0.85 * scale)), Image.LANCZOS)
+    _CAR[key] = out
+    return out

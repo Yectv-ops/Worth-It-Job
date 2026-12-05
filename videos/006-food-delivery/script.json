@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "text": "You think DoorDash pays $12.43 an hour. Count your car and the waiting, and you keep about $5.40.",
+  "say": "You think DoorDash pays twelve forty-three an hour. Count your car and the waiting, and you keep about five forty.",
+  "pause": 0.15
+ },
+ {
+  "id": "q",
+  "text": "So is dashing worth it? Let's do the math.",
+  "say": "So, is dashing worth it? Let's do the math.",
+  "pause": 0.12
+ },
+ {
+  "id": "active",
+  "text": "That pay is per active hour, tips included. And you're driving the whole time.",
+  "say": "That pay is per active hour, tips included. And you're driving the whole time.",
+  "pause": 0.12
+ },
+ {
+  "id": "car",
+  "text": "Gas, repairs and tires cost about 24 cents a mile. That eats a quarter of your pay.",
+  "say": "Gas, repairs, and tires cost about twenty-four cents a mile. That eats a quarter of your pay.",
+  "pause": 0.12
+ },
+ {
+  "id": "wait",
+  "text": "Then there's the waiting between orders. That time pays nothing.",
+  "say": "Then there's the waiting between orders. That time pays nothing.",
+  "pause": 0.12
+ },
+ {
+  "id": "real",
+  "text": "So per hour logged in, you keep about $5.40. Before taxes.",
+  "say": "So per hour logged in, you keep about five forty. Before taxes.",
+  "pause": 0.15
+ },
+ {
+  "id": "verdict",
+  "text": "Worth it? Only as flexible extra cash, in a car that's cheap to run.",
+  "say": "Worth it? Only as flexible extra cash, in a car that's cheap to run.",
+  "pause": 0.2
+ },
+ {
+  "id": "out",
+  "text": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "say": "Estimates, not guarantees. Follow Worth It Job for more.",
+  "pause": 0.3
+ }
+]

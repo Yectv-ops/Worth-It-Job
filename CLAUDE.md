@@ -54,7 +54,7 @@ The owner handles comments. Never reply to, delete or moderate comments.
 - `pipeline/sk/core.py`: frame toolkit (`Clip`, `Captions`, `pill`, `big_title`, `text_img`, `render`, `contact_sheet`).
   Brand colours come from `set_theme("noir")`: `YEL` yellow accent, `GOLD` orange, `RED`, `INK`.
 - `pipeline/sk/fin.py`: **channel visual module**: `bg_grid(t, palette)`, `counter_img`, `est_badge`, `range_bars`,
-  `histogram`, `split_bar`, `gauge`, `checklist`, iso 3D props (`iso_truck`, `iso_box3`, `coin`, `coin_stack`),
+  `histogram`, `split_bar`, `gauge`, `checklist`, iso 3D props (`iso_truck`, `iso_box3`, `coin`, `coin_stack`, `iso_car` delivery car),
   `end_card_wij(sources)`. **Extend it with new iso props** (tools, vans, buildings, machines, uniforms-free figures…)
   and new chart types as topics need them; commit the additions. Cache heavy per-frame drawings like `iso_truck` does.
 - `pipeline/sk/tts_cb.py` (`python -m sk.tts_cb VIDEO_DIR`): Chatterbox per line (cached in VIDEO_DIR/tts/ by text

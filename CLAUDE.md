@@ -155,8 +155,9 @@ ElevenLabs-generated, owned by the channel (paid plan, commercial use OK). Use t
 - DONE 4 Dec 2026: `sk.audio.assemble(..., sfx=[(t, "whoosh_soft"), ...], bed=1|2)` loads `brand/audio/...` when the
   files exist and otherwise falls back to synthesized stand-ins with the same names (own, CC0) and the synth bed;
   it drops any effect within 1 s of the previous one (the stamp thunk always plays) and prints what it used.
-  NOTE: the original files were never committed (`.gitignore` excluded *.png/*.mp3/*.wav; fixed 4 Dec 2026). Until the
-  owner re-uploads them to `brand/audio/` and `brand/mascot/`, videos use the synth fallbacks and no Penny.
+  NOTE: the files are now committed (5 Dec 2026; `.gitignore` has `!brand/**`). Always use the real files: Penny
+  (brand/mascot/) must appear in every verdict, and the ElevenLabs beds/sfx replace the synth fallbacks. If a file is
+  ever missing, alert the owner instead of silently falling back.
 
 ## Voice (owner's decision, 4 Dec 2026)
 Narration is **ElevenLabs** (REST API, the account shared with Verified Markets; key and credit guard come from the

@@ -234,3 +234,16 @@ These come from the channel audit of 4 Dec 2026. Channel rules (sources, no guar
 - Shorts length: published Shorts so far ran 49–52 s with ~1,200 views each; keep new Shorts at 35–42 s as the rules above say (shorter Shorts hold viewers better).
 - First data (9 Dec 2026, 3 videos, small sample, treat as hints only): business videos (food truck 22 likes, vending 22) drew more likes than the job video (electrician 7) at the same ~1,200 views. Alternate job and business as before, but give job videos a stronger hook and a clearer twist in the first 3 seconds.
 - Backlog on 9 Dec 2026: air traffic controller, laundromat and DoorDash videos are made and waiting for approval.
+
+## Weekly long-form format (owner's decision, 8 Dec 2026)
+Goal: US ad revenue in a high-value niche (careers, business, money), mainly from long-form videos, while staying clearly
+outside YouTube's "inauthentic content" monetization policy (mass-produced/template content, AI personas discussing finance).
+- Fewer, deeper, original videos; every video adds analysis that does not exist elsewhere (own calculations from BLS, Census,
+  SBA and industry data: real hourly pay after hours and costs, payback periods, where the money goes).
+- Each video's look and structure visibly differs from the previous ones (check data/log.json), keeping the signature
+  elements (noir theme, verdict stamp, Penny).
+- The channel never presents itself as a career or financial advisor; "Estimates, not guarantees." in every description;
+  no income promises.
+- Weekly run (Fridays): 1 long video (16:9, 1920x1080, 8:00–12:00) + 2 Shorts cut from it; scheduled Sat 10:00 ET / Sun 18:00 ET /
+  Tue 18:00 ET after approval. The BACKLOG GUARD above applies to it too: with 3+ videos awaiting approval it makes nothing new.
+  (Long-form pipeline extensions not built yet: first weekly run on 9 Dec 2026 stopped at the backlog guard.)

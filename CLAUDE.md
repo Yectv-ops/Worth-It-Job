@@ -247,3 +247,18 @@ outside YouTube's "inauthentic content" monetization policy (mass-produced/templ
 - Weekly run (Fridays): 1 long video (16:9, 1920x1080, 8:00–12:00) + 2 Shorts cut from it; scheduled Sat 10:00 ET / Sun 18:00 ET /
   Tue 18:00 ET after approval. The BACKLOG GUARD above applies to it too: with 3+ videos awaiting approval it makes nothing new.
   (Long-form pipeline extensions not built yet: first weekly run on 9 Dec 2026 stopped at the backlog guard.)
+
+## WEEKLY PUBLISHING SCHEDULE (owner request, 9 Dec 2026)
+Per week: 1 long video + 3 Shorts, on 4 different days. All times America/New_York (Turkey = ET +8 h winter, +7 h summer).
+
+| Video | Made | Buffer slot (ET) | Turkey time (winter) |
+|---|---|---|---|
+| Long video | Friday run | Saturday 10:00 | Saturday 18:00 |
+| Short 1 (cut from the long video) | Friday run | Sunday 18:00 | Monday 02:00 |
+| Short 2 (cut from the long video) | Friday run | Tuesday 18:00 | Wednesday 02:00 |
+| Independent Short | Tuesday run | Wednesday 18:00 | Thursday 02:00 |
+
+- Never put two videos in the same 24 hours; if a slot is taken or already past, use the next free slot that keeps this spacing and tell the owner.
+- Before scheduling, `list_posts` for the channel and check which slots are already used.
+- The 12:00 / 18:00 daily slots in PRODUCTION step 11 apply only to the old daily runs; weekly runs use the table above.
+- Backlog Shorts (air traffic controller, laundromat, DoorDash) were scheduled on 9 Dec 2026 as already approved: ATC 9 Dec 12:00 ET, laundromat 9 Dec 18:00 ET, DoorDash 10 Dec 12:00 ET. Left as is by the owner's choice. The first weekly run (Fri 11 Dec) schedules its Shorts for Sun 13 Dec and Tue 15 Dec 18:00 ET as in the table.

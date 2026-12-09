@@ -226,3 +226,11 @@ These come from the channel audit of 4 Dec 2026. Channel rules (sources, no guar
   **≤ 20 characters per second** per caption. Fix a faster chunk by holding it longer or splitting it.
 - **Numbers check**: if the Skill tool lists `doublecheck`, run it in one-shot mode on the final script + on-screen
   numbers before rendering; every figure must trace to a source URL in the description.
+
+## Run guards and data notes (owner request, 9 Dec 2026)
+
+- BACKLOG GUARD (every production run, before researching): read data/log.json. Videos with status "awaiting owner approval" are a backlog. If 3 or more are waiting, make NOTHING new: send the owner a Turkish SendUserMessage + PushNotification listing each waiting video (title, hosted video_url, planned slot) and ask "Hangilerini onaylıyorsun?". Schedule only what he approves, in the next free Buffer slots. Making more videos than he reviews wastes ElevenLabs credits and usage.
+- ONCE-PER-WEEK GUARD (weekly long-video run): if data/log.json already has a long video made within the last 5 days, make nothing and report that in one Turkish line.
+- Shorts length: published Shorts so far ran 49–52 s with ~1,200 views each; keep new Shorts at 35–42 s as the rules above say (shorter Shorts hold viewers better).
+- First data (9 Dec 2026, 3 videos, small sample, treat as hints only): business videos (food truck 22 likes, vending 22) drew more likes than the job video (electrician 7) at the same ~1,200 views. Alternate job and business as before, but give job videos a stronger hook and a clearer twist in the first 3 seconds.
+- Backlog on 9 Dec 2026: air traffic controller, laundromat and DoorDash videos are made and waiting for approval.

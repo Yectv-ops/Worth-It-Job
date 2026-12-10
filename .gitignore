@@ -18,3 +18,12 @@ videos/*/whisper_words.json
 
 # Brand assets must be committed (4 Dec 2026)
 !brand/**
+
+# Long-form (Remotion) pipeline
+!remotion/public/penny/*.png
+remotion/node_modules/
+remotion/out/
+remotion/public/episodes/
+work/*/out/
+.env
+.env.*

@@ -9,6 +9,13 @@ Scheduled runs come in two kinds, and the trigger prompt tells you which one you
 
 The owner handles comments. Never reply to, delete or moderate comments.
 
+## PUBLISHING WITHOUT PER-VIDEO APPROVAL (owner's decision, 10 Dec 2026: "Evet, onaysız yayın")
+The weekly scheduled runs follow `pipeline/WEEKLY.md` (Friday: 1 long video + 2 Shorts cut from it; Tuesday: 1
+independent Short) and schedule videos in Buffer WITHOUT asking the owner first, but only when the independent fact
+check says APPROVED and every other gate in WEEKLY.md passes. If any gate fails, nothing from that run is published and
+the owner gets a Turkish message + push. Older sections below that require approval apply only to work outside
+WEEKLY.md. The BACKLOG GUARD no longer applies to weekly runs (nothing waits for approval).
+
 ## Channel brief (owner's rules: follow all of them)
 - Topics: how much a job or business really earns, whether it's worth getting into, income vs. expense tables,
   startup costs. Mix **jobs/careers** (electrician, nurse, trucker, pilot, dental hygienist…) and **small businesses /
@@ -70,6 +77,14 @@ The owner handles comments. Never reply to, delete or moderate comments.
   `videos/001-food-truck/scenes.py` (v2) is the **reference implementation**: read it before writing a new one.
   sk.fin also has `receipt`, `waffle` (every-$100 grid), `year_timeline` (payback), `versus_bars`.
 - `data/log.json`: every video (topic, sources, style, title, schedule, Buffer post id / `published_via`, YouTube id). `data/stats.json`.
+- **Long videos (built 10 Dec 2026)**: `remotion/` (React, data-driven: an episode is a JSON list of scenes, see
+  `remotion/src/types.ts`; compositions `LongVideo` 1920x1080, `Short` 1080x1920 with big captions, `Thumbnail`
+  1280x720; noir theme in `remotion/src/brand.ts`; verdict stamp + Penny in `remotion/src/scenes/Verdict.tsx`, same
+  design as sk/verdict.py; 3D props in `remotion/src/three/`) and `pipeline/long/` (eleven.py narration with the channel
+  voice, split.py, cut_short.py, render.sh, mix.py with brand/audio, sfx.py, stt_check.py, buffer_post.py,
+  log_video.py). Episodes live in `work/<slug>/`. Adapted from the Follow The Hundred pipeline; cloud gotchas: the
+  pre-installed Chromium is used (remotion.config.ts), fonts are vendored, Remotion 4.0.549 needs zod 4.6.7 exactly,
+  3D renders with `--gl=swangle`. Weekly run order: `pipeline/WEEKLY.md`. Keys only from environment variables.
 
 ## PRODUCTION run (2 videos)
 Work unattended; make reasonable decisions. Use a task list.
@@ -246,7 +261,7 @@ outside YouTube's "inauthentic content" monetization policy (mass-produced/templ
   no income promises.
 - Weekly run (Fridays): 1 long video (16:9, 1920x1080, 8:00–12:00) + 2 Shorts cut from it; scheduled Sat 10:00 ET / Sun 18:00 ET /
   Tue 18:00 ET after approval. The BACKLOG GUARD above applies to it too: with 3+ videos awaiting approval it makes nothing new.
-  (Long-form pipeline extensions not built yet: first weekly run on 9 Dec 2026 stopped at the backlog guard.)
+  Long-form pipeline: `remotion/` + `pipeline/long/` (built 10 Dec 2026); run order in `pipeline/WEEKLY.md`.
 
 ## WEEKLY PUBLISHING SCHEDULE (owner request, 9 Dec 2026)
 Per week: 1 long video + 3 Shorts, on 4 different days. All times America/New_York (Turkey = ET +8 h winter, +7 h summer).

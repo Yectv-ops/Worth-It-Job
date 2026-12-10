@@ -1,0 +1,30 @@
+{
+  "name": "worth-it-job-remotion",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render:demo": "remotion render LongVideo out/demo.mp4 --gl=swangle --frames=0-299",
+    "still:thumb": "remotion still Thumbnail out/thumb.png --gl=swangle"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549",
+    "three": "^0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}

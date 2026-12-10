@@ -70,6 +70,14 @@ The owner handles comments. Never reply to, delete or moderate comments.
   `videos/001-food-truck/scenes.py` (v2) is the **reference implementation**: read it before writing a new one.
   sk.fin also has `receipt`, `waffle` (every-$100 grid), `year_timeline` (payback), `versus_bars`.
 - `data/log.json`: every video (topic, sources, style, title, schedule, Buffer post id / `published_via`, YouTube id). `data/stats.json`.
+- **Long videos (built 10 Dec 2026)**: `remotion/` (React, data-driven: an episode is a JSON list of scenes, see
+  `remotion/src/types.ts`; compositions `LongVideo` 1920x1080, `Short` 1080x1920 with big captions, `Thumbnail`
+  1280x720; noir theme in `remotion/src/brand.ts`; verdict stamp + Penny in `remotion/src/scenes/Verdict.tsx`, same
+  design as sk/verdict.py; 3D props in `remotion/src/three/`) and `pipeline/long/` (eleven.py narration with the channel
+  voice, split.py, cut_short.py, render.sh, mix.py with brand/audio, sfx.py, stt_check.py, buffer_post.py,
+  log_video.py). Episodes live in `work/<slug>/`. Adapted from the Follow The Hundred pipeline; cloud gotchas: the
+  pre-installed Chromium is used (remotion.config.ts), fonts are vendored, Remotion 4.0.549 needs zod 4.6.7 exactly,
+  3D renders with `--gl=swangle`. Weekly run order: `pipeline/WEEKLY.md`. Keys only from environment variables.
 
 ## PRODUCTION run (2 videos)
 Work unattended; make reasonable decisions. Use a task list.
@@ -246,7 +254,7 @@ outside YouTube's "inauthentic content" monetization policy (mass-produced/templ
   no income promises.
 - Weekly run (Fridays): 1 long video (16:9, 1920x1080, 8:00–12:00) + 2 Shorts cut from it; scheduled Sat 10:00 ET / Sun 18:00 ET /
   Tue 18:00 ET after approval. The BACKLOG GUARD above applies to it too: with 3+ videos awaiting approval it makes nothing new.
-  (Long-form pipeline extensions not built yet: first weekly run on 9 Dec 2026 stopped at the backlog guard.)
+  Long-form pipeline: `remotion/` + `pipeline/long/` (built 10 Dec 2026); run order in `pipeline/WEEKLY.md`.
 
 ## WEEKLY PUBLISHING SCHEDULE (owner request, 9 Dec 2026)
 Per week: 1 long video + 3 Shorts, on 4 different days. All times America/New_York (Turkey = ET +8 h winter, +7 h summer).

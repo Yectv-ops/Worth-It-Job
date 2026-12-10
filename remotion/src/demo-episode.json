@@ -1,0 +1,23 @@
+{
+  "slug": "demo",
+  "title": "Demo: is a car wash worth it?",
+  "placeholder": true,
+  "split": {"slices": [
+    {"label": "Water & power", "value": 18},
+    {"label": "Labor", "value": 30},
+    {"label": "Loan & lease", "value": 22},
+    {"label": "Chemicals & repairs", "value": 14},
+    {"label": "Owner keeps", "value": 16, "profit": true}
+  ]},
+  "thumbnail": {"object": "penny", "number": "$16", "words": "of every $100", "penny": "shocked"},
+  "scenes": [
+    {"id": "s1", "type": "number", "seconds": 4, "value": "$1,200,000", "title": "A car wash can sell", "comparison": "a year. Guess what the owner keeps.", "penny": "shocked", "source": {"figure": "PLACEHOLDER", "ref": "demo"}},
+    {"id": "s2", "type": "chapter", "seconds": 3, "title": "Where the money goes"},
+    {"id": "s3", "type": "bar", "seconds": 4, "title": "Every $100 a driver pays"},
+    {"id": "s4", "type": "hourly", "seconds": 5, "title": "The owner's real hourly pay", "data": [{"label": "Owner's pay", "value": 62000}, {"label": "hours a year", "value": 2900}], "comparison": "Less than the manager?"},
+    {"id": "s5", "type": "three-store", "seconds": 4, "title": "Startup: $1M+"},
+    {"id": "s6", "type": "summary", "seconds": 4},
+    {"id": "s7", "type": "verdict", "seconds": 4, "verdict": "only_if", "condition": "you own the land"},
+    {"id": "s8", "type": "teaser", "seconds": 3, "title": "Next: is a pilot's pay worth the debt?"}
+  ]
+}

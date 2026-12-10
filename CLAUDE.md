@@ -9,6 +9,13 @@ Scheduled runs come in two kinds, and the trigger prompt tells you which one you
 
 The owner handles comments. Never reply to, delete or moderate comments.
 
+## PUBLISHING WITHOUT PER-VIDEO APPROVAL (owner's decision, 10 Dec 2026: "Evet, onaysız yayın")
+The weekly scheduled runs follow `pipeline/WEEKLY.md` (Friday: 1 long video + 2 Shorts cut from it; Tuesday: 1
+independent Short) and schedule videos in Buffer WITHOUT asking the owner first, but only when the independent fact
+check says APPROVED and every other gate in WEEKLY.md passes. If any gate fails, nothing from that run is published and
+the owner gets a Turkish message + push. Older sections below that require approval apply only to work outside
+WEEKLY.md. The BACKLOG GUARD no longer applies to weekly runs (nothing waits for approval).
+
 ## Channel brief (owner's rules: follow all of them)
 - Topics: how much a job or business really earns, whether it's worth getting into, income vs. expense tables,
   startup costs. Mix **jobs/careers** (electrician, nurse, trucker, pilot, dental hygienist…) and **small businesses /

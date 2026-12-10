@@ -1,7 +1,7 @@
 # Weekly runs: long video + 2 Shorts (Friday), independent Short (Tuesday)
 
-Scheduled tasks run these. Nothing is scheduled unless every gate below passes; then the owner's approval is asked
-(step 6) as CLAUDE.md requires. If any gate fails, NOTHING from that run is scheduled and the owner is alerted (Turkish
+Scheduled tasks run these. The owner chose on 10 Dec 2026 ("Evet, onaysız yayın") to publish **without per-video
+approval**, but only when every gate below passes. If any gate fails, NOTHING from that run is scheduled and the owner is alerted (Turkish
 SendUserMessage + PushNotification: what failed, which video, whether he must act). Follow CLAUDE.md in full; this
 file sets the order of work. Messages to the owner are in Turkish, short, and lead with the outcome.
 
@@ -72,11 +72,7 @@ render of the final cut (stills for checks before it), fact-check agents get onl
    `fps=1/3,scale=216:384,tile=6x3`), look at it: no broken, empty or overlapping scenes, numbers readable.
 6. Gate, technical: 1920x1080 / 1080x1920, audio present, about -14 LUFS (`ffmpeg -af ebur128`).
 
-## 6. Approval, then publish (only when every gate passed)
-- Host first (below), then send the owner in Turkish: the long video and both Shorts (links / SendUserFile), thumbnail,
-  titles, chapters, topic and verdict, sources, fact-check result, ElevenLabs characters used/left, planned times in
-  ET and Turkey time; ask "Onaylıyor musun?" with a PushNotification. Schedule in Buffer only after he approves in this
-  session; if he asks for changes, make them and ask again.
+## 6. Publish (only when every gate passed; no per-video approval)
 - Host: `python -m sk.publish <files>`; every line must say OK (public raw URL, 200).
 - Buffer: organization `6b10adc856f21532041c22bb`, channel `6b10b4f28541f09ecb26cd9c` ONLY (never Sekine or
   Verified Markets/Follow The Hundred). Per video: `upload_asset` with the raw URL → asset id;

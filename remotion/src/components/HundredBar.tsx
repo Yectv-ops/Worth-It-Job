@@ -18,10 +18,11 @@ export const HundredBar: React.FC<{
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const n = upTo ?? slices.length;
+  const narrow = width < 1200; // vertical Short: one label row per slice, no overlap
   const total = slices.reduce((a, s) => a + s.value, 0);
   let x = 0;
   return (
-    <div style={{position: 'relative', width, height: height + (showLabels ? 120 : 0)}}>
+    <div style={{position: 'relative', width, height: height + (showLabels ? (narrow ? 30 + slices.length * 76 : 120) : 0)}}>
       <div
         style={{
           position: 'absolute',
@@ -85,9 +86,10 @@ export const HundredBar: React.FC<{
                 key={i}
                 style={{
                   position: 'absolute',
-                  left,
-                  top: height + 14 + (i % 2) * 64,
-                  width: Math.max(w, 160),
+                  left: narrow ? 0 : left,
+                  top: narrow ? height + 18 + i * 76 : height + 14 + (i % 2) * 64,
+                  ...(narrow ? {display: 'flex', alignItems: 'baseline', gap: 14, whiteSpace: 'nowrap' as const} : {}),
+                  width: narrow ? 'auto' : Math.max(w, 160),
                   opacity: o * (highlight !== undefined && highlight !== i ? 0.4 : 1),
                   fontFamily: TITLE,
                   color: C.fg,

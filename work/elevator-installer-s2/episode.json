@@ -1,0 +1,99 @@
+{
+ "slug": "elevator-installer-s2",
+ "title": "Six figures, no student loans? The elevator job catch",
+ "placeholder": false,
+ "split": {
+  "slices": [
+   {
+    "label": "Federal income tax",
+    "value": 14
+   },
+   {
+    "label": "Social Security + Medicare",
+    "value": 8
+   },
+   {
+    "label": "You keep (before state tax)",
+    "value": 78,
+    "profit": true
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "number",
+   "value": "$109,910",
+   "title": "Median pay, no college degree",
+   "comparison": "a year. What's the catch?",
+   "narration": "One hundred ten thousand dollars a year, and no college degree needed. Here is the catch.",
+   "source": {
+    "figure": "$109,910 median, May 2025",
+    "ref": "bls.gov/ooh (Elevator installers)"
+   },
+   "seconds": 3
+  },
+  {
+   "id": "s13",
+   "type": "bar",
+   "seconds": 28.57,
+   "narration": "After federal income tax and payroll tax, about seventy-eight of every hundred dollars stays with you, before state tax.",
+   "title": "Every $100 of median pay",
+   "source": {
+    "figure": "2025 federal rules, no state tax",
+    "ref": "irs.gov + our calculation"
+   }
+  },
+  {
+   "id": "s15",
+   "type": "title",
+   "seconds": 21.47,
+   "narration": "The work means heights, heavy lifting and tight, cramped spaces.",
+   "title": "Heights. Heavy loads. Tight spaces.",
+   "kicker": "Physical and risky",
+   "source": {
+    "figure": "Lift up to 200 lb; work at heights",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s18",
+   "type": "number",
+   "seconds": 19.58,
+   "narration": "The government projects six percent growth, and about nineteen hundred openings a year.",
+   "value": "6%",
+   "title": "Projected job growth, 2025-2035",
+   "comparison": "About 1,900 openings a year",
+   "source": {
+    "figure": "24,700 jobs in 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s19",
+   "type": "title",
+   "seconds": 18.12,
+   "narration": "But demand is tied to new building construction, which is expected to slow, and it is a small field of about twenty-five thousand jobs.",
+   "title": "A small field",
+   "kicker": "Tied to construction",
+   "source": {
+    "figure": "Demand tied to construction",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "verdict",
+   "seconds": 15.51,
+   "narration": "Worth it, only if you can handle heights and on-call hours. Estimates, not guarantees. Full breakdown on the channel.",
+   "verdict": "only_if",
+   "condition": "you can handle heights and on-call hours"
+  }
+ ],
+ "thumbnail": {
+  "object": "penny",
+  "number": "$52.84",
+  "words": "an hour. No degree.",
+  "penny": "shocked"
+ }
+}

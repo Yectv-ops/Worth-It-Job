@@ -1,0 +1,8 @@
+{"from":"elevator-installer",
+ "title":"No degree, $52.84 an hour? The elevator job catch",
+ "hook":{"id":"hook","type":"number","value":"$52.84","title":"Median pay per hour, no college degree","comparison":"Elevator installers (estimate)","narration":"Fifty-two dollars an hour, and no college degree. That is the median pay for elevator installers.","source":{"figure":"$52.84 median hourly, May 2025","ref":"bls.gov/ooh (Elevator installers)"}},
+ "scenes":[{"id":"s6","narration":"The lowest ten percent earn under fifty-nine thousand a year. The top ten percent earn over one hundred fifty-eight thousand. The median sits near one hundred ten thousand."},
+           {"id":"s11","narration":"You get there through a paid apprenticeship. It lasts four to five years, and a first-year apprentice earns about half a mechanic's wage."},
+           {"id":"s15","narration":"The catch? Heights, heavy lifting, and possible on-call hours."}],
+ "verdict":{"verdict":"only_if","condition":"you can handle heights and on-call hours","narration":"Worth it, only if you can handle heights and on-call hours. Estimates, not guarantees."},
+ "outro":"Full breakdown on the channel."}

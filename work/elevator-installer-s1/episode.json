@@ -1,0 +1,111 @@
+{
+ "slug": "elevator-installer-s1",
+ "title": "No degree, $52.84 an hour? The elevator job catch",
+ "placeholder": false,
+ "split": {
+  "slices": [
+   {
+    "label": "Federal income tax",
+    "value": 14
+   },
+   {
+    "label": "Social Security + Medicare",
+    "value": 8
+   },
+   {
+    "label": "You keep (before state tax)",
+    "value": 78,
+    "profit": true
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "number",
+   "value": "$52.84",
+   "title": "Median pay per hour, no college degree",
+   "comparison": "Elevator installers (estimate)",
+   "narration": "Fifty-two dollars and eighty-four cents an hour, and no college degree. That is the median pay for elevator installers.",
+   "source": {
+    "figure": "$52.84 median hourly, May 2025",
+    "ref": "bls.gov/ooh (Elevator installers)"
+   },
+   "seconds": 3
+  },
+  {
+   "id": "s6",
+   "type": "bars",
+   "seconds": 25.36,
+   "narration": "The lowest ten percent earn less than sixty thousand a year. The top ten percent earn over one hundred fifty-eight thousand. The median sits near one hundred ten thousand.",
+   "title": "Yearly pay spread",
+   "data": [
+    {
+     "label": "Lowest 10% earn less than",
+     "value": 59270
+    },
+    {
+     "label": "Median",
+     "value": 109910
+    },
+    {
+     "label": "Highest 10% earn more than",
+     "value": 158890
+    }
+   ],
+   "unit": "$",
+   "source": {
+    "figure": "10th / median / 90th percentile, May 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s11",
+   "type": "hourly",
+   "seconds": 25.59,
+   "narration": "You get there through a paid apprenticeship. It lasts four to five years, and a first-year apprentice earns about half the full wage.",
+   "title": "Year-one apprentice pay, illustration",
+   "data": [
+    {
+     "label": "Half of median pay",
+     "value": 54955
+    },
+    {
+     "label": "hours a year",
+     "value": 2080
+    }
+   ],
+   "comparison": "About $26 an hour",
+   "source": {
+    "figure": "50% of $109,910 = $54,955 (illustration)",
+    "ref": "neiep.org + our calculation"
+   }
+  },
+  {
+   "id": "s15",
+   "type": "title",
+   "seconds": 21.47,
+   "narration": "The catch? Heights, heavy lifting, and possible on-call hours.",
+   "title": "Heights. Heavy loads. Tight spaces.",
+   "kicker": "Physical and risky",
+   "source": {
+    "figure": "Lift up to 200 lb; work at heights",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "verdict",
+   "type": "verdict",
+   "seconds": 15.51,
+   "narration": "Worth it, only if you can handle heights and on-call hours. Estimates, not guarantees. Full breakdown on the channel.",
+   "verdict": "only_if",
+   "condition": "you can handle heights and on-call hours"
+  }
+ ],
+ "thumbnail": {
+  "object": "penny",
+  "number": "$52.84",
+  "words": "an hour. No degree.",
+  "penny": "shocked"
+ }
+}

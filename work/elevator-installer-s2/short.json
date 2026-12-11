@@ -1,0 +1,9 @@
+{"from":"elevator-installer",
+ "title":"Six figures, no student loans? The elevator job catch",
+ "hook":{"id":"hook","type":"number","value":"$109,910","title":"Median pay, no college degree","comparison":"a year. What's the catch?","narration":"One hundred ten thousand dollars a year, and no student loans. Here is the catch.","source":{"figure":"$109,910 median, May 2025","ref":"bls.gov/ooh (Elevator installers)"}},
+ "scenes":[{"id":"s13","narration":"After federal income tax and payroll tax, about seventy-eight of every hundred dollars stays with you, before state tax."},
+           {"id":"s15","narration":"The work means heights, heavy lifting and tight, cramped spaces."},
+           {"id":"s18","narration":"The government projects six percent growth, and about nineteen hundred openings a year."},
+           {"id":"s19","narration":"But demand tracks new construction, which is expected to slow, and it is a small field."}],
+ "verdict":{"verdict":"only_if","condition":"you can handle heights and on-call hours","narration":"Worth it, only if you can handle heights and on-call hours. Estimates, not guarantees."},
+ "outro":"Full breakdown on the channel."}

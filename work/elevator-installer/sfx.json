@@ -1,0 +1,166 @@
+[
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 1.0
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 25.233
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 27.933
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 49.9
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 53.4
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 54.4
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 68.5
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 93.467
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 128.533
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 129.533
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 148.767
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 179.433
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 182.233
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 203.8
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 232.167
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 233.167
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 257.367
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 276.833
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 279.7
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 279.9
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 280.3
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 280.7
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 307.867
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 310.567
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 331.633
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 354.033
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 379.233
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 381.5
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 382.5
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 400.667
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 418.4
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_fast.wav",
+  "at": 445.2
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 446.867
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 447.067
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 447.333
+ },
+ {
+  "file": "brand/audio/sfx/tick_number.wav",
+  "at": 447.6
+ },
+ {
+  "file": "brand/audio/sfx/notify_ding.wav",
+  "at": 448.0
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 470.1
+ },
+ {
+  "file": "brand/audio/sfx/pop_in.wav",
+  "at": 470.2
+ },
+ {
+  "file": "brand/audio/sfx/stamp_thunk.wav",
+  "at": 471.27
+ },
+ {
+  "file": "brand/audio/sfx/whoosh_soft.wav",
+  "at": 485.2
+ }
+]

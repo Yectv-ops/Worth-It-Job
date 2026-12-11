@@ -20,6 +20,8 @@ export const SourceTag: React.FC<{figure: string; ref_: string; vertical?: boole
         color: C.fg,
         opacity: o,
         lineHeight: 1.35,
+        overflowWrap: 'anywhere',
+        left: vertical ? 40 : 'auto',
       }}
     >
       <div style={{fontWeight: 700}}>{figure}</div>

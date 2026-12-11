@@ -1,0 +1,267 @@
+{
+  "slug": "elevator-installer-s2",
+  "title": "Six figures, no student loans? The elevator job catch",
+  "placeholder": false,
+  "split": {
+    "slices": [
+      {
+        "label": "Federal income tax",
+        "value": 14
+      },
+      {
+        "label": "Social Security + Medicare",
+        "value": 8
+      },
+      {
+        "label": "You keep (before state tax)",
+        "value": 78,
+        "profit": true
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "number",
+      "value": "$109,910",
+      "title": "Median pay, no college degree",
+      "comparison": "a year. What's the catch?",
+      "narration": "One hundred ten thousand dollars a year, and no college degree needed. Here is the catch.",
+      "source": {
+        "figure": "$109,910 median, May 2025",
+        "ref": "bls.gov/ooh (Elevator installers)"
+      },
+      "seconds": 6.08
+    },
+    {
+      "id": "s13",
+      "type": "bar",
+      "seconds": 7.33,
+      "narration": "After federal income tax and payroll tax, about seventy-eight of every hundred dollars stays with you, before state tax.",
+      "title": "Every $100 of median pay",
+      "source": {
+        "figure": "2025 federal rules, no state tax",
+        "ref": "irs.gov + our calculation"
+      }
+    },
+    {
+      "id": "s15",
+      "type": "title",
+      "seconds": 4.75,
+      "narration": "The work means heights, heavy lifting and tight, cramped spaces.",
+      "title": "Heights. Heavy loads. Tight spaces.",
+      "kicker": "Physical and risky",
+      "source": {
+        "figure": "Lift up to 200 lb; work at heights",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s18",
+      "type": "number",
+      "seconds": 5.66,
+      "narration": "The government projects six percent growth, and about nineteen hundred openings a year.",
+      "value": "6%",
+      "title": "Projected job growth, 2025-2035",
+      "comparison": "About 1,900 openings a year",
+      "source": {
+        "figure": "24,700 jobs in 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s19",
+      "type": "title",
+      "seconds": 9.61,
+      "narration": "But demand is tied to new building construction, which is expected to slow, and it is a small field of about twenty-five thousand jobs.",
+      "title": "A small field",
+      "kicker": "Tied to construction",
+      "source": {
+        "figure": "Demand tied to construction",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "verdict",
+      "type": "verdict",
+      "seconds": 7.75,
+      "narration": "Worth it, only if you can handle heights and on-call hours. Estimates, not guarantees. Full breakdown on the channel.",
+      "verdict": "only_if",
+      "condition": "you can handle heights and on-call hours"
+    }
+  ],
+  "thumbnail": {
+    "object": "penny",
+    "number": "$52.84",
+    "words": "an hour. No degree.",
+    "penny": "shocked"
+  },
+  "audio": "episodes/elevator-installer-s2/narration.mp3",
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.53,
+      "text": "One hundred ten thousand"
+    },
+    {
+      "start": 1.48,
+      "end": 2.49,
+      "text": "dollars a year,"
+    },
+    {
+      "start": 2.43,
+      "end": 3.79,
+      "text": "and no college degree"
+    },
+    {
+      "start": 3.73,
+      "end": 4.26,
+      "text": "needed."
+    },
+    {
+      "start": 4.2,
+      "end": 5.39,
+      "text": "Here is the catch."
+    },
+    {
+      "start": 5.67,
+      "end": 7.1,
+      "text": "After federal income tax"
+    },
+    {
+      "start": 7.03,
+      "end": 8.02,
+      "text": "and payroll tax,"
+    },
+    {
+      "start": 7.95,
+      "end": 9.6,
+      "text": "about seventy-eight of every"
+    },
+    {
+      "start": 9.53,
+      "end": 11.07,
+      "text": "hundred dollars stays with"
+    },
+    {
+      "start": 11.0,
+      "end": 11.34,
+      "text": "you,"
+    },
+    {
+      "start": 11.27,
+      "end": 12.32,
+      "text": "before state tax."
+    },
+    {
+      "start": 12.6,
+      "end": 14.12,
+      "text": "The work means heights,"
+    },
+    {
+      "start": 14.08,
+      "end": 15.67,
+      "text": "heavy lifting and tight,"
+    },
+    {
+      "start": 15.61,
+      "end": 16.65,
+      "text": "cramped spaces."
+    },
+    {
+      "start": 16.93,
+      "end": 18.57,
+      "text": "The government projects six"
+    },
+    {
+      "start": 18.5,
+      "end": 19.44,
+      "text": "percent growth,"
+    },
+    {
+      "start": 19.39,
+      "end": 20.95,
+      "text": "and about nineteen hundred"
+    },
+    {
+      "start": 20.9,
+      "end": 21.91,
+      "text": "openings a year."
+    },
+    {
+      "start": 22.2,
+      "end": 23.5,
+      "text": "But demand is tied"
+    },
+    {
+      "start": 23.44,
+      "end": 25.4,
+      "text": "to new building construction,"
+    },
+    {
+      "start": 25.39,
+      "end": 26.84,
+      "text": "which is expected to"
+    },
+    {
+      "start": 26.76,
+      "end": 27.21,
+      "text": "slow,"
+    },
+    {
+      "start": 27.15,
+      "end": 28.02,
+      "text": "and it is a"
+    },
+    {
+      "start": 27.93,
+      "end": 29.36,
+      "text": "small field of about"
+    },
+    {
+      "start": 29.3,
+      "end": 31.12,
+      "text": "twenty-five thousand jobs."
+    },
+    {
+      "start": 31.4,
+      "end": 32.07,
+      "text": "Worth it,"
+    },
+    {
+      "start": 31.99,
+      "end": 33.02,
+      "text": "only if you can"
+    },
+    {
+      "start": 32.94,
+      "end": 34.6,
+      "text": "handle heights and on-call"
+    },
+    {
+      "start": 34.54,
+      "end": 35.02,
+      "text": "hours."
+    },
+    {
+      "start": 34.96,
+      "end": 35.65,
+      "text": "Estimates,"
+    },
+    {
+      "start": 35.61,
+      "end": 36.59,
+      "text": "not guarantees."
+    },
+    {
+      "start": 36.56,
+      "end": 37.94,
+      "text": "Full breakdown on the"
+    },
+    {
+      "start": 37.87,
+      "end": 38.45,
+      "text": "channel."
+    }
+  ]
+}

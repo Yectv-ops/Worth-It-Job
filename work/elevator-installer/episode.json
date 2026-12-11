@@ -1,0 +1,376 @@
+{
+ "slug": "elevator-installer",
+ "title": "Is Being an Elevator Installer Worth It? Real Pay, Real Catch",
+ "placeholder": false,
+ "split": {
+  "slices": [
+   {
+    "label": "Federal income tax",
+    "value": 14
+   },
+   {
+    "label": "Social Security + Medicare",
+    "value": 8
+   },
+   {
+    "label": "You keep (before state tax)",
+    "value": 78,
+    "profit": true
+   }
+  ]
+ },
+ "thumbnail": {
+  "object": "penny",
+  "number": "$52.84",
+  "words": "an hour. No degree.",
+  "penny": "shocked"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "type": "number",
+   "seconds": 6,
+   "narration": "One hundred nine thousand, nine hundred ten dollars a year. That is the median pay for elevator and escalator installers and repairers in the United States. The typical entry requirement? A high school diploma. No college degree, and you get paid while you learn. So what is the catch? In this video we work out what the job really pays, what it really takes to get in, and whether it is worth it.",
+   "value": "$109,910",
+   "title": "Median pay, no college degree",
+   "comparison": "a year. So what's the catch?",
+   "penny": "shocked",
+   "source": {
+    "figure": "$109,910 median, May 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "First, what do these workers actually do?",
+   "title": "What the job is",
+   "kicker": "1"
+  },
+  {
+   "id": "s3",
+   "type": "title",
+   "seconds": 6,
+   "narration": "Elevator and escalator installers and repairers put in, maintain and fix elevators, escalators and similar equipment. About eighty-nine percent of them work for building equipment contractors. That means a company sends you out to different buildings, to install new equipment or to keep old equipment running. Some days are construction. Other days are emergency repairs.",
+   "title": "Install. Maintain. Repair.",
+   "kicker": "Mostly for building equipment contractors",
+   "source": {
+    "figure": "About 89% work for building equipment contractors",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "Now the money. Let's look at what the pay really looks like.",
+   "title": "What it pays",
+   "kicker": "2"
+  },
+  {
+   "id": "s5",
+   "type": "number",
+   "seconds": 6,
+   "narration": "The median hourly wage is fifty-two dollars and eighty-four cents. Median means half of the workers earn more, and half earn less. We use the median here, not the average, because a few very high earners can pull an average up.",
+   "value": "$52.84",
+   "title": "Median pay per hour",
+   "comparison": "Half earn more, half earn less.",
+   "source": {
+    "figure": "$52.84 median hourly, 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s6",
+   "type": "bars",
+   "seconds": 6,
+   "narration": "But not everyone lands at the middle. The lowest ten percent earned less than fifty-nine thousand, two hundred seventy dollars a year. The median is one hundred nine thousand, nine hundred ten. And the highest ten percent earned more than one hundred fifty-eight thousand, eight hundred ninety. So the spread is wide. Where you land depends on your experience, your employer, and where you live.",
+   "title": "Yearly pay spread",
+   "data": [
+    {
+     "label": "Lowest 10% earn less than",
+     "value": 59270
+    },
+    {
+     "label": "Median",
+     "value": 109910
+    },
+    {
+     "label": "Highest 10% earn more than",
+     "value": 158890
+    }
+   ],
+   "unit": "$",
+   "source": {
+    "figure": "10th / median / 90th percentile, May 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s6b",
+   "type": "bars",
+   "seconds": 6,
+   "narration": "Does the employer matter? A little. The top-paying industries reported by the Bureau of Labor Statistics were government, with a median of one hundred sixteen thousand, four hundred eighty dollars, manufacturing at one hundred thirteen thousand, nine hundred, and building equipment contractors at one hundred thirteen thousand, two hundred ninety. Those are all close to each other. Since most of these workers are employed by contractors, that last number is the one most people will see. So the industry changes the pay a little, but the real gaps come from experience and location.",
+   "title": "Median pay by industry",
+   "data": [
+    {
+     "label": "Government",
+     "value": 116480
+    },
+    {
+     "label": "Manufacturing",
+     "value": 113900
+    },
+    {
+     "label": "Building equipment contractors",
+     "value": 113290
+    }
+   ],
+   "unit": "$",
+   "source": {
+    "figure": "Industry medians, May 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s7",
+   "type": "hourly",
+   "seconds": 6,
+   "narration": "Let's check the hourly math. Take the median yearly pay and divide it by two thousand and eighty hours, which is a standard forty-hour week for fifty-two weeks. You get about fifty-three dollars an hour. That matches the published hourly median, so the numbers agree. And the overtime and on-call hours some of these workers put in come on top.",
+   "title": "Real hourly pay, full-time",
+   "data": [
+    {
+     "label": "Median pay",
+     "value": 109910
+    },
+    {
+     "label": "hours a year",
+     "value": 2080
+    }
+   ],
+   "comparison": "About $53 an hour",
+   "source": {
+    "figure": "$109,910 / 2,080 hours",
+    "ref": "our calculation from bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s7b",
+   "type": "title",
+   "seconds": 6,
+   "narration": "Why does a job without a degree pay this well? Part of the answer is the training. This is skilled work. The apprenticeship covers safety, blueprint reading, mathematics, applied physics, electrical and digital theory, and electronics. These are not simple tasks. An elevator is a moving machine that carries people, so mistakes are costly, and employers pay for people who are trained to do it right. That is a reasonable explanation, but it is our interpretation, not a number from the government.",
+   "title": "Skilled work, paid like it",
+   "kicker": "What the training covers",
+   "source": {
+    "figure": "Safety, blueprints, physics, electronics",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s8",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "Next: how do you actually get this job?",
+   "title": "Getting in",
+   "kicker": "3"
+  },
+  {
+   "id": "s9",
+   "type": "title",
+   "seconds": 6,
+   "narration": "Nearly all of these workers learn the trade through an apprenticeship. The typical entry requirement is a high school diploma or equivalent. Most apprenticeships begin with a four-year program, sponsored by a union, an industry association, or an employer. Each year has a set number of hours of classroom instruction and paid on-the-job training.",
+   "title": "A paid apprenticeship",
+   "kicker": "High school diploma + 4 years",
+   "source": {
+    "figure": "HS diploma; 4-year apprenticeship",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s10",
+   "type": "title",
+   "seconds": 6,
+   "narration": "One national program, run by the elevator industry, spells out the details. You must be at least seventeen to apply, and eighteen to be registered. You need a high school diploma or a G.E.D., and you must be authorized to work in the United States. Then there are two steps: an aptitude test, and an interview. The program says apprenticeships last four to five years, with two thousand hours of supervised work every year.",
+   "title": "How to apply",
+   "kicker": "Aptitude test + interview",
+   "source": {
+    "figure": "4-5 years, 2,000 hours a year",
+    "ref": "neiep.org"
+   }
+  },
+  {
+   "id": "s11",
+   "type": "hourly",
+   "seconds": 6,
+   "narration": "What do apprentices earn? That same program says a first-year apprentice earns fifty percent of a mechanic's wage, and the pay rises every year. Half of the national median would be about fifty-five thousand dollars a year, or about twenty-six dollars an hour. That is only an illustration. Real wages depend on your local union and your employer. But it shows the idea: you earn while you learn.",
+   "title": "Year-one apprentice pay, illustration",
+   "data": [
+    {
+     "label": "Half of median pay",
+     "value": 54955
+    },
+    {
+     "label": "hours a year",
+     "value": 2080
+    }
+   ],
+   "comparison": "About $26 an hour",
+   "source": {
+    "figure": "50% of $109,910 = $54,955 (illustration)",
+    "ref": "neiep.org + our calculation"
+   }
+  },
+  {
+   "id": "s11b",
+   "type": "title",
+   "seconds": 6,
+   "narration": "There are also shortcuts, in a sense. Workers who already have relevant experience, and can document it and show their skill, may qualify for a shorter apprenticeship. So an electrician or a mechanic moving across may not need to start from the beginning. Check with the program in your area, because rules vary.",
+   "title": "Experience can shorten it",
+   "kicker": "Shorter apprenticeship possible",
+   "source": {
+    "figure": "Relevant experience may shorten training",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s12",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "Pay is one thing. What do you actually keep?",
+   "title": "Where your pay goes",
+   "kicker": "4"
+  },
+  {
+   "id": "s13",
+   "type": "bar",
+   "seconds": 6,
+   "narration": "Here is a rough picture of every one hundred dollars of median pay for a single worker. We use the 2025 federal rules, the standard deduction, and no state tax. About fourteen dollars goes to federal income tax. About eight dollars goes to Social Security and Medicare. That leaves about seventy-eight dollars. Your state, your benefits and your family situation will change this. It is an estimate, not tax advice.",
+   "title": "Every $100 of median pay",
+   "source": {
+    "figure": "2025 federal rules, no state tax",
+    "ref": "irs.gov + our calculation"
+   }
+  },
+  {
+   "id": "s14",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "So the pay is strong. Now, the catch.",
+   "title": "The catch",
+   "kicker": "5"
+  },
+  {
+   "id": "s15",
+   "type": "title",
+   "seconds": 6,
+   "narration": "The job is physical. Workers may need to lift items that weigh up to two hundred pounds. They work in cramped crawl spaces and machine rooms, and at heights inside elevator shafts. The risks include falls, burns from electrical shocks, and muscle strains, so protective equipment like hard hats and harnesses is part of the job.",
+   "title": "Heights. Heavy loads. Tight spaces.",
+   "kicker": "Physical and risky",
+   "source": {
+    "figure": "Lift up to 200 lb; work at heights",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s16",
+   "type": "title",
+   "seconds": 6,
+   "narration": "Then there is the schedule. Most work full time, but repairers may be on call twenty-four hours a day, and overtime is possible for emergency repairs or construction deadlines. Most states also require a license, and employers may want a driver's license, since you travel between job sites. So the pay comes with a real lifestyle cost.",
+   "title": "On call. Licensed. On the road.",
+   "kicker": "The lifestyle cost",
+   "penny": "doubtful",
+   "source": {
+    "figure": "On call 24 hours; license in most states",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s16b",
+   "type": "title",
+   "seconds": 6,
+   "narration": "After the apprenticeship, workers become mechanics or assistant mechanics. With experience, some move up to mechanic-in-charge, adjuster, or supervisor. Certification is optional, but it can show that you are competent in the field. So there is a path forward, not just a single job title. We cannot put a number on promotions, because the government does not publish one, so we will not guess.",
+   "title": "Where it can lead",
+   "kicker": "Mechanic, adjuster, supervisor",
+   "source": {
+    "figure": "Mechanic-in-charge, adjuster, supervisor",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s17",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "What about the future of the job?",
+   "title": "The outlook",
+   "kicker": "6"
+  },
+  {
+   "id": "s18",
+   "type": "number",
+   "seconds": 6,
+   "narration": "There were about twenty-four thousand, seven hundred of these jobs in 2025. The government projects six percent growth from 2025 to 2035, which is faster than average for all jobs. And about nineteen hundred openings a year, mostly from people retiring or changing careers.",
+   "value": "6%",
+   "title": "Projected job growth, 2025-2035",
+   "comparison": "About 1,900 openings a year",
+   "source": {
+    "figure": "24,700 jobs in 2025",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s19",
+   "type": "title",
+   "seconds": 6,
+   "narration": "One warning. Demand is closely tied to new construction of buildings with elevators, and that is expected to slow. Maintenance and accessibility work should keep demand going, but it is a small field. Only about twenty-five thousand people do this job, so there are not that many seats.",
+   "title": "A small field",
+   "kicker": "Tied to construction",
+   "source": {
+    "figure": "Demand tied to construction",
+    "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+   }
+  },
+  {
+   "id": "s19b",
+   "type": "title",
+   "seconds": 6,
+   "narration": "So who is this job for? Ask yourself three questions. Can you work at heights and in tight spaces without panic? Are you fine with being on call, and with a job that can pull you away from home? And can you wait through four or more years of learning at a lower wage before you reach the median? If the answer to all three is yes, the career looks strong on paper. If any answer is no, the high pay may not be worth the trade.",
+   "title": "Three questions",
+   "kicker": "Be honest with yourself"
+  },
+  {
+   "id": "s20",
+   "type": "chapter",
+   "seconds": 6,
+   "narration": "So, is it worth it?",
+   "title": "The verdict",
+   "kicker": "7"
+  },
+  {
+   "id": "s21",
+   "type": "summary",
+   "seconds": 6,
+   "narration": "Let's sum up. The median pay is about one hundred ten thousand dollars a year, and you do not need a college degree. You earn during a four to five year apprenticeship. About seventy-eight of every hundred dollars stays with you before state tax. In return, you accept heights, heavy lifting, possible on-call hours, and a small, construction-linked job market.",
+   "title": "Where every $100 of pay goes",
+   "source": {
+    "figure": "Estimates, USA, USD",
+    "ref": "see description"
+   }
+  },
+  {
+   "id": "s22",
+   "type": "verdict",
+   "seconds": 6,
+   "narration": "Our verdict: worth it, only if you can handle heights and on-call hours, and you are ready for a long apprenticeship. If that is you, the numbers look strong. These are estimates, not guarantees, and your own pay will vary.",
+   "verdict": "only_if",
+   "condition": "you can handle heights and on-call hours"
+  },
+  {
+   "id": "s23",
+   "type": "teaser",
+   "seconds": 6,
+   "narration": "If you liked this, next time we look at another job that pays more than people think. Subscribe so you do not miss it.",
+   "title": "Next: another job that pays more than you think"
+  }
+ ]
+}

@@ -167,5 +167,81 @@
     "status": "owner approved 2026-12-09; scheduled in Buffer 2026-12-09",
     "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-05/006-food-delivery.mp4",
     "schedule": "2026-12-10 12:00 ET / 20:00 TR"
+  },
+  {
+    "date": "2026-12-11",
+    "format": "long",
+    "slug": "elevator-installer",
+    "topic": "Is being an elevator installer worth it? BLS median $109,910 ($52.84/h), paid apprenticeship, ~78/100 kept after federal tax",
+    "category": "career (trade)",
+    "country": "USA",
+    "currency": "USD",
+    "title": "Is Being an Elevator Installer Worth It? Real Pay, Real Catch",
+    "verdict": "only_if: you can handle heights and on-call hours",
+    "look": "Remotion LongVideo 8:12, noir, bars/hourly/waffle/three-bill scenes, Penny verdict, music bed 1",
+    "sources": [
+      "https://www.bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm",
+      "https://neiep.org/",
+      "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025",
+      "https://www.ssa.gov/oact/cola/cbb.html"
+    ],
+    "buffer_post_id": "6b1c2f9fb64bd9c0f1d7e38c",
+    "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-11-2/elevator-installer-long.mp4",
+    "schedule": "2026-12-12 10:00 ET",
+    "published_via": "buffer",
+    "status": "scheduled (auto, all gates passed)",
+    "voice_note": "narration via connected ElevenLabs connector (Sekine account) at owner's instruction 'Bağlı olan apiyi kullan'",
+    "n": 7,
+    "date_made": "2026-12-11"
+  },
+  {
+    "date": "2026-12-11",
+    "format": "short (cut from long)",
+    "slug": "elevator-installer-s1",
+    "topic": "Elevator installer: $52.84 an hour, no degree, the catch",
+    "category": "career (trade)",
+    "country": "USA",
+    "currency": "USD",
+    "title": "No degree, $52.84 an hour? The elevator job catch",
+    "verdict": "only_if",
+    "look": "Remotion Short 38.6s, number hook, bars, hourly",
+    "sources": [
+      "https://www.bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm",
+      "https://neiep.org/",
+      "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025",
+      "https://www.ssa.gov/oact/cola/cbb.html"
+    ],
+    "buffer_post_id": "6b1c2fa02db604a508911c13",
+    "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-11-2/elevator-installer-short1.mp4",
+    "schedule": "2026-12-13 18:00 ET",
+    "published_via": "buffer",
+    "status": "scheduled (auto, all gates passed)",
+    "n": 8,
+    "date_made": "2026-12-11"
+  },
+  {
+    "date": "2026-12-11",
+    "format": "short (cut from long)",
+    "slug": "elevator-installer-s2",
+    "topic": "Elevator installer: $109,910, take-home split, the catch",
+    "category": "career (trade)",
+    "country": "USA",
+    "currency": "USD",
+    "title": "Six figures, no college degree? The elevator job catch",
+    "verdict": "only_if",
+    "look": "Remotion Short 39.2s, number hook, hundred-bar, growth number",
+    "sources": [
+      "https://www.bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm",
+      "https://neiep.org/",
+      "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025",
+      "https://www.ssa.gov/oact/cola/cbb.html"
+    ],
+    "buffer_post_id": "6b1c2fa1493a6639d4863b2f",
+    "video_url": "https://raw.githubusercontent.com/Yectv-ops/Worth-It-Job/media/2026-12-11-2/elevator-installer-short2.mp4",
+    "schedule": "2026-12-15 18:00 ET",
+    "published_via": "buffer",
+    "status": "scheduled (auto, all gates passed)",
+    "n": 9,
+    "date_made": "2026-12-11"
   }
 ]

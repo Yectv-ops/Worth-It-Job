@@ -1,0 +1,2399 @@
+{
+  "slug": "elevator-installer",
+  "title": "Is Being an Elevator Installer Worth It? Real Pay, Real Catch",
+  "placeholder": false,
+  "split": {
+    "slices": [
+      {
+        "label": "Federal income tax",
+        "value": 14
+      },
+      {
+        "label": "Social Security + Medicare",
+        "value": 8
+      },
+      {
+        "label": "You keep (before state tax)",
+        "value": 78,
+        "profit": true
+      }
+    ]
+  },
+  "thumbnail": {
+    "object": "penny",
+    "number": "$52.84",
+    "words": "an hour. No degree.",
+    "penny": "shocked"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "number",
+      "seconds": 25.64,
+      "narration": "One hundred nine thousand, nine hundred ten dollars a year. That is the median pay for elevator and escalator installers and repairers in the United States. The typical entry requirement? A high school diploma. No college degree, and you get paid while you learn. So what is the catch? In this video we work out what the job really pays, what it really takes to get in, and whether it is worth it.",
+      "value": "$109,910",
+      "title": "Median pay, no college degree",
+      "comparison": "a year. So what's the catch?",
+      "penny": "shocked",
+      "source": {
+        "figure": "$109,910 median, May 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "chapter",
+      "seconds": 3.1,
+      "narration": "First, what do these workers actually do?",
+      "title": "What the job is",
+      "kicker": "1"
+    },
+    {
+      "id": "s3",
+      "type": "title",
+      "seconds": 22.38,
+      "narration": "Elevator and escalator installers and repairers put in, maintain and fix elevators, escalators and similar equipment. About eighty-nine percent of them work for building equipment contractors. That means a company sends you out to different buildings, to install new equipment or to keep old equipment running. Some days are construction. Other days are emergency repairs.",
+      "title": "Install. Maintain. Repair.",
+      "kicker": "Mostly for building equipment contractors",
+      "source": {
+        "figure": "About 89% work for building equipment contractors",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s4",
+      "type": "chapter",
+      "seconds": 3.91,
+      "narration": "Now the money. Let's look at what the pay really looks like.",
+      "title": "What it pays",
+      "kicker": "2"
+    },
+    {
+      "id": "s5",
+      "type": "number",
+      "seconds": 15.51,
+      "narration": "The median hourly wage is fifty-two dollars and eighty-four cents. Median means half of the workers earn more, and half earn less. We use the median here, not the average, because a few very high earners can pull an average up.",
+      "value": "$52.84",
+      "title": "Median pay per hour",
+      "comparison": "Half earn more, half earn less.",
+      "source": {
+        "figure": "$52.84 median hourly, 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s6",
+      "type": "bars",
+      "seconds": 25.36,
+      "narration": "But not everyone lands at the middle. The lowest ten percent earned less than fifty-nine thousand, two hundred seventy dollars a year. The median is one hundred nine thousand, nine hundred ten. And the highest ten percent earned more than one hundred fifty-eight thousand, eight hundred ninety. So the spread is wide. Where you land depends on your experience, your employer, and where you live.",
+      "title": "Yearly pay spread",
+      "data": [
+        {
+          "label": "Lowest 10% earn less than",
+          "value": 59270
+        },
+        {
+          "label": "Median",
+          "value": 109910
+        },
+        {
+          "label": "Highest 10% earn more than",
+          "value": 158890
+        }
+      ],
+      "unit": "$",
+      "source": {
+        "figure": "10th / median / 90th percentile, May 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s6b",
+      "type": "bars",
+      "seconds": 35.47,
+      "narration": "Does the employer matter? A little. The top-paying industries reported by the Bureau of Labor Statistics were government, with a median of one hundred sixteen thousand, four hundred eighty dollars, manufacturing at one hundred thirteen thousand, nine hundred, and building equipment contractors at one hundred thirteen thousand, two hundred ninety. Those are all close to each other. Since most of these workers are employed by contractors, that last number is the one most people will see. So the industry changes the pay a little, but the real gaps come from experience and location.",
+      "title": "Median pay by industry",
+      "data": [
+        {
+          "label": "Government",
+          "value": 116480
+        },
+        {
+          "label": "Manufacturing",
+          "value": 113900
+        },
+        {
+          "label": "Building equipment contractors",
+          "value": 113290
+        }
+      ],
+      "unit": "$",
+      "source": {
+        "figure": "Industry medians, May 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s7",
+      "type": "hourly",
+      "seconds": 20.63,
+      "narration": "Let's check the hourly math. Take the median yearly pay and divide it by two thousand and eighty hours, which is a standard forty-hour week for fifty-two weeks. You get about fifty-three dollars an hour. That matches the published hourly median, so the numbers agree. And the overtime and on-call hours some of these workers put in come on top.",
+      "title": "Real hourly pay, full-time",
+      "data": [
+        {
+          "label": "Median pay",
+          "value": 109910
+        },
+        {
+          "label": "hours a year",
+          "value": 2080
+        }
+      ],
+      "comparison": "About $53 an hour",
+      "source": {
+        "figure": "$109,910 / 2,080 hours",
+        "ref": "our calculation from bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s7b",
+      "type": "title",
+      "seconds": 31.08,
+      "narration": "Why does a job without a degree pay this well? Part of the answer is the training. This is skilled work. The apprenticeship covers safety, blueprint reading, mathematics, applied physics, electrical and digital theory, and electronics. These are not simple tasks. An elevator is a moving machine that carries people, so mistakes are costly, and employers pay for people who are trained to do it right. That is a reasonable explanation, but it is our interpretation, not a number from the government.",
+      "title": "Skilled work, paid like it",
+      "kicker": "What the training covers",
+      "source": {
+        "figure": "Safety, blueprints, physics, electronics",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s8",
+      "type": "chapter",
+      "seconds": 3.21,
+      "narration": "Next: how do you actually get this job?",
+      "title": "Getting in",
+      "kicker": "3"
+    },
+    {
+      "id": "s9",
+      "type": "title",
+      "seconds": 21.96,
+      "narration": "Nearly all of these workers learn the trade through an apprenticeship. The typical entry requirement is a high school diploma or equivalent. Most apprenticeships begin with a four-year program, sponsored by a union, an industry association, or an employer. Each year has a set number of hours of classroom instruction and paid on-the-job training.",
+      "title": "A paid apprenticeship",
+      "kicker": "High school diploma + 4 years",
+      "source": {
+        "figure": "HS diploma; 4-year apprenticeship",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s10",
+      "type": "title",
+      "seconds": 28.78,
+      "narration": "One national program, run by the elevator industry, spells out the details. You must be at least seventeen to apply, and eighteen to be registered. You need a high school diploma or a G.E.D., and you must be authorized to work in the United States. Then there are two steps: an aptitude test, and an interview. The program says apprenticeships last four to five years, with two thousand hours of supervised work every year.",
+      "title": "How to apply",
+      "kicker": "Aptitude test + interview",
+      "source": {
+        "figure": "4-5 years, 2,000 hours a year",
+        "ref": "neiep.org"
+      }
+    },
+    {
+      "id": "s11",
+      "type": "hourly",
+      "seconds": 25.59,
+      "narration": "What do apprentices earn? That same program says a first-year apprentice earns fifty percent of a mechanic's wage, and the pay rises every year. Half of the national median would be about fifty-five thousand dollars a year, or about twenty-six dollars an hour. That is only an illustration. Real wages depend on your local union and your employer. But it shows the idea: you earn while you learn.",
+      "title": "Year-one apprentice pay, illustration",
+      "data": [
+        {
+          "label": "Half of median pay",
+          "value": 54955
+        },
+        {
+          "label": "hours a year",
+          "value": 2080
+        }
+      ],
+      "comparison": "About $26 an hour",
+      "source": {
+        "figure": "50% of $109,910 = $54,955 (illustration)",
+        "ref": "neiep.org + our calculation"
+      }
+    },
+    {
+      "id": "s11b",
+      "type": "title",
+      "seconds": 19.87,
+      "narration": "There are also shortcuts, in a sense. Workers who already have relevant experience, and can document it and show their skill, may qualify for a shorter apprenticeship. So an electrician or a mechanic moving across may not need to start from the beginning. Check with the program in your area, because rules vary.",
+      "title": "Experience can shorten it",
+      "kicker": "Shorter apprenticeship possible",
+      "source": {
+        "figure": "Relevant experience may shorten training",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s12",
+      "type": "chapter",
+      "seconds": 3.28,
+      "narration": "Pay is one thing. What do you actually keep?",
+      "title": "Where your pay goes",
+      "kicker": "4"
+    },
+    {
+      "id": "s13",
+      "type": "bar",
+      "seconds": 28.57,
+      "narration": "Here is a rough picture of every one hundred dollars of median pay for a single worker. We use the 2025 federal rules, the standard deduction, and no state tax. About fourteen dollars goes to federal income tax. About eight dollars goes to Social Security and Medicare. That leaves about seventy-eight dollars. Your state, your benefits and your family situation will change this. It is an estimate, not tax advice.",
+      "title": "Every $100 of median pay",
+      "source": {
+        "figure": "2025 federal rules, no state tax",
+        "ref": "irs.gov + our calculation"
+      }
+    },
+    {
+      "id": "s14",
+      "type": "chapter",
+      "seconds": 3.1,
+      "narration": "So the pay is strong. Now, the catch.",
+      "title": "The catch",
+      "kicker": "5"
+    },
+    {
+      "id": "s15",
+      "type": "title",
+      "seconds": 21.47,
+      "narration": "The job is physical. Workers may need to lift items that weigh up to two hundred pounds. They work in cramped crawl spaces and machine rooms, and at heights inside elevator shafts. The risks include falls, burns from electrical shocks, and muscle strains, so protective equipment like hard hats and harnesses is part of the job.",
+      "title": "Heights. Heavy loads. Tight spaces.",
+      "kicker": "Physical and risky",
+      "source": {
+        "figure": "Lift up to 200 lb; work at heights",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s16",
+      "type": "title",
+      "seconds": 22.8,
+      "narration": "Then there is the schedule. Most work full time, but repairers may be on call twenty-four hours a day, and overtime is possible for emergency repairs or construction deadlines. Most states also require a license, and employers may want a driver's license, since you travel between job sites. So the pay comes with a real lifestyle cost.",
+      "title": "On call. Licensed. On the road.",
+      "kicker": "The lifestyle cost",
+      "penny": "doubtful",
+      "source": {
+        "figure": "On call 24 hours; license in most states",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s16b",
+      "type": "title",
+      "seconds": 25.59,
+      "narration": "After the apprenticeship, workers become mechanics or assistant mechanics. With experience, some move up to mechanic-in-charge, adjuster, or supervisor. Certification is optional, but it can show that you are competent in the field. So there is a path forward, not just a single job title. We cannot put a number on promotions, because the government does not publish one, so we will not guess.",
+      "title": "Where it can lead",
+      "kicker": "Mechanic, adjuster, supervisor",
+      "source": {
+        "figure": "Mechanic-in-charge, adjuster, supervisor",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s17",
+      "type": "chapter",
+      "seconds": 2.66,
+      "narration": "What about the future of the job?",
+      "title": "The outlook",
+      "kicker": "6"
+    },
+    {
+      "id": "s18",
+      "type": "number",
+      "seconds": 19.58,
+      "narration": "There were about twenty-four thousand, seven hundred of these jobs in 2025. The government projects six percent growth from 2025 to 2035, which is faster than average for all jobs. And about nineteen hundred openings a year, mostly from people retiring or changing careers.",
+      "value": "6%",
+      "title": "Projected job growth, 2025-2035",
+      "comparison": "About 1,900 openings a year",
+      "source": {
+        "figure": "24,700 jobs in 2025",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s19",
+      "type": "title",
+      "seconds": 18.12,
+      "narration": "One warning. Demand is closely tied to new construction of buildings with elevators, and that is expected to slow. Maintenance and accessibility work should keep demand going, but it is a small field. Only about twenty-five thousand people do this job, so there are not that many seats.",
+      "title": "A small field",
+      "kicker": "Tied to construction",
+      "source": {
+        "figure": "Demand tied to construction",
+        "ref": "bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm"
+      }
+    },
+    {
+      "id": "s19b",
+      "type": "title",
+      "seconds": 27.21,
+      "narration": "So who is this job for? Ask yourself three questions. Can you work at heights and in tight spaces without panic? Are you fine with being on call, and with a job that can pull you away from home? And can you wait through four or more years of learning at a lower wage before you reach the median? If the answer to all three is yes, the career looks strong on paper. If any answer is no, the high pay may not be worth the trade.",
+      "title": "Three questions",
+      "kicker": "Be honest with yourself"
+    },
+    {
+      "id": "s20",
+      "type": "chapter",
+      "seconds": 2.08,
+      "narration": "So, is it worth it?",
+      "title": "The verdict",
+      "kicker": "7"
+    },
+    {
+      "id": "s21",
+      "type": "summary",
+      "seconds": 23.63,
+      "narration": "Let's sum up. The median pay is about one hundred ten thousand dollars a year, and you do not need a college degree. You earn during a four to five year apprenticeship. About seventy-eight of every hundred dollars stays with you before state tax. In return, you accept heights, heavy lifting, possible on-call hours, and a small, construction-linked job market.",
+      "title": "Where every $100 of pay goes",
+      "source": {
+        "figure": "Estimates, USA, USD",
+        "ref": "see description"
+      }
+    },
+    {
+      "id": "s22",
+      "type": "verdict",
+      "seconds": 15.51,
+      "narration": "Our verdict: worth it, only if you can handle heights and on-call hours, and you are ready for a long apprenticeship. If that is you, the numbers look strong. These are estimates, not guarantees, and your own pay will vary.",
+      "verdict": "only_if",
+      "condition": "you can handle heights and on-call hours"
+    },
+    {
+      "id": "s23",
+      "type": "teaser",
+      "seconds": 7.1,
+      "narration": "If you liked this, next time we look at another job that pays more than people think. Subscribe so you do not miss it.",
+      "title": "Next: another job that pays more than you think"
+    }
+  ],
+  "audio": "episodes/elevator-installer/narration.mp3",
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.73,
+      "text": "One hundred nine thousand,"
+    },
+    {
+      "start": 1.69,
+      "end": 3.3,
+      "text": "nine hundred ten dollars"
+    },
+    {
+      "start": 3.25,
+      "end": 3.82,
+      "text": "a year."
+    },
+    {
+      "start": 3.75,
+      "end": 5.0,
+      "text": "That is the median"
+    },
+    {
+      "start": 4.94,
+      "end": 6.33,
+      "text": "pay for elevator and"
+    },
+    {
+      "start": 6.25,
+      "end": 8.48,
+      "text": "escalator installers and repairers"
+    },
+    {
+      "start": 8.44,
+      "end": 9.87,
+      "text": "in the United States."
+    },
+    {
+      "start": 9.82,
+      "end": 11.78,
+      "text": "The typical entry requirement?"
+    },
+    {
+      "start": 11.76,
+      "end": 13.24,
+      "text": "A high school diploma."
+    },
+    {
+      "start": 13.2,
+      "end": 14.44,
+      "text": "No college degree,"
+    },
+    {
+      "start": 14.39,
+      "end": 15.52,
+      "text": "and you get paid"
+    },
+    {
+      "start": 15.45,
+      "end": 16.57,
+      "text": "while you learn."
+    },
+    {
+      "start": 16.51,
+      "end": 17.53,
+      "text": "So what is the"
+    },
+    {
+      "start": 17.45,
+      "end": 17.95,
+      "text": "catch?"
+    },
+    {
+      "start": 17.89,
+      "end": 19.03,
+      "text": "In this video we"
+    },
+    {
+      "start": 18.95,
+      "end": 20.15,
+      "text": "work out what the"
+    },
+    {
+      "start": 20.08,
+      "end": 21.2,
+      "text": "job really pays,"
+    },
+    {
+      "start": 21.14,
+      "end": 22.52,
+      "text": "what it really takes"
+    },
+    {
+      "start": 22.46,
+      "end": 23.22,
+      "text": "to get in,"
+    },
+    {
+      "start": 23.14,
+      "end": 24.35,
+      "text": "and whether it is"
+    },
+    {
+      "start": 24.27,
+      "end": 24.97,
+      "text": "worth it."
+    },
+    {
+      "start": 25.23,
+      "end": 25.69,
+      "text": "First,"
+    },
+    {
+      "start": 25.63,
+      "end": 26.91,
+      "text": "what do these workers"
+    },
+    {
+      "start": 26.86,
+      "end": 27.66,
+      "text": "actually do?"
+    },
+    {
+      "start": 27.93,
+      "end": 29.94,
+      "text": "Elevator and escalator installers"
+    },
+    {
+      "start": 29.9,
+      "end": 31.26,
+      "text": "and repairers put in,"
+    },
+    {
+      "start": 31.18,
+      "end": 32.84,
+      "text": "maintain and fix elevators,"
+    },
+    {
+      "start": 32.8,
+      "end": 34.81,
+      "text": "escalators and similar equipment."
+    },
+    {
+      "start": 34.78,
+      "end": 36.54,
+      "text": "About eighty-nine percent of"
+    },
+    {
+      "start": 36.46,
+      "end": 37.84,
+      "text": "them work for building"
+    },
+    {
+      "start": 37.79,
+      "end": 39.15,
+      "text": "equipment contractors."
+    },
+    {
+      "start": 39.12,
+      "end": 40.4,
+      "text": "That means a company"
+    },
+    {
+      "start": 40.34,
+      "end": 41.41,
+      "text": "sends you out to"
+    },
+    {
+      "start": 41.33,
+      "end": 42.58,
+      "text": "different buildings,"
+    },
+    {
+      "start": 42.55,
+      "end": 44.04,
+      "text": "to install new equipment"
+    },
+    {
+      "start": 44.0,
+      "end": 44.94,
+      "text": "or to keep old"
+    },
+    {
+      "start": 44.87,
+      "end": 46.02,
+      "text": "equipment running."
+    },
+    {
+      "start": 45.97,
+      "end": 47.61,
+      "text": "Some days are construction."
+    },
+    {
+      "start": 47.59,
+      "end": 49.08,
+      "text": "Other days are emergency"
+    },
+    {
+      "start": 49.04,
+      "end": 49.61,
+      "text": "repairs."
+    },
+    {
+      "start": 49.9,
+      "end": 50.74,
+      "text": "Now the money."
+    },
+    {
+      "start": 50.68,
+      "end": 51.74,
+      "text": "Let's look at what"
+    },
+    {
+      "start": 51.66,
+      "end": 52.82,
+      "text": "the pay really looks"
+    },
+    {
+      "start": 52.75,
+      "end": 53.13,
+      "text": "like."
+    },
+    {
+      "start": 53.4,
+      "end": 54.96,
+      "text": "The median hourly wage"
+    },
+    {
+      "start": 54.89,
+      "end": 56.58,
+      "text": "is fifty-two dollars and"
+    },
+    {
+      "start": 56.51,
+      "end": 57.79,
+      "text": "eighty-four cents."
+    },
+    {
+      "start": 57.74,
+      "end": 59.18,
+      "text": "Median means half of"
+    },
+    {
+      "start": 59.1,
+      "end": 60.65,
+      "text": "the workers earn more,"
+    },
+    {
+      "start": 60.59,
+      "end": 61.94,
+      "text": "and half earn less."
+    },
+    {
+      "start": 61.88,
+      "end": 63.1,
+      "text": "We use the median"
+    },
+    {
+      "start": 63.05,
+      "end": 63.49,
+      "text": "here,"
+    },
+    {
+      "start": 63.43,
+      "end": 64.58,
+      "text": "not the average,"
+    },
+    {
+      "start": 64.53,
+      "end": 65.83,
+      "text": "because a few very"
+    },
+    {
+      "start": 65.76,
+      "end": 67.26,
+      "text": "high earners can pull"
+    },
+    {
+      "start": 67.19,
+      "end": 68.23,
+      "text": "an average up."
+    },
+    {
+      "start": 68.5,
+      "end": 69.99,
+      "text": "But not everyone lands"
+    },
+    {
+      "start": 69.93,
+      "end": 70.91,
+      "text": "at the middle."
+    },
+    {
+      "start": 70.86,
+      "end": 72.34,
+      "text": "The lowest ten percent"
+    },
+    {
+      "start": 72.29,
+      "end": 74.06,
+      "text": "earned less than fifty-nine"
+    },
+    {
+      "start": 74.03,
+      "end": 74.69,
+      "text": "thousand,"
+    },
+    {
+      "start": 74.65,
+      "end": 76.44,
+      "text": "two hundred seventy dollars"
+    },
+    {
+      "start": 76.39,
+      "end": 76.95,
+      "text": "a year."
+    },
+    {
+      "start": 76.89,
+      "end": 78.08,
+      "text": "The median is one"
+    },
+    {
+      "start": 78.01,
+      "end": 79.47,
+      "text": "hundred nine thousand,"
+    },
+    {
+      "start": 79.44,
+      "end": 80.62,
+      "text": "nine hundred ten."
+    },
+    {
+      "start": 80.56,
+      "end": 81.87,
+      "text": "And the highest ten"
+    },
+    {
+      "start": 81.8,
+      "end": 83.42,
+      "text": "percent earned more than"
+    },
+    {
+      "start": 83.35,
+      "end": 85.5,
+      "text": "one hundred fifty-eight thousand,"
+    },
+    {
+      "start": 85.46,
+      "end": 86.88,
+      "text": "eight hundred ninety."
+    },
+    {
+      "start": 86.83,
+      "end": 87.97,
+      "text": "So the spread is"
+    },
+    {
+      "start": 87.89,
+      "end": 88.32,
+      "text": "wide."
+    },
+    {
+      "start": 88.26,
+      "end": 89.74,
+      "text": "Where you land depends"
+    },
+    {
+      "start": 89.69,
+      "end": 90.96,
+      "text": "on your experience,"
+    },
+    {
+      "start": 90.93,
+      "end": 91.9,
+      "text": "your employer,"
+    },
+    {
+      "start": 91.86,
+      "end": 93.17,
+      "text": "and where you live."
+    },
+    {
+      "start": 93.47,
+      "end": 95.06,
+      "text": "Does the employer matter?"
+    },
+    {
+      "start": 95.01,
+      "end": 95.65,
+      "text": "A little."
+    },
+    {
+      "start": 95.6,
+      "end": 97.72,
+      "text": "The top-paying industries reported"
+    },
+    {
+      "start": 97.67,
+      "end": 98.76,
+      "text": "by the Bureau of"
+    },
+    {
+      "start": 98.68,
+      "end": 100.72,
+      "text": "Labor Statistics were government,"
+    },
+    {
+      "start": 100.69,
+      "end": 101.78,
+      "text": "with a median of"
+    },
+    {
+      "start": 101.7,
+      "end": 103.52,
+      "text": "one hundred sixteen thousand,"
+    },
+    {
+      "start": 103.48,
+      "end": 105.24,
+      "text": "four hundred eighty dollars,"
+    },
+    {
+      "start": 105.2,
+      "end": 106.97,
+      "text": "manufacturing at one hundred"
+    },
+    {
+      "start": 106.91,
+      "end": 108.08,
+      "text": "thirteen thousand,"
+    },
+    {
+      "start": 108.04,
+      "end": 108.92,
+      "text": "nine hundred,"
+    },
+    {
+      "start": 108.87,
+      "end": 110.97,
+      "text": "and building equipment contractors"
+    },
+    {
+      "start": 110.94,
+      "end": 112.41,
+      "text": "at one hundred thirteen"
+    },
+    {
+      "start": 112.37,
+      "end": 113.0,
+      "text": "thousand,"
+    },
+    {
+      "start": 112.96,
+      "end": 114.2,
+      "text": "two hundred ninety."
+    },
+    {
+      "start": 114.14,
+      "end": 115.39,
+      "text": "Those are all close"
+    },
+    {
+      "start": 115.33,
+      "end": 116.27,
+      "text": "to each other."
+    },
+    {
+      "start": 116.22,
+      "end": 117.47,
+      "text": "Since most of these"
+    },
+    {
+      "start": 117.4,
+      "end": 118.91,
+      "text": "workers are employed by"
+    },
+    {
+      "start": 118.82,
+      "end": 119.62,
+      "text": "contractors,"
+    },
+    {
+      "start": 119.59,
+      "end": 120.86,
+      "text": "that last number is"
+    },
+    {
+      "start": 120.78,
+      "end": 122.02,
+      "text": "the one most people"
+    },
+    {
+      "start": 121.96,
+      "end": 122.63,
+      "text": "will see."
+    },
+    {
+      "start": 122.56,
+      "end": 124.03,
+      "text": "So the industry changes"
+    },
+    {
+      "start": 123.98,
+      "end": 125.1,
+      "text": "the pay a little,"
+    },
+    {
+      "start": 125.04,
+      "end": 126.18,
+      "text": "but the real gaps"
+    },
+    {
+      "start": 126.11,
+      "end": 127.67,
+      "text": "come from experience and"
+    },
+    {
+      "start": 127.59,
+      "end": 128.22,
+      "text": "location."
+    },
+    {
+      "start": 128.53,
+      "end": 129.92,
+      "text": "Let's check the hourly"
+    },
+    {
+      "start": 129.86,
+      "end": 130.27,
+      "text": "math."
+    },
+    {
+      "start": 130.2,
+      "end": 131.59,
+      "text": "Take the median yearly"
+    },
+    {
+      "start": 131.53,
+      "end": 132.65,
+      "text": "pay and divide it"
+    },
+    {
+      "start": 132.57,
+      "end": 133.8,
+      "text": "by two thousand and"
+    },
+    {
+      "start": 133.72,
+      "end": 134.59,
+      "text": "eighty hours,"
+    },
+    {
+      "start": 134.53,
+      "end": 135.73,
+      "text": "which is a standard"
+    },
+    {
+      "start": 135.68,
+      "end": 137.45,
+      "text": "forty-hour week for fifty-two"
+    },
+    {
+      "start": 137.41,
+      "end": 137.87,
+      "text": "weeks."
+    },
+    {
+      "start": 137.81,
+      "end": 139.34,
+      "text": "You get about fifty-three"
+    },
+    {
+      "start": 139.31,
+      "end": 140.35,
+      "text": "dollars an hour."
+    },
+    {
+      "start": 140.29,
+      "end": 141.89,
+      "text": "That matches the published"
+    },
+    {
+      "start": 141.84,
+      "end": 142.76,
+      "text": "hourly median,"
+    },
+    {
+      "start": 142.71,
+      "end": 144.04,
+      "text": "so the numbers agree."
+    },
+    {
+      "start": 143.98,
+      "end": 145.26,
+      "text": "And the overtime and"
+    },
+    {
+      "start": 145.19,
+      "end": 146.54,
+      "text": "on-call hours some of"
+    },
+    {
+      "start": 146.45,
+      "end": 147.75,
+      "text": "these workers put in"
+    },
+    {
+      "start": 147.66,
+      "end": 148.48,
+      "text": "come on top."
+    },
+    {
+      "start": 148.77,
+      "end": 149.75,
+      "text": "Why does a job"
+    },
+    {
+      "start": 149.68,
+      "end": 151.03,
+      "text": "without a degree pay"
+    },
+    {
+      "start": 150.95,
+      "end": 151.68,
+      "text": "this well?"
+    },
+    {
+      "start": 151.62,
+      "end": 152.83,
+      "text": "Part of the answer"
+    },
+    {
+      "start": 152.77,
+      "end": 153.84,
+      "text": "is the training."
+    },
+    {
+      "start": 153.8,
+      "end": 155.2,
+      "text": "This is skilled work."
+    },
+    {
+      "start": 155.14,
+      "end": 157.25,
+      "text": "The apprenticeship covers safety,"
+    },
+    {
+      "start": 157.2,
+      "end": 158.4,
+      "text": "blueprint reading,"
+    },
+    {
+      "start": 158.35,
+      "end": 159.16,
+      "text": "mathematics,"
+    },
+    {
+      "start": 159.14,
+      "end": 160.22,
+      "text": "applied physics,"
+    },
+    {
+      "start": 160.17,
+      "end": 162.1,
+      "text": "electrical and digital theory,"
+    },
+    {
+      "start": 162.05,
+      "end": 163.1,
+      "text": "and electronics."
+    },
+    {
+      "start": 163.08,
+      "end": 164.41,
+      "text": "These are not simple"
+    },
+    {
+      "start": 164.36,
+      "end": 164.84,
+      "text": "tasks."
+    },
+    {
+      "start": 164.78,
+      "end": 165.9,
+      "text": "An elevator is a"
+    },
+    {
+      "start": 165.81,
+      "end": 167.56,
+      "text": "moving machine that carries"
+    },
+    {
+      "start": 167.51,
+      "end": 168.05,
+      "text": "people,"
+    },
+    {
+      "start": 167.99,
+      "end": 169.5,
+      "text": "so mistakes are costly,"
+    },
+    {
+      "start": 169.45,
+      "end": 170.86,
+      "text": "and employers pay for"
+    },
+    {
+      "start": 170.78,
+      "end": 172.23,
+      "text": "people who are trained"
+    },
+    {
+      "start": 172.18,
+      "end": 173.21,
+      "text": "to do it right."
+    },
+    {
+      "start": 173.15,
+      "end": 174.46,
+      "text": "That is a reasonable"
+    },
+    {
+      "start": 174.42,
+      "end": 175.23,
+      "text": "explanation,"
+    },
+    {
+      "start": 175.21,
+      "end": 176.14,
+      "text": "but it is our"
+    },
+    {
+      "start": 176.06,
+      "end": 177.04,
+      "text": "interpretation,"
+    },
+    {
+      "start": 177.03,
+      "end": 178.19,
+      "text": "not a number from"
+    },
+    {
+      "start": 178.12,
+      "end": 179.12,
+      "text": "the government."
+    },
+    {
+      "start": 179.43,
+      "end": 180.55,
+      "text": "Next: how do you"
+    },
+    {
+      "start": 180.48,
+      "end": 181.96,
+      "text": "actually get this job?"
+    },
+    {
+      "start": 182.23,
+      "end": 183.52,
+      "text": "Nearly all of these"
+    },
+    {
+      "start": 183.45,
+      "end": 184.98,
+      "text": "workers learn the trade"
+    },
+    {
+      "start": 184.92,
+      "end": 186.56,
+      "text": "through an apprenticeship."
+    },
+    {
+      "start": 186.56,
+      "end": 188.42,
+      "text": "The typical entry requirement"
+    },
+    {
+      "start": 188.39,
+      "end": 189.48,
+      "text": "is a high school"
+    },
+    {
+      "start": 189.43,
+      "end": 190.85,
+      "text": "diploma or equivalent."
+    },
+    {
+      "start": 190.83,
+      "end": 192.85,
+      "text": "Most apprenticeships begin with"
+    },
+    {
+      "start": 192.78,
+      "end": 194.1,
+      "text": "a four-year program,"
+    },
+    {
+      "start": 194.06,
+      "end": 195.46,
+      "text": "sponsored by a union,"
+    },
+    {
+      "start": 195.4,
+      "end": 196.94,
+      "text": "an industry association,"
+    },
+    {
+      "start": 196.92,
+      "end": 197.94,
+      "text": "or an employer."
+    },
+    {
+      "start": 197.9,
+      "end": 198.96,
+      "text": "Each year has a"
+    },
+    {
+      "start": 198.87,
+      "end": 200.16,
+      "text": "set number of hours"
+    },
+    {
+      "start": 200.09,
+      "end": 201.94,
+      "text": "of classroom instruction and"
+    },
+    {
+      "start": 201.86,
+      "end": 203.48,
+      "text": "paid on-the-job training."
+    },
+    {
+      "start": 203.8,
+      "end": 205.29,
+      "text": "One national program,"
+    },
+    {
+      "start": 205.25,
+      "end": 206.62,
+      "text": "run by the elevator"
+    },
+    {
+      "start": 206.58,
+      "end": 207.27,
+      "text": "industry,"
+    },
+    {
+      "start": 207.24,
+      "end": 208.86,
+      "text": "spells out the details."
+    },
+    {
+      "start": 208.82,
+      "end": 209.9,
+      "text": "You must be at"
+    },
+    {
+      "start": 209.82,
+      "end": 211.59,
+      "text": "least seventeen to apply,"
+    },
+    {
+      "start": 211.53,
+      "end": 212.87,
+      "text": "and eighteen to be"
+    },
+    {
+      "start": 212.79,
+      "end": 213.6,
+      "text": "registered."
+    },
+    {
+      "start": 213.58,
+      "end": 214.71,
+      "text": "You need a high"
+    },
+    {
+      "start": 214.64,
+      "end": 216.05,
+      "text": "school diploma or a"
+    },
+    {
+      "start": 215.96,
+      "end": 216.54,
+      "text": "G.E.D.,"
+    },
+    {
+      "start": 216.49,
+      "end": 217.63,
+      "text": "and you must be"
+    },
+    {
+      "start": 217.55,
+      "end": 219.08,
+      "text": "authorized to work in"
+    },
+    {
+      "start": 219.0,
+      "end": 220.31,
+      "text": "the United States."
+    },
+    {
+      "start": 220.26,
+      "end": 221.59,
+      "text": "Then there are two"
+    },
+    {
+      "start": 221.52,
+      "end": 223.23,
+      "text": "steps: an aptitude test,"
+    },
+    {
+      "start": 223.17,
+      "end": 224.39,
+      "text": "and an interview."
+    },
+    {
+      "start": 224.36,
+      "end": 226.54,
+      "text": "The program says apprenticeships"
+    },
+    {
+      "start": 226.54,
+      "end": 227.8,
+      "text": "last four to five"
+    },
+    {
+      "start": 227.73,
+      "end": 228.25,
+      "text": "years,"
+    },
+    {
+      "start": 228.19,
+      "end": 229.84,
+      "text": "with two thousand hours"
+    },
+    {
+      "start": 229.78,
+      "end": 231.49,
+      "text": "of supervised work every"
+    },
+    {
+      "start": 231.43,
+      "end": 231.89,
+      "text": "year."
+    },
+    {
+      "start": 232.17,
+      "end": 233.86,
+      "text": "What do apprentices earn?"
+    },
+    {
+      "start": 233.79,
+      "end": 235.3,
+      "text": "That same program says"
+    },
+    {
+      "start": 235.23,
+      "end": 237.17,
+      "text": "a first-year apprentice earns"
+    },
+    {
+      "start": 237.11,
+      "end": 238.39,
+      "text": "fifty percent of a"
+    },
+    {
+      "start": 238.3,
+      "end": 239.43,
+      "text": "mechanic's wage,"
+    },
+    {
+      "start": 239.36,
+      "end": 240.55,
+      "text": "and the pay rises"
+    },
+    {
+      "start": 240.49,
+      "end": 241.3,
+      "text": "every year."
+    },
+    {
+      "start": 241.24,
+      "end": 242.6,
+      "text": "Half of the national"
+    },
+    {
+      "start": 242.55,
+      "end": 243.99,
+      "text": "median would be about"
+    },
+    {
+      "start": 243.93,
+      "end": 245.9,
+      "text": "fifty-five thousand dollars a"
+    },
+    {
+      "start": 245.81,
+      "end": 246.25,
+      "text": "year,"
+    },
+    {
+      "start": 246.18,
+      "end": 247.99,
+      "text": "or about twenty-six dollars"
+    },
+    {
+      "start": 247.94,
+      "end": 248.56,
+      "text": "an hour."
+    },
+    {
+      "start": 248.5,
+      "end": 249.58,
+      "text": "That is only an"
+    },
+    {
+      "start": 249.5,
+      "end": 250.39,
+      "text": "illustration."
+    },
+    {
+      "start": 250.38,
+      "end": 251.77,
+      "text": "Real wages depend on"
+    },
+    {
+      "start": 251.69,
+      "end": 253.08,
+      "text": "your local union and"
+    },
+    {
+      "start": 253.0,
+      "end": 253.98,
+      "text": "your employer."
+    },
+    {
+      "start": 253.94,
+      "end": 255.08,
+      "text": "But it shows the"
+    },
+    {
+      "start": 255.01,
+      "end": 256.38,
+      "text": "idea: you earn while"
+    },
+    {
+      "start": 256.32,
+      "end": 257.07,
+      "text": "you learn."
+    },
+    {
+      "start": 257.37,
+      "end": 258.99,
+      "text": "There are also shortcuts,"
+    },
+    {
+      "start": 258.96,
+      "end": 259.75,
+      "text": "in a sense."
+    },
+    {
+      "start": 259.69,
+      "end": 261.28,
+      "text": "Workers who already have"
+    },
+    {
+      "start": 261.22,
+      "end": 262.53,
+      "text": "relevant experience,"
+    },
+    {
+      "start": 262.5,
+      "end": 263.8,
+      "text": "and can document it"
+    },
+    {
+      "start": 263.72,
+      "end": 265.12,
+      "text": "and show their skill,"
+    },
+    {
+      "start": 265.06,
+      "end": 266.25,
+      "text": "may qualify for a"
+    },
+    {
+      "start": 266.16,
+      "end": 267.63,
+      "text": "shorter apprenticeship."
+    },
+    {
+      "start": 267.63,
+      "end": 268.99,
+      "text": "So an electrician or"
+    },
+    {
+      "start": 268.91,
+      "end": 270.5,
+      "text": "a mechanic moving across"
+    },
+    {
+      "start": 270.44,
+      "end": 271.5,
+      "text": "may not need to"
+    },
+    {
+      "start": 271.42,
+      "end": 273.04,
+      "text": "start from the beginning."
+    },
+    {
+      "start": 273.01,
+      "end": 274.46,
+      "text": "Check with the program"
+    },
+    {
+      "start": 274.41,
+      "end": 275.33,
+      "text": "in your area,"
+    },
+    {
+      "start": 275.27,
+      "end": 276.55,
+      "text": "because rules vary."
+    },
+    {
+      "start": 276.83,
+      "end": 277.91,
+      "text": "Pay is one thing."
+    },
+    {
+      "start": 277.85,
+      "end": 279.08,
+      "text": "What do you actually"
+    },
+    {
+      "start": 279.03,
+      "end": 279.43,
+      "text": "keep?"
+    },
+    {
+      "start": 279.7,
+      "end": 280.83,
+      "text": "Here is a rough"
+    },
+    {
+      "start": 280.77,
+      "end": 282.25,
+      "text": "picture of every one"
+    },
+    {
+      "start": 282.17,
+      "end": 283.97,
+      "text": "hundred dollars of median"
+    },
+    {
+      "start": 283.91,
+      "end": 285.1,
+      "text": "pay for a single"
+    },
+    {
+      "start": 285.05,
+      "end": 285.63,
+      "text": "worker."
+    },
+    {
+      "start": 285.59,
+      "end": 286.72,
+      "text": "We use the 2025"
+    },
+    {
+      "start": 286.66,
+      "end": 287.71,
+      "text": "federal rules,"
+    },
+    {
+      "start": 287.66,
+      "end": 289.29,
+      "text": "the standard deduction,"
+    },
+    {
+      "start": 289.26,
+      "end": 290.53,
+      "text": "and no state tax."
+    },
+    {
+      "start": 290.47,
+      "end": 292.41,
+      "text": "About fourteen dollars goes"
+    },
+    {
+      "start": 292.34,
+      "end": 293.94,
+      "text": "to federal income tax."
+    },
+    {
+      "start": 293.88,
+      "end": 295.62,
+      "text": "About eight dollars goes"
+    },
+    {
+      "start": 295.55,
+      "end": 297.16,
+      "text": "to Social Security and"
+    },
+    {
+      "start": 297.09,
+      "end": 297.79,
+      "text": "Medicare."
+    },
+    {
+      "start": 297.76,
+      "end": 299.9,
+      "text": "That leaves about seventy-eight"
+    },
+    {
+      "start": 299.9,
+      "end": 300.54,
+      "text": "dollars."
+    },
+    {
+      "start": 300.5,
+      "end": 301.35,
+      "text": "Your state,"
+    },
+    {
+      "start": 301.3,
+      "end": 302.91,
+      "text": "your benefits and your"
+    },
+    {
+      "start": 302.84,
+      "end": 304.83,
+      "text": "family situation will change"
+    },
+    {
+      "start": 304.78,
+      "end": 305.24,
+      "text": "this."
+    },
+    {
+      "start": 305.18,
+      "end": 306.48,
+      "text": "It is an estimate,"
+    },
+    {
+      "start": 306.45,
+      "end": 307.57,
+      "text": "not tax advice."
+    },
+    {
+      "start": 307.87,
+      "end": 308.81,
+      "text": "So the pay is"
+    },
+    {
+      "start": 308.73,
+      "end": 309.28,
+      "text": "strong."
+    },
+    {
+      "start": 309.23,
+      "end": 309.61,
+      "text": "Now,"
+    },
+    {
+      "start": 309.54,
+      "end": 310.27,
+      "text": "the catch."
+    },
+    {
+      "start": 310.57,
+      "end": 311.93,
+      "text": "The job is physical."
+    },
+    {
+      "start": 311.89,
+      "end": 313.23,
+      "text": "Workers may need to"
+    },
+    {
+      "start": 313.15,
+      "end": 314.6,
+      "text": "lift items that weigh"
+    },
+    {
+      "start": 314.53,
+      "end": 315.72,
+      "text": "up to two hundred"
+    },
+    {
+      "start": 315.67,
+      "end": 316.22,
+      "text": "pounds."
+    },
+    {
+      "start": 316.17,
+      "end": 317.54,
+      "text": "They work in cramped"
+    },
+    {
+      "start": 317.49,
+      "end": 319.12,
+      "text": "crawl spaces and machine"
+    },
+    {
+      "start": 319.07,
+      "end": 319.56,
+      "text": "rooms,"
+    },
+    {
+      "start": 319.51,
+      "end": 320.95,
+      "text": "and at heights inside"
+    },
+    {
+      "start": 320.89,
+      "end": 322.01,
+      "text": "elevator shafts."
+    },
+    {
+      "start": 321.96,
+      "end": 323.59,
+      "text": "The risks include falls,"
+    },
+    {
+      "start": 323.54,
+      "end": 325.48,
+      "text": "burns from electrical shocks,"
+    },
+    {
+      "start": 325.43,
+      "end": 326.73,
+      "text": "and muscle strains,"
+    },
+    {
+      "start": 326.69,
+      "end": 328.58,
+      "text": "so protective equipment like"
+    },
+    {
+      "start": 328.51,
+      "end": 330.06,
+      "text": "hard hats and harnesses"
+    },
+    {
+      "start": 330.02,
+      "end": 331.04,
+      "text": "is part of the"
+    },
+    {
+      "start": 330.97,
+      "end": 331.35,
+      "text": "job."
+    },
+    {
+      "start": 331.63,
+      "end": 332.88,
+      "text": "Then there is the"
+    },
+    {
+      "start": 332.81,
+      "end": 333.5,
+      "text": "schedule."
+    },
+    {
+      "start": 333.47,
+      "end": 334.9,
+      "text": "Most work full time,"
+    },
+    {
+      "start": 334.84,
+      "end": 336.29,
+      "text": "but repairers may be"
+    },
+    {
+      "start": 336.21,
+      "end": 337.97,
+      "text": "on call twenty-four hours"
+    },
+    {
+      "start": 337.91,
+      "end": 338.44,
+      "text": "a day,"
+    },
+    {
+      "start": 338.37,
+      "end": 340.05,
+      "text": "and overtime is possible"
+    },
+    {
+      "start": 340.01,
+      "end": 341.72,
+      "text": "for emergency repairs or"
+    },
+    {
+      "start": 341.64,
+      "end": 343.24,
+      "text": "construction deadlines."
+    },
+    {
+      "start": 343.21,
+      "end": 344.9,
+      "text": "Most states also require"
+    },
+    {
+      "start": 344.85,
+      "end": 345.61,
+      "text": "a license,"
+    },
+    {
+      "start": 345.57,
+      "end": 347.14,
+      "text": "and employers may want"
+    },
+    {
+      "start": 347.07,
+      "end": 348.42,
+      "text": "a driver's license,"
+    },
+    {
+      "start": 348.38,
+      "end": 350.06,
+      "text": "since you travel between"
+    },
+    {
+      "start": 350.02,
+      "end": 350.79,
+      "text": "job sites."
+    },
+    {
+      "start": 350.74,
+      "end": 351.91,
+      "text": "So the pay comes"
+    },
+    {
+      "start": 351.85,
+      "end": 353.32,
+      "text": "with a real lifestyle"
+    },
+    {
+      "start": 353.29,
+      "end": 353.74,
+      "text": "cost."
+    },
+    {
+      "start": 354.03,
+      "end": 355.67,
+      "text": "After the apprenticeship,"
+    },
+    {
+      "start": 355.67,
+      "end": 357.51,
+      "text": "workers become mechanics or"
+    },
+    {
+      "start": 357.43,
+      "end": 358.78,
+      "text": "assistant mechanics."
+    },
+    {
+      "start": 358.75,
+      "end": 359.84,
+      "text": "With experience,"
+    },
+    {
+      "start": 359.82,
+      "end": 360.91,
+      "text": "some move up to"
+    },
+    {
+      "start": 360.83,
+      "end": 362.06,
+      "text": "mechanic-in-charge,"
+    },
+    {
+      "start": 362.08,
+      "end": 362.75,
+      "text": "adjuster,"
+    },
+    {
+      "start": 362.71,
+      "end": 363.68,
+      "text": "or supervisor."
+    },
+    {
+      "start": 363.66,
+      "end": 365.39,
+      "text": "Certification is optional,"
+    },
+    {
+      "start": 365.35,
+      "end": 366.43,
+      "text": "but it can show"
+    },
+    {
+      "start": 366.36,
+      "end": 367.84,
+      "text": "that you are competent"
+    },
+    {
+      "start": 367.81,
+      "end": 368.74,
+      "text": "in the field."
+    },
+    {
+      "start": 368.69,
+      "end": 369.66,
+      "text": "So there is a"
+    },
+    {
+      "start": 369.57,
+      "end": 370.49,
+      "text": "path forward,"
+    },
+    {
+      "start": 370.45,
+      "end": 371.64,
+      "text": "not just a single"
+    },
+    {
+      "start": 371.58,
+      "end": 372.33,
+      "text": "job title."
+    },
+    {
+      "start": 372.27,
+      "end": 373.37,
+      "text": "We cannot put a"
+    },
+    {
+      "start": 373.28,
+      "end": 374.69,
+      "text": "number on promotions,"
+    },
+    {
+      "start": 374.66,
+      "end": 376.49,
+      "text": "because the government does"
+    },
+    {
+      "start": 376.42,
+      "end": 377.56,
+      "text": "not publish one,"
+    },
+    {
+      "start": 377.49,
+      "end": 378.51,
+      "text": "so we will not"
+    },
+    {
+      "start": 378.44,
+      "end": 378.93,
+      "text": "guess."
+    },
+    {
+      "start": 379.23,
+      "end": 380.53,
+      "text": "What about the future"
+    },
+    {
+      "start": 380.47,
+      "end": 381.21,
+      "text": "of the job?"
+    },
+    {
+      "start": 381.5,
+      "end": 383.51,
+      "text": "There were about twenty-four"
+    },
+    {
+      "start": 383.49,
+      "end": 384.21,
+      "text": "thousand,"
+    },
+    {
+      "start": 384.18,
+      "end": 385.82,
+      "text": "seven hundred of these"
+    },
+    {
+      "start": 385.76,
+      "end": 386.78,
+      "text": "jobs in 2025."
+    },
+    {
+      "start": 386.72,
+      "end": 388.72,
+      "text": "The government projects six"
+    },
+    {
+      "start": 388.65,
+      "end": 390.43,
+      "text": "percent growth from 2025"
+    },
+    {
+      "start": 390.37,
+      "end": 391.04,
+      "text": "to 2035,"
+    },
+    {
+      "start": 390.99,
+      "end": 392.5,
+      "text": "which is faster than"
+    },
+    {
+      "start": 392.43,
+      "end": 394.0,
+      "text": "average for all jobs."
+    },
+    {
+      "start": 393.94,
+      "end": 395.84,
+      "text": "And about nineteen hundred"
+    },
+    {
+      "start": 395.8,
+      "end": 397.02,
+      "text": "openings a year,"
+    },
+    {
+      "start": 396.97,
+      "end": 398.93,
+      "text": "mostly from people retiring"
+    },
+    {
+      "start": 398.89,
+      "end": 400.37,
+      "text": "or changing careers."
+    },
+    {
+      "start": 400.67,
+      "end": 401.5,
+      "text": "One warning."
+    },
+    {
+      "start": 401.45,
+      "end": 402.92,
+      "text": "Demand is closely tied"
+    },
+    {
+      "start": 402.85,
+      "end": 404.32,
+      "text": "to new construction of"
+    },
+    {
+      "start": 404.24,
+      "end": 405.84,
+      "text": "buildings with elevators,"
+    },
+    {
+      "start": 405.81,
+      "end": 407.13,
+      "text": "and that is expected"
+    },
+    {
+      "start": 407.08,
+      "end": 407.69,
+      "text": "to slow."
+    },
+    {
+      "start": 407.63,
+      "end": 409.82,
+      "text": "Maintenance and accessibility work"
+    },
+    {
+      "start": 409.75,
+      "end": 411.38,
+      "text": "should keep demand going,"
+    },
+    {
+      "start": 411.32,
+      "end": 412.13,
+      "text": "but it is a"
+    },
+    {
+      "start": 412.05,
+      "end": 412.89,
+      "text": "small field."
+    },
+    {
+      "start": 412.83,
+      "end": 414.82,
+      "text": "Only about twenty-five thousand"
+    },
+    {
+      "start": 414.77,
+      "end": 416.05,
+      "text": "people do this job,"
+    },
+    {
+      "start": 415.98,
+      "end": 417.08,
+      "text": "so there are not"
+    },
+    {
+      "start": 417.01,
+      "end": 418.1,
+      "text": "that many seats."
+    },
+    {
+      "start": 418.4,
+      "end": 419.4,
+      "text": "So who is this"
+    },
+    {
+      "start": 419.33,
+      "end": 419.96,
+      "text": "job for?"
+    },
+    {
+      "start": 419.89,
+      "end": 421.78,
+      "text": "Ask yourself three questions."
+    },
+    {
+      "start": 421.75,
+      "end": 422.82,
+      "text": "Can you work at"
+    },
+    {
+      "start": 422.74,
+      "end": 424.1,
+      "text": "heights and in tight"
+    },
+    {
+      "start": 424.04,
+      "end": 425.46,
+      "text": "spaces without panic?"
+    },
+    {
+      "start": 425.4,
+      "end": 426.59,
+      "text": "Are you fine with"
+    },
+    {
+      "start": 426.52,
+      "end": 427.51,
+      "text": "being on call,"
+    },
+    {
+      "start": 427.45,
+      "end": 428.45,
+      "text": "and with a job"
+    },
+    {
+      "start": 428.38,
+      "end": 429.57,
+      "text": "that can pull you"
+    },
+    {
+      "start": 429.49,
+      "end": 430.55,
+      "text": "away from home?"
+    },
+    {
+      "start": 430.48,
+      "end": 431.61,
+      "text": "And can you wait"
+    },
+    {
+      "start": 431.54,
+      "end": 432.91,
+      "text": "through four or more"
+    },
+    {
+      "start": 432.84,
+      "end": 434.22,
+      "text": "years of learning at"
+    },
+    {
+      "start": 434.14,
+      "end": 435.44,
+      "text": "a lower wage before"
+    },
+    {
+      "start": 435.38,
+      "end": 436.79,
+      "text": "you reach the median?"
+    },
+    {
+      "start": 436.74,
+      "end": 437.88,
+      "text": "If the answer to"
+    },
+    {
+      "start": 437.8,
+      "end": 438.98,
+      "text": "all three is yes,"
+    },
+    {
+      "start": 438.91,
+      "end": 440.46,
+      "text": "the career looks strong"
+    },
+    {
+      "start": 440.4,
+      "end": 441.08,
+      "text": "on paper."
+    },
+    {
+      "start": 441.02,
+      "end": 442.15,
+      "text": "If any answer is"
+    },
+    {
+      "start": 442.07,
+      "end": 442.4,
+      "text": "no,"
+    },
+    {
+      "start": 442.32,
+      "end": 443.45,
+      "text": "the high pay may"
+    },
+    {
+      "start": 443.37,
+      "end": 444.5,
+      "text": "not be worth the"
+    },
+    {
+      "start": 444.43,
+      "end": 444.92,
+      "text": "trade."
+    },
+    {
+      "start": 445.2,
+      "end": 445.54,
+      "text": "So,"
+    },
+    {
+      "start": 445.47,
+      "end": 446.61,
+      "text": "is it worth it?"
+    },
+    {
+      "start": 446.87,
+      "end": 447.83,
+      "text": "Let's sum up."
+    },
+    {
+      "start": 447.75,
+      "end": 448.97,
+      "text": "The median pay is"
+    },
+    {
+      "start": 448.89,
+      "end": 450.35,
+      "text": "about one hundred ten"
+    },
+    {
+      "start": 450.28,
+      "end": 451.92,
+      "text": "thousand dollars a year,"
+    },
+    {
+      "start": 451.86,
+      "end": 452.88,
+      "text": "and you do not"
+    },
+    {
+      "start": 452.81,
+      "end": 454.31,
+      "text": "need a college degree."
+    },
+    {
+      "start": 454.26,
+      "end": 455.49,
+      "text": "You earn during a"
+    },
+    {
+      "start": 455.4,
+      "end": 456.61,
+      "text": "four to five year"
+    },
+    {
+      "start": 456.54,
+      "end": 457.55,
+      "text": "apprenticeship."
+    },
+    {
+      "start": 457.55,
+      "end": 459.44,
+      "text": "About seventy-eight of every"
+    },
+    {
+      "start": 459.38,
+      "end": 461.16,
+      "text": "hundred dollars stays with"
+    },
+    {
+      "start": 461.09,
+      "end": 462.55,
+      "text": "you before state tax."
+    },
+    {
+      "start": 462.48,
+      "end": 463.23,
+      "text": "In return,"
+    },
+    {
+      "start": 463.18,
+      "end": 464.48,
+      "text": "you accept heights,"
+    },
+    {
+      "start": 464.44,
+      "end": 465.43,
+      "text": "heavy lifting,"
+    },
+    {
+      "start": 465.39,
+      "end": 466.96,
+      "text": "possible on-call hours,"
+    },
+    {
+      "start": 466.91,
+      "end": 467.78,
+      "text": "and a small,"
+    },
+    {
+      "start": 467.73,
+      "end": 469.8,
+      "text": "construction-linked job market."
+    },
+    {
+      "start": 470.1,
+      "end": 471.69,
+      "text": "Our verdict: worth it,"
+    },
+    {
+      "start": 471.62,
+      "end": 472.74,
+      "text": "only if you can"
+    },
+    {
+      "start": 472.67,
+      "end": 474.5,
+      "text": "handle heights and on-call"
+    },
+    {
+      "start": 474.45,
+      "end": 474.96,
+      "text": "hours,"
+    },
+    {
+      "start": 474.91,
+      "end": 476.16,
+      "text": "and you are ready"
+    },
+    {
+      "start": 476.1,
+      "end": 477.87,
+      "text": "for a long apprenticeship."
+    },
+    {
+      "start": 477.87,
+      "end": 479.0,
+      "text": "If that is you,"
+    },
+    {
+      "start": 478.93,
+      "end": 480.62,
+      "text": "the numbers look strong."
+    },
+    {
+      "start": 480.58,
+      "end": 481.99,
+      "text": "These are estimates,"
+    },
+    {
+      "start": 481.96,
+      "end": 483.04,
+      "text": "not guarantees,"
+    },
+    {
+      "start": 483.01,
+      "end": 484.21,
+      "text": "and your own pay"
+    },
+    {
+      "start": 484.13,
+      "end": 484.92,
+      "text": "will vary."
+    },
+    {
+      "start": 485.2,
+      "end": 486.28,
+      "text": "If you liked this,"
+    },
+    {
+      "start": 486.21,
+      "end": 487.25,
+      "text": "next time we look"
+    },
+    {
+      "start": 487.17,
+      "end": 488.31,
+      "text": "at another job that"
+    },
+    {
+      "start": 488.24,
+      "end": 489.48,
+      "text": "pays more than people"
+    },
+    {
+      "start": 489.41,
+      "end": 489.85,
+      "text": "think."
+    },
+    {
+      "start": 489.79,
+      "end": 490.94,
+      "text": "Subscribe so you do"
+    },
+    {
+      "start": 490.85,
+      "end": 491.63,
+      "text": "not miss it."
+    }
+  ]
+}

@@ -104,13 +104,42 @@ def captions(words, max_words=4):
     return out
 
 
-def narrate(slug: str) -> None:
+def local_words(path: Path, text: str, offset: float):
+    """Word timings for a clip made OUTSIDE this script (ElevenLabs connector, saved as work/<slug>/tts/<scene id>.mp3).
+    Local faster-whisper word times mapped onto the script words; falls back to character-weighted spacing."""
+    toks = text.split()
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel("base.en", device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(str(path), word_timestamps=True)
+        ws = [w for sg in segs for w in sg.words]
+        if len(ws) >= 0.8 * len(toks):
+            # map by proportional index
+            out = []
+            for k, t in enumerate(toks):
+                w = ws[min(len(ws) - 1, round(k * (len(ws) - 1) / max(len(toks) - 1, 1)))]
+                out.append((w.start + offset, w.end + offset, t))
+            return out
+    except Exception as e:  # model download blocked etc.
+        print("whisper unavailable, spacing words by length:", e)
+    d = duration(path)
+    tot = sum(len(t) + 1 for t in toks)
+    out, t0 = [], 0.0
+    for t in toks:
+        l = (len(t) + 1) / tot * d
+        out.append((t0 + offset, t0 + l * 0.9 + offset, t))
+        t0 += l
+    return out
+
+
+def narrate(slug: str, local: bool = False) -> None:
     ep = load_json(WORK / slug / "episode.json")
     if ep.get("placeholder"):
         sys.exit("episode.json is still marked placeholder=true — finish claims.md and the script first.")
     chars = sum(len(s.get("narration", "")) for s in ep["scenes"])
-    guard(chars)
-    vid = voice_id()
+    if not local:
+        guard(chars)
+    vid = None if local else voice_id()
     outdir = PUBLIC / "episodes" / slug
     outdir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
@@ -119,15 +148,21 @@ def narrate(slug: str) -> None:
         text = sc.get("narration", "").strip()
         if not text:
             continue
-        p = tmp / f"{i:03d}.mp3"
-        clips[i] = (p, tts(text, vid, p))
+        if local:
+            p = WORK / slug / "tts" / f"{sc['id']}.mp3"
+            if not p.exists():
+                sys.exit(f"missing {p}")
+            clips[i] = (p, text)
+        else:
+            p = tmp / f"{i:03d}.mp3"
+            clips[i] = (p, tts(text, vid, p))
         sc["seconds"] = round(max(duration(p) + PAD + OVERLAP, MIN_SCENE), 2)
     # place every clip at its scene's start on the final (transition-overlapped) timeline
     st = starts(ep["scenes"])
     total = st[-1] + ep["scenes"][-1]["seconds"]
     words, inputs, chains = [], [], []
     for n, (i, (p, al)) in enumerate(sorted(clips.items())):
-        words += words_from_alignment(al, st[i])
+        words += local_words(p, al, st[i]) if local else words_from_alignment(al, st[i])
         inputs += ["-i", p]
         ms = int(st[i] * 1000)
         chains.append(f"[{n}:a]aresample=44100,aformat=channel_layouts=mono,adelay={ms}|{ms}[c{n}]")
@@ -148,3 +183,5 @@ if __name__ == "__main__":
         guard(sum(len(s.get("narration", "")) for s in ep["scenes"]))
     elif cmd == "narrate":
         narrate(slug)
+    elif cmd == "narrate-local":
+        narrate(slug, local=True)

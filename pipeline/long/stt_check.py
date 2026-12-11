@@ -63,6 +63,15 @@ def eleven_stt(video: str) -> str:
     return r.json()["text"]
 
 
+def _decode(path: str):
+    """Decode with ffmpeg to 16 kHz mono float32 (works when the installed PyAV is too old for faster-whisper's own decoder)."""
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -78,7 +87,7 @@ def main() -> None:
         heard = eleven_stt(a.video)
     else:
         from faster_whisper import WhisperModel
-        segs, _ = WhisperModel(a.model, device="cpu", compute_type="int8").transcribe(a.video, language="en")
+        segs, _ = WhisperModel(a.model, device="cpu", compute_type="int8").transcribe(_decode(a.video), language="en")
         heard = " ".join(s.text for s in segs)
     # numbers: whisper may write "1.50" where the script says "a dollar fifty" — review flagged lines by ear
     w = wer(norm(script), norm(heard))

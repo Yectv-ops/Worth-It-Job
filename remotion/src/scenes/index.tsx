@@ -155,7 +155,7 @@ const Bars: React.FC<P> = ({s, vertical}) => {
               />
               <div style={{fontFamily: MONO, fontSize: vertical ? 34 : 42, fontWeight: 700, opacity: p}}>
                 {s.unit === '$' ? '$' : ''}
-                {Math.round(x.value * p * (Number.isInteger(x.value) ? 1 : 100)) / (Number.isInteger(x.value) ? 1 : 100)}
+                {(Math.round(x.value * p * (Number.isInteger(x.value) ? 1 : 100)) / (Number.isInteger(x.value) ? 1 : 100)).toLocaleString('en-US')}
                 {s.unit && s.unit !== '$' ? s.unit : ''}
               </div>
             </div>
